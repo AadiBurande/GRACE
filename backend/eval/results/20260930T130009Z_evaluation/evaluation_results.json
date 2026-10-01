@@ -1,0 +1,461 @@
+{
+ "summary": {
+  "A": {
+   "mode": "vector-only baseline",
+   "questions": 3,
+   "errors": 0,
+   "answer_correctness": 0.833,
+   "key_term_recall": 0.444,
+   "faithfulness": 0.875,
+   "answer_relevancy": 0.825,
+   "context_precision": 0.603,
+   "tool_selection_accuracy": null,
+   "escalation_catch_rate": null,
+   "weak_first_tool_subquestions": 0,
+   "avg_latency_s": 4.933,
+   "correctness_by_category": {
+    "direct_factual": 1.0,
+    "financial_metric": 1.0,
+    "temporal": 0.5
+   }
+  },
+  "D": {
+   "mode": "full system",
+   "questions": 3,
+   "errors": 0,
+   "answer_correctness": 0.667,
+   "key_term_recall": 0.444,
+   "faithfulness": 0.611,
+   "answer_relevancy": 0.893,
+   "context_precision": 0.65,
+   "tool_selection_accuracy": 0.5,
+   "escalation_catch_rate": 0.0,
+   "weak_first_tool_subquestions": 3,
+   "avg_latency_s": 23.833,
+   "correctness_by_category": {
+    "direct_factual": 1.0,
+    "financial_metric": 1.0,
+    "temporal": 0.0
+   }
+  }
+ },
+ "records": [
+  {
+   "id": "EV-04",
+   "mode": "A",
+   "mode_name": "vector-only baseline",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Who is the CEO of Texas Instruments?",
+   "tools": [
+    "vector"
+   ],
+   "claims": [],
+   "escalations": [],
+   "tool_history": [],
+   "latency_s": 9.4,
+   "answer": "Haviv Ilan is the CEO of Texas Instruments.",
+   "n_contexts": 8,
+   "key_term_recall": 1.0,
+   "tool_selection_accuracy": null,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   },
+   "ragas": {
+    "faithfulness": 0.875,
+    "answer_relevancy": 0.903,
+    "context_precision": 1.0
+   }
+  },
+  {
+   "id": "EV-19",
+   "mode": "A",
+   "mode_name": "vector-only baseline",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "What was AMD's total net revenue for fiscal 2025?",
+   "tools": [
+    "vector"
+   ],
+   "claims": [],
+   "escalations": [],
+   "tool_history": [],
+   "latency_s": 2.0,
+   "answer": "$34.6 billion",
+   "n_contexts": 8,
+   "key_term_recall": 0.0,
+   "tool_selection_accuracy": null,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   },
+   "ragas": {
+    "faithfulness": 0.75,
+    "answer_relevancy": 0.719,
+    "context_precision": 0.31
+   }
+  },
+  {
+   "id": "EV-26",
+   "mode": "A",
+   "mode_name": "vector-only baseline",
+   "category": "temporal",
+   "difficulty": "hard",
+   "question": "Who was CEO of Intel in the earlier filing, and who is CEO now?",
+   "tools": [
+    "vector"
+   ],
+   "claims": [],
+   "escalations": [],
+   "tool_history": [],
+   "latency_s": 3.4,
+   "answer": "In the earlier filing, Patrick P. Gelsinger was the CEO of Intel. Now, Lip-Bu Tan is the CEO of Intel, effective March 18, 2025.",
+   "n_contexts": 8,
+   "key_term_recall": 0.333,
+   "tool_selection_accuracy": null,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "partial",
+    "score": 0.5,
+    "reason": "It correctly identifies the current CEO but provides incorrect information about the previous CEO."
+   },
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.853,
+    "context_precision": 0.5
+   }
+  },
+  {
+   "id": "EV-04",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Who is the CEO of Texas Instruments?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph"
+   ],
+   "sub_questions": [
+    "Who is the CEO of Texas Instruments?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-4303f422",
+     "question": "Who is the CEO of Texas Instruments?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 94.8173999786377,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence provides the specific name of the CEO of Texas Instruments, Haviv Ilan."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "Haviv Ilan is the Director, President and Chief Executive Officer of Texas Instruments.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-4303f422"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-4303f422": 0.92
+   },
+   "latency_s": 12.3,
+   "answer": "Haviv Ilan is the CEO of Texas Instruments.\n\n* Haviv Ilan is the Director, President and Chief Executive Officer of Texas Instruments. [E1: Knowledge Graph, ]",
+   "n_contexts": 1,
+   "key_term_recall": 1.0,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   },
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.836,
+    "context_precision": 1.0
+   }
+  },
+  {
+   "id": "EV-19",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "What was AMD's total net revenue for fiscal 2025?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph"
+   ],
+   "sub_questions": [
+    "What was AMD's total net revenue for fiscal 2025 according to its SEC filings?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-49fab3e1",
+     "question": "What was AMD's total net revenue for fiscal 2025 according to its SEC filings?",
+     "tool": "graph",
+     "raw_confidence": 0.1,
+     "latency_ms": 4972.325801849365,
+     "source_refs_count": 0,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "vector"
+    },
+    {
+     "sub_question_id": "SQ-49fab3e1",
+     "question": "What was AMD's total net revenue for fiscal 2025 according to its SEC filings?",
+     "tool": "vector",
+     "raw_confidence": 0.7636163234710693,
+     "latency_ms": 843.3682918548584,
+     "source_refs_count": 12,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.62,
+     "confidence_justification": "The evidence provides some context about AMD's revenue growth but does not specify the total net revenue for fiscal 2025."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-49fab3e1",
+     "from_tool": "graph",
+     "to_tool": "vector",
+     "old_confidence": 0.1,
+     "new_confidence": 0.62,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-6dfbd2b5",
+     "timestamp": "2026-09-30T13:01:40.310399+00:00"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "AMD's total net revenue for fiscal 2025 was $34.6 billion.",
+     "source_ids": [
+      "E2: DOC-AMD-10-K-2026, Item 8 Financial Statements, p.80-118",
+      "E5: DOC-AMD-10-K-2026, Item 8 Financial Statements, p.80-118"
+     ],
+     "evidence_ids": [
+      "E2",
+      "E5"
+     ],
+     "confidence": 0.75,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-49fab3e1"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-49fab3e1": 0.62
+   },
+   "latency_s": 22.2,
+   "answer": "According to AMD's SEC filings, the total net revenue for fiscal 2025 was $34.6 billion.\n\n* AMD's total net revenue for fiscal 2025 was $34.6 billion. [E2: DOC-AMD-10-K-2026, Item 8 Financial Statements, p.80-118], [E5: DOC-AMD-10-K-2026, Item 8 Financial Statements, p.80-118]",
+   "n_contexts": 12,
+   "key_term_recall": 0.0,
+   "tool_selection_accuracy": 0.0,
+   "escalation": {
+    "weak_first_tool": 1,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   },
+   "ragas": {
+    "faithfulness": 0.333,
+    "answer_relevancy": 0.961,
+    "context_precision": 0.45
+   }
+  },
+  {
+   "id": "EV-26",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "temporal",
+   "difficulty": "hard",
+   "question": "Who was CEO of Intel in the earlier filing, and who is CEO now?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "graph"
+   ],
+   "sub_questions": [
+    "Who was CEO of Intel in the earlier filing?",
+    "Who is CEO of Intel now?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-01c56574",
+     "question": "Who was CEO of Intel in the earlier filing?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 10.567188262939453,
+     "source_refs_count": 3,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.45,
+     "confidence_justification": "The evidence mentions the topic of Intel's CEO but does not specify the earlier filing's CEO, only providing information about current and future CEOs.",
+     "escalated_to": "vector"
+    },
+    {
+     "sub_question_id": "SQ-01c56574",
+     "question": "Who was CEO of Intel in the earlier filing?",
+     "tool": "vector",
+     "raw_confidence": 0.7855262756347656,
+     "latency_ms": 727.7724742889404,
+     "source_refs_count": 12,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.45,
+     "confidence_justification": "The evidence mentions the topic of Intel's CEO but does not specify the earlier filing's CEO and instead discusses Gelsinger's resignation and the appointment of interim CEOs."
+    },
+    {
+     "sub_question_id": "SQ-621645ff",
+     "question": "Who is CEO of Intel now?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 10.538578033447266,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.62,
+     "confidence_justification": "The evidence mentions the CEO of Intel but the date is in the future, so it does not answer the current question.",
+     "escalated_to": "vector"
+    },
+    {
+     "sub_question_id": "SQ-621645ff",
+     "question": "Who is CEO of Intel now?",
+     "tool": "vector",
+     "raw_confidence": 0.7912334203720093,
+     "latency_ms": 652.2026062011719,
+     "source_refs_count": 12,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.45,
+     "confidence_justification": "The evidence discusses the CEO transition at Intel but does not specify the current CEO as of the present date."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-01c56574",
+     "from_tool": "graph",
+     "to_tool": "vector",
+     "old_confidence": 0.45,
+     "new_confidence": 0.45,
+     "reason": "The evidence mentions the topic of Intel's CEO but does not specify the earlier filing's CEO, only providing information about current and future CEOs.",
+     "query_id": "Q-f7b7ac28",
+     "timestamp": "2026-09-30T13:02:16.649852+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-621645ff",
+     "from_tool": "graph",
+     "to_tool": "vector",
+     "old_confidence": 0.62,
+     "new_confidence": 0.45,
+     "reason": "The evidence mentions the CEO of Intel but the date is in the future, so it does not answer the current question.",
+     "query_id": "Q-f7b7ac28",
+     "timestamp": "2026-09-30T13:02:27.068285+00:00"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Patrick P. Gelsinger was the CEO of Intel through December 1, 2024.",
+     "source_ids": [
+      "E1: DOC-INTC-DEF14A-2025, Executive Compensation, p.34-101",
+      "E3: DOC-INTC-DEF14A-2025, Executive Compensation, p.34-101",
+      "E5: DOC-INTC-DEF14A-2025, Corporate Governance, p.7-112"
+     ],
+     "evidence_ids": [
+      "E1",
+      "E3",
+      "E5"
+     ],
+     "confidence": 0.77,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-01c56574"
+    },
+    {
+     "claim": "Lip-Bu Tan is the current Chief Executive Officer of Intel Corporation.",
+     "source_ids": [
+      "E26: Knowledge Graph, Knowledge graph query"
+     ],
+     "evidence_ids": [
+      "E26"
+     ],
+     "confidence": 0.95,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-621645ff"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-01c56574": 0.45,
+    "SQ-621645ff": 0.62
+   },
+   "latency_s": 37.0,
+   "answer": "According to the earlier filing, Patrick P. Gelsinger was the CEO of Intel, whereas Lip-Bu Tan is the current CEO of Intel Corporation.\n\n* Patrick P. Gelsinger was the CEO of Intel through December 1, 2024. [E1: DOC-INTC-DEF14A-2025, Executive Compensation, p.34-101], [E3: DOC-INTC-DEF14A-2025, Executive Compensation, p.34-101], [E5: DOC-INTC-DEF14A-2025, Corporate Governance, p.7-112]\n* Lip-Bu Tan is the current Chief Executive Officer of Intel Corporation. [E26: Knowledge Graph, Knowledge graph query]",
+   "n_contexts": 26,
+   "key_term_recall": 0.333,
+   "tool_selection_accuracy": 0.5,
+   "escalation": {
+    "weak_first_tool": 2,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "incorrect",
+    "score": 0.0,
+    "reason": "Gelsinger is not the CEO in the reference."
+   },
+   "ragas": {
+    "faithfulness": 0.5,
+    "answer_relevancy": 0.881,
+    "context_precision": 0.501
+   }
+  }
+ ]
+}

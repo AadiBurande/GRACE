@@ -1,0 +1,1061 @@
+{
+ "version": "1.0",
+ "created": "2026-09-30",
+ "description": "50-question multi-hop evaluation set for GRACE (Master Build Prompt Phase 8). Expected answers were checked against the filing text (scripted phrase checks) or the temporal leadership graph built from the proxies and 10-Ks. Status 'draft': to be reviewed by the author before results are reported.",
+ "review_status": "draft",
+ "categories": [
+  "direct_factual",
+  "multi_hop_graph",
+  "cross_company",
+  "financial_metric",
+  "temporal",
+  "chart_interpretation",
+  "mixed_text_graph",
+  "mixed_text_visual"
+ ],
+ "items": [
+  {
+   "id": "EV-01",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Which firm is NVIDIA's independent registered public accounting firm?",
+   "expected_answer": "PricewaterhouseCoopers LLP.",
+   "key_terms": [
+    "PricewaterhouseCoopers"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-NVDA-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-02",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Which accounting firm audits Intel's financial statements?",
+   "expected_answer": "Ernst & Young LLP.",
+   "key_terms": [
+    "Ernst & Young"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-INTC-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-03",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Who is Broadcom's Chief Financial Officer?",
+   "expected_answer": "Kirsten M. Spears, Chief Financial Officer and Chief Accounting Officer.",
+   "key_terms": [
+    "Kirsten",
+    "Spears"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-AVGO-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-04",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Who is the CEO of Texas Instruments?",
+   "expected_answer": "Haviv Ilan.",
+   "key_terms": [
+    "Haviv Ilan"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-TXN-10-K-2026",
+    "DOC-TXN-DEF14A-2026"
+   ]
+  },
+  {
+   "id": "EV-05",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Who is the CEO of Qualcomm?",
+   "expected_answer": "Cristiano R. Amon.",
+   "key_terms": [
+    "Cristiano",
+    "Amon"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-QCOM-10-K-2025",
+    "DOC-QCOM-DEF14A-2026"
+   ]
+  },
+  {
+   "id": "EV-06",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Which audit firm audits Applied Materials?",
+   "expected_answer": "KPMG LLP.",
+   "key_terms": [
+    "KPMG"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-AMAT-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-07",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CFO of the company whose CEO is Lisa Su?",
+   "expected_answer": "Jean Hu (AMD's CFO; Lisa T. Su is AMD's CEO).",
+   "key_terms": [
+    "Jean Hu"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph",
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-AMD-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-08",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Which company does Sanjay Mehrotra lead, and who is that company's CFO?",
+   "expected_answer": "Micron Technology; its CFO is Mark J. Murphy.",
+   "key_terms": [
+    "Micron",
+    "Murphy"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph",
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-MU-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-09",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CEO of the company where Colette Kress is CFO?",
+   "expected_answer": "Jen-Hsun (Jensen) Huang — Colette M. Kress is NVIDIA's CFO.",
+   "key_terms": [
+    "Huang",
+    "NVIDIA"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph",
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-NVDA-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-10",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CFO of the company led by Timothy Archer?",
+   "expected_answer": "Douglas R. Bettinger (Lam Research).",
+   "key_terms": [
+    "Bettinger"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph",
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-LRCX-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-11",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Which company is led by Gary Dickerson, and who is its CFO?",
+   "expected_answer": "Applied Materials; its CFO is Brice Hill.",
+   "key_terms": [
+    "Applied Materials",
+    "Brice Hill"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph",
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-AMAT-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-12",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CEO of the company where Kirsten Spears is CFO?",
+   "expected_answer": "Hock E. Tan (Broadcom).",
+   "key_terms": [
+    "Hock",
+    "Tan"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph",
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-AVGO-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-13",
+   "category": "cross_company",
+   "difficulty": "hard",
+   "question": "Is there any overlap between the board members of NVIDIA and Intel?",
+   "expected_answer": "No. The current NVIDIA and Intel boards share no directors.",
+   "key_terms": [
+    "no"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-NVDA-DEF14A-2026",
+    "DOC-INTC-DEF14A-2026"
+   ]
+  },
+  {
+   "id": "EV-14",
+   "category": "cross_company",
+   "difficulty": "hard",
+   "question": "Do AMD and Intel share any board members?",
+   "expected_answer": "No. The current AMD and Intel boards share no directors.",
+   "key_terms": [
+    "no"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-AMD-DEF14A-2026",
+    "DOC-INTC-DEF14A-2026"
+   ]
+  },
+  {
+   "id": "EV-15",
+   "category": "cross_company",
+   "difficulty": "hard",
+   "question": "Do Qualcomm and Broadcom have any directors in common?",
+   "expected_answer": "No. Their current boards share no directors.",
+   "key_terms": [
+    "no"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-QCOM-DEF14A-2026",
+    "DOC-AVGO-DEF14A-2026"
+   ]
+  },
+  {
+   "id": "EV-16",
+   "category": "cross_company",
+   "difficulty": "medium",
+   "question": "Which of AMD, NVIDIA and Intel are audited by Ernst & Young?",
+   "expected_answer": "AMD and Intel are audited by Ernst & Young; NVIDIA is audited by PricewaterhouseCoopers.",
+   "key_terms": [
+    "AMD",
+    "Intel",
+    "PricewaterhouseCoopers"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector",
+    "vector",
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-AMD-10-K-2026",
+    "DOC-NVDA-10-K-2026",
+    "DOC-INTC-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-17",
+   "category": "cross_company",
+   "difficulty": "medium",
+   "question": "Compare who audits Micron and Texas Instruments.",
+   "expected_answer": "Micron is audited by PricewaterhouseCoopers LLP; Texas Instruments by Ernst & Young LLP.",
+   "key_terms": [
+    "PricewaterhouseCoopers",
+    "Ernst & Young"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector",
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-MU-10-K-2025",
+    "DOC-TXN-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-18",
+   "category": "cross_company",
+   "difficulty": "medium",
+   "question": "Who are the CEOs of AMD and Micron?",
+   "expected_answer": "Lisa T. Su leads AMD and Sanjay Mehrotra leads Micron.",
+   "key_terms": [
+    "Lisa|Su",
+    "Mehrotra"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph",
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-AMD-DEF14A-2026",
+    "DOC-MU-DEF14A-2025"
+   ]
+  },
+  {
+   "id": "EV-19",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "What was AMD's total net revenue for fiscal 2025?",
+   "expected_answer": "$34,639 million (up from $25,785 million in 2024).",
+   "key_terms": [
+    "34,639|34.6 billion|34.64 billion"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-AMD-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-20",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "What was Intel's net revenue in 2025?",
+   "expected_answer": "$52,853 million (versus $53,101 million in 2024).",
+   "key_terms": [
+    "52,853|52.9 billion|52.85 billion"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-INTC-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-21",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "What revenue did Micron report for fiscal 2025?",
+   "expected_answer": "$37,378 million (up from $25,111 million in fiscal 2024).",
+   "key_terms": [
+    "37,378|37.4 billion|37.38 billion"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-MU-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-22",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "What was Texas Instruments' revenue in 2025?",
+   "expected_answer": "$17,682 million (versus $15,641 million in 2024).",
+   "key_terms": [
+    "17,682|17.7 billion|17.68 billion"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-TXN-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-23",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "What were KLA's total revenues for fiscal 2026?",
+   "expected_answer": "$13,579,476 thousand (about $13.58 billion), up from $12,156,162 thousand in fiscal 2025.",
+   "key_terms": [
+    "13,579,476|13.6 billion|13.58 billion"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-KLAC-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-24",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "How much did NVIDIA's revenue grow in fiscal 2026?",
+   "expected_answer": "Revenue rose 65%, from $130,497 million in fiscal 2025 to $215,938 million in fiscal 2026.",
+   "key_terms": [
+    "215,938|215.9 billion|216 billion",
+    "65%"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-NVDA-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-25",
+   "category": "financial_metric",
+   "difficulty": "hard",
+   "question": "By how much did AMD's net revenue increase from 2024 to 2025?",
+   "expected_answer": "It increased by $8,854 million (about 34%), from $25,785 million to $34,639 million.",
+   "key_terms": [
+    "34,639|34.6 billion|34.64 billion",
+    "25,785|25.8 billion|25.79 billion"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-AMD-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-26",
+   "category": "temporal",
+   "difficulty": "hard",
+   "question": "Who was CEO of Intel in the earlier filing, and who is CEO now?",
+   "expected_answer": "Earlier: Pat Gelsinger was CEO until he retired on December 1, 2024; Intel's January 2025 10-K then named David Zinsner and Michelle Johnston Holthaus as interim co-CEOs. Now: Lip-Bu Tan (CEO since March 2025). An answer naming either Gelsinger or the interim co-CEOs as the earlier CEO, and Lip-Bu Tan as the current CEO, is correct.",
+   "key_terms": [
+    "Lip-Bu Tan",
+    "Gelsinger|Zinsner|Holthaus"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-INTC-10-K-2025",
+    "DOC-INTC-DEF14A-2025",
+    "DOC-INTC-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-27",
+   "category": "temporal",
+   "difficulty": "hard",
+   "question": "Who were Intel's interim co-CEOs before Lip-Bu Tan?",
+   "expected_answer": "David Zinsner and Michelle Johnston Holthaus.",
+   "key_terms": [
+    "Zinsner",
+    "Holthaus"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-INTC-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-28",
+   "category": "temporal",
+   "difficulty": "hard",
+   "question": "Which director joined AMD's board according to its 2026 proxy statement?",
+   "expected_answer": "KC McClure (director since January 2026).",
+   "key_terms": [
+    "McClure"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-AMD-DEF14A-2025",
+    "DOC-AMD-DEF14A-2026"
+   ]
+  },
+  {
+   "id": "EV-29",
+   "category": "temporal",
+   "difficulty": "hard",
+   "question": "Which new independent director did Intel appoint to its board in November 2025?",
+   "expected_answer": "Craig H. Barratt.",
+   "key_terms": [
+    "Barratt"
+   ],
+   "required_tools": [
+    "graph",
+    "vector"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-INTC-DEF14A-2026"
+   ]
+  },
+  {
+   "id": "EV-30",
+   "category": "temporal",
+   "difficulty": "medium",
+   "question": "Did NVIDIA's CEO change between its 2025 and 2026 10-K filings?",
+   "expected_answer": "No. Jen-Hsun (Jensen) Huang was CEO in both.",
+   "key_terms": [
+    "Huang"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-NVDA-10-K-2025",
+    "DOC-NVDA-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-31",
+   "category": "temporal",
+   "difficulty": "hard",
+   "question": "Which long-serving NVIDIA director is no longer on the board in the 2026 proxy statement?",
+   "expected_answer": "Robert K. Burgess, who served from 2011 to 2025 and passed away.",
+   "key_terms": [
+    "Burgess"
+   ],
+   "required_tools": [
+    "graph",
+    "vector"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-NVDA-DEF14A-2025",
+    "DOC-NVDA-DEF14A-2026"
+   ]
+  },
+  {
+   "id": "EV-32",
+   "category": "temporal",
+   "difficulty": "hard",
+   "question": "Did Lam Research change its auditor, and to which firm?",
+   "expected_answer": "Yes. KPMG LLP has served as Lam Research's auditor since 2025; its fiscal 2025 10-K was audited by Ernst & Young LLP.",
+   "key_terms": [
+    "KPMG",
+    "Ernst & Young"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector",
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-LRCX-10-K-2025",
+    "DOC-LRCX-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-33",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "Which indices does NVIDIA's stock performance graph compare its common stock against?",
+   "expected_answer": "The S&P 500 Index and the Nasdaq 100 Index.",
+   "key_terms": [
+    "S&P 500",
+    "Nasdaq 100"
+   ],
+   "required_tools": [
+    "vision"
+   ],
+   "ideal_path": [
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-NVDA-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-34",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "What does AMD compare its stock against in its cumulative total return graph?",
+   "expected_answer": "The S&P 500 Index and the S&P 500 Semiconductors Index.",
+   "key_terms": [
+    "S&P 500",
+    "Semiconductors"
+   ],
+   "required_tools": [
+    "vision"
+   ],
+   "ideal_path": [
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-AMD-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-35",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "Which indices appear in Applied Materials' stockholder return graph?",
+   "expected_answer": "The Standard & Poor's 500 Stock Index and the PHLX Semiconductor Index.",
+   "key_terms": [
+    "S&P 500",
+    "PHLX Semiconductor"
+   ],
+   "required_tools": [
+    "vision"
+   ],
+   "ideal_path": [
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-AMAT-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-36",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "What benchmarks does Broadcom's total return graph use?",
+   "expected_answer": "The S&P 500 Index and the NASDAQ 100 Index.",
+   "key_terms": [
+    "S&P 500",
+    "NASDAQ 100"
+   ],
+   "required_tools": [
+    "vision"
+   ],
+   "ideal_path": [
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-AVGO-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-37",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "Which semiconductor index does Micron's performance graph include?",
+   "expected_answer": "The Philadelphia Semiconductor Index (SOX), alongside the S&P 500 Composite Index.",
+   "key_terms": [
+    "Philadelphia Semiconductor"
+   ],
+   "required_tools": [
+    "vision"
+   ],
+   "ideal_path": [
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-MU-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-38",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "Which three indices does Lam Research's performance graph track?",
+   "expected_answer": "The Philadelphia Semiconductor Sector Total Return Index, the Nasdaq Composite Total Return index, and the S&P 500 (TR) index.",
+   "key_terms": [
+    "Philadelphia Semiconductor",
+    "Nasdaq Composite",
+    "S&P 500"
+   ],
+   "required_tools": [
+    "vision"
+   ],
+   "ideal_path": [
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-LRCX-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-39",
+   "category": "mixed_text_graph",
+   "difficulty": "hard",
+   "question": "Who is NVIDIA's CEO, and which foundries does NVIDIA say it uses?",
+   "expected_answer": "Jen-Hsun (Jensen) Huang is CEO; NVIDIA uses foundries such as TSMC and Samsung.",
+   "key_terms": [
+    "Huang",
+    "TSMC",
+    "Samsung"
+   ],
+   "required_tools": [
+    "graph",
+    "vector"
+   ],
+   "ideal_path": [
+    "graph",
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-NVDA-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-40",
+   "category": "mixed_text_graph",
+   "difficulty": "hard",
+   "question": "Who is AMD's CEO, and which third-party foundries does AMD rely on for wafers?",
+   "expected_answer": "Lisa T. Su is CEO; AMD relies on TSMC and GLOBALFOUNDRIES (GF).",
+   "key_terms": [
+    "Su",
+    "TSMC",
+    "GLOBALFOUNDRIES"
+   ],
+   "required_tools": [
+    "graph",
+    "vector"
+   ],
+   "ideal_path": [
+    "graph",
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-AMD-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-41",
+   "category": "mixed_text_graph",
+   "difficulty": "hard",
+   "question": "Who leads Qualcomm, and which customers each made up 10% or more of its fiscal 2025 revenues?",
+   "expected_answer": "Cristiano R. Amon is CEO; Apple, Samsung and Xiaomi each accounted for 10% or more of revenues.",
+   "key_terms": [
+    "Amon",
+    "Apple",
+    "Samsung",
+    "Xiaomi"
+   ],
+   "required_tools": [
+    "graph",
+    "vector"
+   ],
+   "ideal_path": [
+    "graph",
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-QCOM-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-42",
+   "category": "mixed_text_graph",
+   "difficulty": "hard",
+   "question": "Who is Texas Instruments' CEO, and why does TI invest in 300mm manufacturing capacity?",
+   "expected_answer": "Haviv Ilan is CEO; TI invests in 300mm capacity for a manufacturing cost advantage — an unpackaged chip on a 300mm wafer costs about 40% less than on a 200mm wafer.",
+   "key_terms": [
+    "Ilan",
+    "300mm",
+    "40%"
+   ],
+   "required_tools": [
+    "graph",
+    "vector"
+   ],
+   "ideal_path": [
+    "graph",
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-TXN-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-43",
+   "category": "mixed_text_graph",
+   "difficulty": "hard",
+   "question": "Who is Intel's current CEO, and what does Intel say about export controls?",
+   "expected_answer": "Lip-Bu Tan is CEO; Intel cites international trade policies such as tariffs and export controls as risks that could affect its business.",
+   "key_terms": [
+    "Lip-Bu Tan",
+    "export control"
+   ],
+   "required_tools": [
+    "graph",
+    "vector"
+   ],
+   "ideal_path": [
+    "graph",
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-INTC-10-K-2026",
+    "DOC-INTC-DEF14A-2026"
+   ]
+  },
+  {
+   "id": "EV-44",
+   "category": "mixed_text_graph",
+   "difficulty": "hard",
+   "question": "Who is Broadcom's CEO, and which major software company did Broadcom acquire in November 2023?",
+   "expected_answer": "Hock E. Tan is CEO; Broadcom acquired VMware (November 22, 2023).",
+   "key_terms": [
+    "Hock",
+    "VMware"
+   ],
+   "required_tools": [
+    "graph",
+    "vector"
+   ],
+   "ideal_path": [
+    "graph",
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-AVGO-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-45",
+   "category": "mixed_text_graph",
+   "difficulty": "hard",
+   "question": "Who is Lam Research's CFO, and which firm audits Lam Research now?",
+   "expected_answer": "Douglas R. Bettinger is CFO; KPMG LLP has been the auditor since 2025.",
+   "key_terms": [
+    "Bettinger",
+    "KPMG"
+   ],
+   "required_tools": [
+    "graph",
+    "vector"
+   ],
+   "ideal_path": [
+    "graph",
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-LRCX-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-46",
+   "category": "mixed_text_visual",
+   "difficulty": "hard",
+   "question": "What was NVIDIA's fiscal 2026 revenue, and which indices does its stock performance graph compare against?",
+   "expected_answer": "$215,938 million; the graph compares NVIDIA with the S&P 500 and the Nasdaq 100.",
+   "key_terms": [
+    "215,938|215.9 billion|216 billion",
+    "Nasdaq 100"
+   ],
+   "required_tools": [
+    "vector",
+    "vision"
+   ],
+   "ideal_path": [
+    "vector",
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-NVDA-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-47",
+   "category": "mixed_text_visual",
+   "difficulty": "hard",
+   "question": "What was Micron's fiscal 2025 revenue, and which semiconductor index appears in its performance graph?",
+   "expected_answer": "$37,378 million; the Philadelphia Semiconductor Index (SOX).",
+   "key_terms": [
+    "37,378|37.4 billion|37.38 billion",
+    "Philadelphia Semiconductor"
+   ],
+   "required_tools": [
+    "vector",
+    "vision"
+   ],
+   "ideal_path": [
+    "vector",
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-MU-10-K-2025"
+   ]
+  },
+  {
+   "id": "EV-48",
+   "category": "mixed_text_visual",
+   "difficulty": "hard",
+   "question": "What was AMD's 2025 net revenue, and over what period does its cumulative total return graph run?",
+   "expected_answer": "$34,639 million; the graph covers December 26, 2020 through December 27, 2025.",
+   "key_terms": [
+    "34,639|34.6 billion|34.64 billion",
+    "2020",
+    "2025"
+   ],
+   "required_tools": [
+    "vector",
+    "vision"
+   ],
+   "ideal_path": [
+    "vector",
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-AMD-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-49",
+   "category": "mixed_text_visual",
+   "difficulty": "hard",
+   "question": "What was Intel's 2025 net revenue, and which indices appear in its five-year cumulative return comparison?",
+   "expected_answer": "$52,853 million; the S&P 100, S&P 500, S&P 500 IT and SOX indices.",
+   "key_terms": [
+    "52,853|52.9 billion|52.85 billion",
+    "S&P 100",
+    "SOX"
+   ],
+   "required_tools": [
+    "vector",
+    "vision"
+   ],
+   "ideal_path": [
+    "vector",
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-INTC-10-K-2026"
+   ]
+  },
+  {
+   "id": "EV-50",
+   "category": "mixed_text_visual",
+   "difficulty": "hard",
+   "question": "What were Applied Materials' benchmarks in its stockholder return graph, and who is its CEO?",
+   "expected_answer": "The S&P 500 and the PHLX Semiconductor Index; Gary E. Dickerson is CEO.",
+   "key_terms": [
+    "PHLX Semiconductor",
+    "Dickerson"
+   ],
+   "required_tools": [
+    "vision",
+    "graph"
+   ],
+   "ideal_path": [
+    "vision",
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-AMAT-10-K-2025"
+   ]
+  }
+ ]
+}

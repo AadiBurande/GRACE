@@ -1,0 +1,207 @@
+{
+  "summary": {
+    "total": 3,
+    "done": 3,
+    "errors": 0,
+    "timeouts": 0,
+    "avg_latency_s": 78.9,
+    "avg_topic_recall": null,
+    "avg_entity_recall": null,
+    "avg_claims": 2.667,
+    "answers_with_no_claims": 1,
+    "unresolved_citation_answers": 0,
+    "template_echo_answers": 0,
+    "questions_with_escalation": 2,
+    "escalations_that_improved": 1,
+    "escalations_total": 3,
+    "graph_used": 2
+  },
+  "results": [
+    {
+      "query": "Who was CEO of Intel in the earlier filing, and who is CEO now?",
+      "query_type": "custom",
+      "difficulty": "",
+      "query_id": "Q-65ccefa2",
+      "latency_s": 56.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who was CEO of Intel in the earlier filing, and who is CEO now?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "verified"
+      ],
+      "tool_calls": {
+        "vector": 1
+      },
+      "escalations": 0,
+      "escalation_gains": [],
+      "confidence_scores": [
+        0.7853893041610718
+      ],
+      "claims": 1,
+      "verified_claims": 1,
+      "claims_detail": [
+        {
+          "claim": "Patrick P. Gelsinger was the CEO of Intel in the earlier filing, and he resigned as CEO effective as of December 1, 2024.",
+          "verified": true,
+          "sub_question_id": "SQ-eee22236",
+          "notes": []
+        }
+      ],
+      "vision_calls": 0,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": null,
+      "entity_recall": null,
+      "missing_entities": [],
+      "final_answer": "According to the earlier filing, Patrick P. Gelsinger was the CEO of Intel, and he will no longer hold this position as of December 1, 2024.\n\n* Patrick P. Gelsinger was the CEO of Intel in the earlier filing, and he resigned as CEO effective as of December 1, 2024. [E1: DOC-INTC-DEF14A-2025, Executive Compensation, p.34-101], [E6: DOC-INTC-DEF14A-2025, Executive Compensation, p.34-101]"
+    },
+    {
+      "query": "Is there any overlap between the board members of NVIDIA and Intel?",
+      "query_type": "custom",
+      "difficulty": "",
+      "query_id": "Q-d7995b07",
+      "latency_s": 114.4,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who are the board members of NVIDIA Corporation?",
+          "tool": "graph"
+        },
+        {
+          "question": "Who are the board members of Intel Corporation?",
+          "tool": "graph"
+        },
+        {
+          "question": "What is the overlap between the board members of NVIDIA and Intel?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "verified",
+        "verified",
+        "flagged"
+      ],
+      "tool_calls": {
+        "graph": 3,
+        "vector": 1
+      },
+      "escalations": 1,
+      "escalation_gains": [
+        0.18
+      ],
+      "confidence_scores": [
+        0.92,
+        0.92,
+        0.1,
+        0.28
+      ],
+      "claims": 7,
+      "verified_claims": 7,
+      "claims_detail": [
+        {
+          "claim": "Jen-Hsun Huang is a board member of NVIDIA Corporation.",
+          "verified": true,
+          "sub_question_id": "SQ-65a48e02",
+          "notes": []
+        },
+        {
+          "claim": "A. Brooke Seawell is a board member of NVIDIA Corporation.",
+          "verified": true,
+          "sub_question_id": "SQ-65a48e02",
+          "notes": []
+        },
+        {
+          "claim": "Timothy S. Teter is a board member of NVIDIA Corporation.",
+          "verified": true,
+          "sub_question_id": "SQ-65a48e02",
+          "notes": []
+        },
+        {
+          "claim": "Lip-Bu Tan is a board member of Intel Corporation.",
+          "verified": true,
+          "sub_question_id": "SQ-1fd063ef",
+          "notes": []
+        },
+        {
+          "claim": "Alyssa H. Henry is a board member of Intel Corporation.",
+          "verified": true,
+          "sub_question_id": "SQ-1fd063ef",
+          "notes": []
+        },
+        {
+          "claim": "Andrea J. Goldsmith is a board member of Intel Corporation.",
+          "verified": true,
+          "sub_question_id": "SQ-1fd063ef",
+          "notes": []
+        },
+        {
+          "claim": "Dr. Dabiri is a board member of NVIDIA.",
+          "verified": true,
+          "sub_question_id": "SQ-db34071c",
+          "notes": []
+        }
+      ],
+      "vision_calls": 0,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": null,
+      "entity_recall": null,
+      "missing_entities": [],
+      "final_answer": "There is no overlap between the board members of NVIDIA and Intel based on the provided findings. The board members of NVIDIA include Jen-Hsun Huang, A. Brooke Seawell, and Timothy S. Teter, while the board members of Intel include Lip-Bu Tan, Alyssa H. Henry, and Andrea J. Goldsmith. Dr. Dabiri is a board member of NVIDIA but is not listed as a board member of Intel.\n\n* Jen-Hsun Huang is a board member of NVIDIA Corporation. [E1: Knowledge Graph, ]\n* A. Brooke Seawell is a board member of NVIDIA Corporation. [E1: Knowledge Graph, ]\n* Timothy S. Teter is a board member of NVIDIA Corporation. ["
+    },
+    {
+      "query": "Who is the CEO of Applied Materials?",
+      "query_type": "custom",
+      "difficulty": "",
+      "query_id": "Q-ff045547",
+      "latency_s": 66.2,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who is the CEO of NVIDIA Corporation?",
+          "tool": "graph"
+        },
+        {
+          "question": "What risk factors does NVIDIA report regarding competition in the semiconductor industry?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "flagged",
+        "flagged"
+      ],
+      "tool_calls": {
+        "graph": 2,
+        "vector": 2
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        0.0,
+        0.0
+      ],
+      "confidence_scores": [
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "claims": 0,
+      "verified_claims": 0,
+      "claims_detail": [],
+      "vision_calls": 0,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": null,
+      "entity_recall": null,
+      "missing_entities": [],
+      "final_answer": "The indexed filings don't contain enough evidence to answer this question reliably.\n\nThe retrieval system tried: graph, vector, and none produced meaningful evidence. The information may not be in the indexed filings, or the knowledge graph may not yet contain the required entities."
+    }
+  ]
+}

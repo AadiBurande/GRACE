@@ -1,0 +1,581 @@
+{
+ "CH-1ef44865": [
+  {
+   "name": "Lisa Su",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-f69f1945": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  },
+  {
+   "name": "Raja Koduri",
+   "roles": [
+    "executive"
+   ],
+   "title": "Chief Architect"
+  },
+  {
+   "name": "Scott A. Gardiner",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Rajneesh Nanda",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Global Operations"
+  },
+  {
+   "name": "Rajesh Nandwana",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Global Sales and Marketing"
+  },
+  {
+   "name": "John P. Taylor",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, General Counsel and Corporate Secretary"
+  },
+  {
+   "name": "Rajesh Nandwana",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Global Sales and Marketing"
+  },
+  {
+   "name": "John P. Taylor",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, General Counsel and Corporate Secretary"
+  },
+  {
+   "name": "Rajneesh Nanda",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Global Operations"
+  },
+  {
+   "name": "Scott A. Gardiner",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  }
+ ],
+ "CH-185c56d6": [
+  {
+   "name": "Dr. Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  }
+ ],
+ "CH-b9869bc4": [
+  {
+   "name": "Dr. Su",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-ddf9cf43": [
+  {
+   "name": "Nora M. Denzel",
+   "roles": [
+    "director",
+    "Lead Independent Director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Michael P. Gelsinger",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Abhi Y. Talwalkar",
+   "roles": [
+    "director",
+    "Chair of Innovation and Technology Committee",
+    "Member of Compensation and Leadership Resources Committee"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-a9f32b84": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  }
+ ],
+ "CH-6bff64cf": [
+  {
+   "name": "Abhi Y. Talwalkar",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Elizabeth W. Vanderslice",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-d14e6d60": [
+  {
+   "name": "Lisa Su",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-495a2144": [
+  {
+   "name": "Dr. Su",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-bdfff6d6": [
+  {
+   "name": "Dr. Lisa Su",
+   "roles": [
+    "ceo",
+    "chair"
+   ],
+   "title": "Chair, President and Chief Executive Officer"
+  },
+  {
+   "name": "Ms. Nora Denzel",
+   "roles": [
+    "director"
+   ],
+   "title": "Lead Independent Director"
+  }
+ ],
+ "CH-450ce47e": [
+  {
+   "name": "Dr. Lisa T. Su",
+   "roles": [
+    "ceo",
+    "chair"
+   ],
+   "title": "AMD Chair, President and Chief Executive Officer"
+  },
+  {
+   "name": "Jon A. Olson",
+   "roles": [
+    "executive"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "O",
+   "roles": [
+    "executive"
+   ],
+   "title": "Director"
+  }
+ ],
+ "CH-4bcbc0d9": [],
+ "CH-a6e3ae23": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  },
+  {
+   "name": "Deirdre O'Brien",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Raja Koduri",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Technology Officer"
+  },
+  {
+   "name": "Lisa Su",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Client Segment"
+  },
+  {
+   "name": "Renee James",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Graphics and Gaming Group"
+  },
+  {
+   "name": "Sandra Rivera",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Data Center Group"
+  },
+  {
+   "name": "Kathy Winter",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Mobile and Semi-Custom Group"
+  },
+  {
+   "name": "Suzanne Vautrinot",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and General Counsel"
+  },
+  {
+   "name": "Helen Wong",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Foundry Group"
+  },
+  {
+   "name": "Sandra Rivera",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Data Center Group"
+  },
+  {
+   "name": "Suzanne Vautrinot",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and General Counsel"
+  },
+  {
+   "name": "Helen Wong",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Foundry Group"
+  },
+  {
+   "name": "Lisa Su",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Client Segment"
+  },
+  {
+   "name": "Raja Koduri",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Technology Officer"
+  },
+  {
+   "name": "Deirdre O'Brien",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Kathy Winter",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Mobile and Semi-Custom Group"
+  },
+  {
+   "name": "Sandra Rivera",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Data Center Group"
+  }
+ ],
+ "CH-d46d5b96": [
+  {
+   "name": "Lisa Su",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-c91457b9": [
+  {
+   "name": "Lisa T. Su",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-f27062ba": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  },
+  {
+   "name": "Raja M. Koduri",
+   "roles": [
+    "executive"
+   ],
+   "title": "Chief Architect"
+  },
+  {
+   "name": "Scott A. Gardiner",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Rajneesh N. Pandey",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Client Computing Group"
+  },
+  {
+   "name": "Rajesh N. Nair",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Graphics and Enterprise Business Group"
+  },
+  {
+   "name": "John J. Hennessy IV",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "John J. Hennessy III",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "John J. Hennessy II",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "John J. Hennessy I",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "John J. Hennessy",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "John J. Hennessy",
+   "roles": [
+    "chair"
+   ],
+   "title": "Chairman of the Board"
+  }
+ ],
+ "CH-1e0de2f3": [
+  {
+   "name": "Nora M. Denzel",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Michael P. Gregoire",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Joseph A. Householder",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John W. Marren",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jon A. Olson",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Lisa T. Su",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Abhi Y. Talwalkar",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Elizabeth W. Vanderslice",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-650d0675": [
+  {
+   "name": "Lisa T. Su",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Nora M. Denzel",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark Durcan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Michael P. Gregoire",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Joseph A. Householder",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John W. Marren",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jon A. Olson",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Abhi Y. Talwalkar",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jean Hu",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ava Hahn",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Forrest Norrod",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark Papermaster",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Victor Peng",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ]
+}

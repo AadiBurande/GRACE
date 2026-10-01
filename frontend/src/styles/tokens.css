@@ -1,0 +1,280 @@
+/*
+ * GRACE design tokens
+ * ──────────────────────────────────────────────────────────────────
+ * Stripe-inspired (see frontend/DESIGN.md): white / cool off-white
+ * canvas, deep-navy ink, one indigo accent, an atmospheric gradient
+ * mesh reserved for hero moments, thin display type with negative
+ * tracking and tabular figures for every number.
+ *
+ * Two themes, selected by <html data-theme="light|dark"> (set before
+ * first paint by the script in index.html, then by useTheme).
+ *
+ * Status colours keep one meaning everywhere:
+ *   verified = accepted, escalate = mid confidence / escalated,
+ *   flagged = low confidence / failed. Never colour alone — every
+ *   status also carries an icon and a word.
+ */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg:             #ffffff;
+  --bg-soft:        #f6f9fc;
+  --surface:        #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f6f9fc;
+  --surface-hover:  #f1f4f9;
+  --overlay:        rgba(10, 37, 64, 0.32);
+
+  /* Text */
+  --text:   #0d253d;
+  --text-2: #425466;
+  --text-3: #5b6b82;
+  --text-inverse: #ffffff;
+
+  /* Lines */
+  --hairline:        #e3e8ee;
+  --hairline-strong: #cdd6e1;
+  --hairline-input:  #a8c3de;
+
+  /* Accent (indigo) */
+  --primary:       #533afd;
+  --primary-hover: #4434d4;
+  --primary-press: #2e2b8c;
+  --primary-text:  #4434d4;
+  --primary-bg:    #efedff;
+  --primary-ring:  rgba(83, 58, 253, 0.35);
+  --on-primary:    #ffffff;
+
+  /* Status */
+  --verified:      #10b48a;
+  --verified-text: #0a7a5e;
+  --verified-bg:   #e6f7f1;
+  --escalate:      #e8a33d;
+  --escalate-text: #8f5200;
+  --escalate-bg:   #fdf3e2;
+  --flagged:       #ea2261;
+  --flagged-text:  #c01650;
+  --flagged-bg:    #fdebf1;
+
+  /* Evidence "paper" */
+  --paper:      #fbfcfe;
+  --paper-text: #1f3247;
+
+  /* Elevation — tinted with the navy, one light source from above */
+  --shadow-1: 0 1px 3px rgba(0, 55, 112, 0.08);
+  --shadow-2: 0 8px 24px rgba(0, 55, 112, 0.08), 0 2px 6px rgba(0, 55, 112, 0.04);
+  --shadow-3: 0 24px 60px rgba(0, 45, 100, 0.16), 0 6px 16px rgba(0, 45, 100, 0.06);
+
+  /* Gradient mesh stops */
+  --mesh-1: #ffb86b;
+  --mesh-2: #ff6fa8;
+  --mesh-3: #a58bff;
+  --mesh-4: #533afd;
+  --mesh-5: #7fd4ff;
+  --mesh-opacity: 0.9;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg:             #0b1221;
+  --bg-soft:        #0e1628;
+  --surface:        #111a2e;
+  --surface-raised: #16213a;
+  --surface-sunken: #0a101d;
+  --surface-hover:  #1a2744;
+  --overlay:        rgba(3, 7, 16, 0.6);
+
+  --text:   #e8edf6;
+  --text-2: #b0bdd2;
+  --text-3: #8f9db5;
+  --text-inverse: #0b1221;
+
+  --hairline:        rgba(214, 226, 245, 0.09);
+  --hairline-strong: rgba(214, 226, 245, 0.16);
+  --hairline-input:  rgba(214, 226, 245, 0.22);
+
+  --primary:       #635bff;
+  --primary-hover: #7a73ff;
+  --primary-press: #4f47e6;
+  --primary-text:  #aaa4ff;
+  --primary-bg:    rgba(99, 91, 255, 0.16);
+  --primary-ring:  rgba(143, 136, 255, 0.5);
+  --on-primary:    #ffffff;
+
+  --verified:      #34d3a6;
+  --verified-text: #5fe0bb;
+  --verified-bg:   rgba(52, 211, 166, 0.12);
+  --escalate:      #f5b454;
+  --escalate-text: #f7c275;
+  --escalate-bg:   rgba(245, 180, 84, 0.12);
+  --flagged:       #ff5c8a;
+  --flagged-text:  #ff8dad;
+  --flagged-bg:    rgba(255, 92, 138, 0.12);
+
+  --paper:      #0f1829;
+  --paper-text: #d9e1ee;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 10px 30px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-3: 0 28px 70px rgba(0, 0, 0, 0.55), 0 8px 20px rgba(0, 0, 0, 0.3);
+
+  --mesh-1: #c26a1f;
+  --mesh-2: #b3246b;
+  --mesh-3: #5b3fd6;
+  --mesh-4: #2a1fa8;
+  --mesh-5: #1d6fa3;
+  --mesh-opacity: 0.55;
+}
+
+:root {
+  /* Spacing (8px base, dashboard density) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* Radius rule: buttons & tags are pills, inputs 8px, cards 12px, large chrome 16px */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Type */
+  --font-sans: 'Geist', 'SF Pro Display', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --text-display-xl: clamp(2.25rem, 1.4rem + 3.2vw, 3.5rem);
+  --text-display-lg: clamp(1.75rem, 1.3rem + 1.6vw, 2.25rem);
+  --text-display:    1.625rem;
+  --text-heading:    1.25rem;
+  --text-heading-sm: 1.0625rem;
+  --text-body:       0.9375rem;
+  --text-body-sm:    0.875rem;
+  --text-caption:    0.8125rem;
+  --text-micro:      0.75rem;
+
+  --lh-tight: 1.1;
+  --lh-snug:  1.3;
+  --lh-body:  1.55;
+
+  /* Layers */
+  --z-sticky: 10;
+  --z-sidebar: 30;
+  --z-sheet: 40;
+  --z-modal: 50;
+  --z-palette: 60;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur: 220ms;
+  --dur-slow: 400ms;
+
+  --sidebar-w: 248px;
+}
+
+/* ── Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  color: var(--text);
+  background-color: var(--bg);
+  min-height: 100dvh;
+  transition: background-color var(--dur) ease, color var(--dur) ease;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+a {
+  color: var(--primary-text);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration: underline; }
+
+button { font: inherit; color: inherit; }
+
+button, a, [role='button'], [role='tab'], [role='option'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep keyboard-focused elements clear of the workspace's sticky header */
+html:has(.ws) { scroll-padding-top: 180px; }
+
+code, pre, kbd, .mono {
+  font-family: var(--font-mono);
+}
+
+/* Every number reads as tabular data */
+.num, time { font-variant-numeric: tabular-nums; }
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--primary-bg);
+  color: var(--text);
+}
+
+/* Scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--hairline-strong) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 8px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

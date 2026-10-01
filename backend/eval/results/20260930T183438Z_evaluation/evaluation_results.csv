@@ -1,0 +1,2 @@
+key,mode,questions,errors,answer_correctness,key_term_recall,faithfulness,answer_relevancy,context_precision,tool_selection_accuracy,escalation_catch_rate,avg_latency_s
+D,full system,8,0,0.562,0.75,,,,0.812,0.286,36.788

@@ -1,0 +1,145 @@
+.ws {
+  --ws-header-h: 144px;
+  min-height: 100dvh;
+  background: var(--bg-soft);
+}
+
+/* ── Sticky header ── */
+.ws__header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--hairline);
+}
+.ws__header-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--sp-4) var(--sp-6) var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.ws__title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-4); }
+.ws__title-block { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+
+.ws__resolution {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+  max-width: 70ch;
+}
+
+.ws__question {
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  max-width: 70ch;
+}
+
+.ws__status {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-bg);
+  color: var(--primary-text);
+  font-size: var(--text-micro);
+  font-weight: 500;
+}
+.ws__status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.ws__status:not(.ws__status--done):not(.ws__status--error) .ws__status-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+.ws__status--done { background: var(--verified-bg); color: var(--verified-text); }
+.ws__status--error { background: var(--flagged-bg); color: var(--flagged-text); }
+.ws__status--queued { background: var(--escalate-bg); color: var(--escalate-text); }
+
+.ws__actions { display: flex; gap: var(--sp-2); flex-shrink: 0; }
+
+.ws__sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  flex-wrap: wrap;
+}
+.ws__follow-up { flex: 0 1 420px; min-width: 260px; }
+
+/* ── Notices ── */
+.ws__notices {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--sp-4) var(--sp-6) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.ws__notices:empty { display: none; }
+
+/* ── Grid ── */
+.ws__grid {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--sp-4) var(--sp-6) var(--sp-8);
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr) 400px;
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.ws__rail,
+.ws__evidence {
+  position: sticky;
+  top: calc(var(--ws-header-h) + var(--sp-4));
+  max-height: calc(100dvh - var(--ws-header-h) - var(--sp-6));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ws__main { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; }
+
+.ws__skeletons { display: flex; flex-direction: column; gap: var(--sp-2); }
+.ws__waiting { font-size: var(--text-caption); color: var(--text-3); }
+
+.ws__evidence-empty { background: var(--surface); }
+.ws__evidence-empty .empty-state p { max-width: 34ch; }
+
+/* ── Medium: evidence becomes a slide-over sheet ── */
+@media (max-width: 1599px) {
+  .ws__grid { grid-template-columns: 272px minmax(0, 1fr); }
+  .ws__evidence {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    grid-column: 1 / -1;
+    height: 0;
+  }
+  .ws__evidence-empty { display: none; }
+}
+
+/* ── Narrow: single column ── */
+@media (max-width: 959px) {
+  .ws__header { top: 56px; }
+  .ws__header-inner, .ws__notices, .ws__grid { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+  .ws__grid { grid-template-columns: minmax(0, 1fr); }
+  .ws__rail { position: static; max-height: none; overflow: visible; min-width: 0; }
+  .ws__follow-up { flex-basis: 100%; }
+}
+
+@media (max-width: 640px) {
+  .ws__title-row { flex-direction: column; }
+  .ws__sub-row .steps { overflow-x: auto; max-width: 100%; }
+}
+
+.ws__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-sheet) - 1);
+  background: var(--overlay);
+  animation: fade-in var(--dur) ease;
+}

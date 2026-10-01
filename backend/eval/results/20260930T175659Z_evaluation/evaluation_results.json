@@ -1,0 +1,720 @@
+{
+ "summary": {
+  "D": {
+   "mode": "full system",
+   "questions": 6,
+   "errors": 0,
+   "answer_correctness": 0.167,
+   "key_term_recall": 0.333,
+   "faithfulness": null,
+   "answer_relevancy": null,
+   "context_precision": null,
+   "tool_selection_accuracy": 0.75,
+   "escalation_catch_rate": 0.0,
+   "weak_first_tool_subquestions": 6,
+   "avg_latency_s": 40.433,
+   "correctness_by_category": {
+    "chart_interpretation": 1.0,
+    "cross_company": 0.0,
+    "direct_factual": 0.0,
+    "financial_metric": 0.0,
+    "multi_hop_graph": 0.0
+   }
+  }
+ },
+ "records": [
+  {
+   "id": "EV-06",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Which audit firm audits Applied Materials?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "vector"
+   ],
+   "sub_questions": [
+    "Which audit firm audits Applied Materials?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-2d0316ad",
+     "question": "Which audit firm audits Applied Materials?",
+     "tool": "vector",
+     "raw_confidence": 0.0,
+     "latency_ms": 1388.5722160339355,
+     "source_refs_count": 0,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "graph"
+    },
+    {
+     "sub_question_id": "SQ-2d0316ad",
+     "question": "Which audit firm audits Applied Materials?",
+     "tool": "graph",
+     "raw_confidence": 0.1,
+     "latency_ms": 4465.132713317871,
+     "source_refs_count": 0,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-2d0316ad",
+     "question": "Which audit firm audits Applied Materials?",
+     "tool": "vision",
+     "raw_confidence": 0.3,
+     "latency_ms": 6916.2757396698,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.28,
+     "confidence_justification": "The evidence mentions Applied Materials but does not provide any information about the audit firm that audits the company."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-2d0316ad",
+     "from_tool": "vector",
+     "to_tool": "graph",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-c281a559",
+     "timestamp": "2026-09-30T17:57:11.697278+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-2d0316ad",
+     "from_tool": "graph",
+     "to_tool": "vision",
+     "old_confidence": 0.1,
+     "new_confidence": 0.28,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-c281a559",
+     "timestamp": "2026-09-30T17:57:16.163413+00:00"
+    }
+   ],
+   "claims": [],
+   "confidence_scores": {
+    "SQ-2d0316ad": 0.28
+   },
+   "latency_s": 37.7,
+   "answer": "The indexed filings don't contain enough evidence to answer this question reliably.\n\nNot found: The evidence does not provide information about the audit firm that audits Applied Materials.",
+   "n_contexts": 1,
+   "key_term_recall": 0.0,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 1,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "incorrect",
+    "score": 0.0,
+    "reason": "Candidate answer states there is no evidence, while the reference answer provides a specific audit firm."
+   }
+  },
+  {
+   "id": "EV-07",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CFO of the company whose CEO is Lisa Su?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "graph"
+   ],
+   "sub_questions": [
+    "Who is the CEO of the company whose CEO is Lisa Su?",
+    "Who is the CFO of the company identified in the previous sub-question?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-c8eb5d1f",
+     "question": "Who is the CEO of the company whose CEO is Lisa Su?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 111.16838455200195,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence directly states that Lisa T. Su is the CEO of Advanced Micro Devices, which is the company whose CEO is Lisa Su."
+    },
+    {
+     "sub_question_id": "SQ-8a0678c7",
+     "question": "Who is the CFO of the company identified in the previous sub-question?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 7763.657569885254,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not provide any information about the CFO of the company identified in the previous sub-question.",
+     "escalated_to": "vector"
+    },
+    {
+     "sub_question_id": "SQ-8a0678c7",
+     "question": "Who is the CFO of the company identified in the previous sub-question?",
+     "tool": "vector",
+     "raw_confidence": 0.0,
+     "latency_ms": 1516.7551040649414,
+     "source_refs_count": 0,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-8a0678c7",
+     "question": "Who is the CFO of the company identified in the previous sub-question?",
+     "tool": "vision",
+     "raw_confidence": 0.3,
+     "latency_ms": 6843.043565750122,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not address the question about the CFO of the company identified in the previous sub-question."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-8a0678c7",
+     "from_tool": "graph",
+     "to_tool": "vector",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "The evidence does not provide any information about the CFO of the company identified in the previous sub-question.",
+     "query_id": "Q-ecdc7f48",
+     "timestamp": "2026-09-30T17:58:02.385287+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-8a0678c7",
+     "from_tool": "vector",
+     "to_tool": "vision",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-ecdc7f48",
+     "timestamp": "2026-09-30T17:58:03.902565+00:00"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Lisa T. Su is the CEO of Advanced Micro Devices.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-c8eb5d1f"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-c8eb5d1f": 0.92,
+    "SQ-8a0678c7": 0.1
+   },
+   "latency_s": 48.3,
+   "answer": "The evidence does not provide information about the CFO of the company whose CEO is Lisa Su, who is the CEO of Advanced Micro Devices.\n\n* Lisa T. Su is the CEO of Advanced Micro Devices. [E1: Knowledge Graph, ]\n\nNot found: The evidence does not provide information about the CFO of the company whose CEO is Lisa Su.",
+   "n_contexts": 3,
+   "key_term_recall": 0.0,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 1,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "incorrect",
+    "score": 0.0,
+    "reason": "No CFO is mentioned for Lisa Su's company."
+   }
+  },
+  {
+   "id": "EV-10",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CFO of the company led by Timothy Archer?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "graph"
+   ],
+   "sub_questions": [
+    "Who is the CEO of the company led by Timothy Archer?",
+    "What is the CFO of the company whose CEO is the person identified in the previous sub-question?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-86d9dcb1",
+     "question": "Who is the CEO of the company led by Timothy Archer?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 63.055992126464844,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.62,
+     "confidence_justification": "The evidence mentions Timothy M. Archer but does not specify his role as the CEO of the company he leads.",
+     "escalated_to": "vector"
+    },
+    {
+     "sub_question_id": "SQ-86d9dcb1",
+     "question": "Who is the CEO of the company led by Timothy Archer?",
+     "tool": "vector",
+     "raw_confidence": 0.0,
+     "latency_ms": 1298.1648445129395,
+     "source_refs_count": 0,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-86d9dcb1",
+     "question": "Who is the CEO of the company led by Timothy Archer?",
+     "tool": "vision",
+     "raw_confidence": 0.3,
+     "latency_ms": 7444.281578063965,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not address the question about the CEO of the company led by Timothy Archer."
+    },
+    {
+     "sub_question_id": "SQ-db674e34",
+     "question": "What is the CFO of the company whose CEO is the person identified in the previous sub-question?",
+     "tool": "graph",
+     "raw_confidence": 0.1,
+     "latency_ms": 8962.62264251709,
+     "source_refs_count": 0,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "vector"
+    },
+    {
+     "sub_question_id": "SQ-db674e34",
+     "question": "What is the CFO of the company whose CEO is the person identified in the previous sub-question?",
+     "tool": "vector",
+     "raw_confidence": 0.0,
+     "latency_ms": 1391.1287784576416,
+     "source_refs_count": 0,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-db674e34",
+     "question": "What is the CFO of the company whose CEO is the person identified in the previous sub-question?",
+     "tool": "vision",
+     "raw_confidence": 0.3,
+     "latency_ms": 6986.546754837036,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not address the CFO of the company whose CEO was identified in the previous sub-question."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-86d9dcb1",
+     "from_tool": "graph",
+     "to_tool": "vector",
+     "old_confidence": 0.62,
+     "new_confidence": 0.1,
+     "reason": "The evidence mentions Timothy M. Archer but does not specify his role as the CEO of the company he leads.",
+     "query_id": "Q-03c38bef",
+     "timestamp": "2026-09-30T17:58:41.702343+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-86d9dcb1",
+     "from_tool": "vector",
+     "to_tool": "vision",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-03c38bef",
+     "timestamp": "2026-09-30T17:58:43.001573+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-db674e34",
+     "from_tool": "graph",
+     "to_tool": "vector",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-03c38bef",
+     "timestamp": "2026-09-30T17:59:10.636580+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-db674e34",
+     "from_tool": "vector",
+     "to_tool": "vision",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-03c38bef",
+     "timestamp": "2026-09-30T17:59:12.028227+00:00"
+    }
+   ],
+   "claims": [],
+   "confidence_scores": {
+    "SQ-86d9dcb1": 0.62,
+    "SQ-db674e34": 0.1
+   },
+   "latency_s": 65.3,
+   "answer": "The indexed filings don't contain enough evidence to answer this question reliably.\n\nNot found: The evidence does not provide the name of the CEO of the company led by Timothy Archer.\nNot found: The evidence does not provide information about the CFO of the company led by Timothy Archer.",
+   "n_contexts": 3,
+   "key_term_recall": 0.0,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 2,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "incorrect",
+    "score": 0.0,
+    "reason": "No CFO name is provided."
+   }
+  },
+  {
+   "id": "EV-14",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "cross_company",
+   "difficulty": "hard",
+   "question": "Do AMD and Intel share any board members?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "graph"
+   ],
+   "sub_questions": [
+    "What board members does AMD have?",
+    "What board members does Intel have?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-50e48aef",
+     "question": "What board members does AMD have?",
+     "tool": "graph",
+     "raw_confidence": 0.95,
+     "latency_ms": 12.350082397460938,
+     "source_refs_count": 10,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence lists the board members of AMD with their titles, which directly answers the sub-question."
+    },
+    {
+     "sub_question_id": "SQ-e9a4d047",
+     "question": "What board members does Intel have?",
+     "tool": "graph",
+     "raw_confidence": 0.95,
+     "latency_ms": 15.44952392578125,
+     "source_refs_count": 11,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence lists the board members of Intel with their titles, which directly answers the sub-question."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "Advanced Micro Devices has board members Abhi Y. Talwalkar, Elizabeth W. Vanderslice, and John W. Marren.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-50e48aef"
+    },
+    {
+     "claim": "Intel Corporation has board members including Dion J. Weisler.",
+     "source_ids": [
+      "E2: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E2"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-e9a4d047"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-50e48aef": 0.92,
+    "SQ-e9a4d047": 0.92
+   },
+   "latency_s": 24.0,
+   "answer": "AMD has board members Abhi Y. Talwalkar, Elizabeth W. Vanderslice, and John W. Marren, while Intel Corporation has board members including Dion J. Weisler. There is no overlap in board members between AMD and Intel based on the provided information.\n\n* Advanced Micro Devices has board members Abhi Y. Talwalkar, Elizabeth W. Vanderslice, and John W. Marren. [E1: Knowledge Graph, ]\n* Intel Corporation has board members including Dion J. Weisler. [E2: Knowledge Graph, ]",
+   "n_contexts": 2,
+   "key_term_recall": 1.0,
+   "tool_selection_accuracy": 0.5,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "incorrect",
+    "score": 0.0,
+    "reason": "It lists board members for both companies, contradicting the reference answer."
+   }
+  },
+  {
+   "id": "EV-20",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "What was Intel's net revenue in 2025?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "vector"
+   ],
+   "sub_questions": [
+    "What was Intel's net revenue in 2025 according to its SEC filings?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-ae6bb6f5",
+     "question": "What was Intel's net revenue in 2025 according to its SEC filings?",
+     "tool": "vector",
+     "raw_confidence": 0.0,
+     "latency_ms": 1529.8101902008057,
+     "source_refs_count": 0,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "graph"
+    },
+    {
+     "sub_question_id": "SQ-ae6bb6f5",
+     "question": "What was Intel's net revenue in 2025 according to its SEC filings?",
+     "tool": "graph",
+     "raw_confidence": 0.1,
+     "latency_ms": 4438.226938247681,
+     "source_refs_count": 0,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-ae6bb6f5",
+     "question": "What was Intel's net revenue in 2025 according to its SEC filings?",
+     "tool": "vision",
+     "raw_confidence": 0.3,
+     "latency_ms": 6950.68883895874,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not address Intel's net revenue in 2025 according to SEC filings; instead, it provides a pay vs performance chart."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-ae6bb6f5",
+     "from_tool": "vector",
+     "to_tool": "graph",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-dd3907f6",
+     "timestamp": "2026-09-30T18:00:07.383772+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-ae6bb6f5",
+     "from_tool": "graph",
+     "to_tool": "vision",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-dd3907f6",
+     "timestamp": "2026-09-30T18:00:11.822998+00:00"
+    }
+   ],
+   "claims": [],
+   "confidence_scores": {
+    "SQ-ae6bb6f5": 0.1
+   },
+   "latency_s": 28.9,
+   "answer": "The indexed filings don't contain enough evidence to answer this question reliably.\n\nThe retrieval system tried: vector, and none produced meaningful evidence. The information may not be in the indexed filings, or the knowledge graph may not yet contain the required entities.",
+   "n_contexts": 0,
+   "key_term_recall": 0.0,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 1,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "incorrect",
+    "score": 0.0,
+    "reason": "No data on 2025 revenue"
+   }
+  },
+  {
+   "id": "EV-34",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "What does AMD compare its stock against in its cumulative total return graph?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "vector"
+   ],
+   "sub_questions": [
+    "What does AMD's 10-K disclose about its stock in its cumulative total return graph?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-1ba61a25",
+     "question": "What does AMD's 10-K disclose about its stock in its cumulative total return graph?",
+     "tool": "vector",
+     "raw_confidence": 0.0,
+     "latency_ms": 1446.3648796081543,
+     "source_refs_count": 0,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "graph"
+    },
+    {
+     "sub_question_id": "SQ-1ba61a25",
+     "question": "What does AMD's 10-K disclose about its stock in its cumulative total return graph?",
+     "tool": "graph",
+     "raw_confidence": 0.0,
+     "latency_ms": 4845.2911376953125,
+     "source_refs_count": 0,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-1ba61a25",
+     "question": "What does AMD's 10-K disclose about its stock in its cumulative total return graph?",
+     "tool": "vision",
+     "raw_confidence": 0.75,
+     "latency_ms": 8353.664636611938,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.62,
+     "confidence_justification": "The evidence provides a cumulative total return graph for AMD, but does not disclose specific information about AMD's stock as requested by the sub-question."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-1ba61a25",
+     "from_tool": "vector",
+     "to_tool": "graph",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-91dffb7c",
+     "timestamp": "2026-09-30T18:00:39.141667+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-1ba61a25",
+     "from_tool": "graph",
+     "to_tool": "vision",
+     "old_confidence": 0.1,
+     "new_confidence": 0.62,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-91dffb7c",
+     "timestamp": "2026-09-30T18:00:43.988483+00:00"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "AMD's 10-K shows its cumulative total return graph comparing the stock performance of Advanced Micro Devices, Inc., the S&P 500 Index, and the S&P 500 Semiconductors Index.",
+     "source_ids": [
+      "E1: DOC-AMD-10-K-2026, , p.39-39"
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-1ba61a25"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-1ba61a25": 0.62
+   },
+   "latency_s": 38.4,
+   "answer": "AMD's cumulative total return graph compares the stock performance of Advanced Micro Devices, Inc., the S&P 500 Index, and the S&P 500 Semiconductors Index.\n\n* AMD's 10-K shows its cumulative total return graph comparing the stock performance of Advanced Micro Devices, Inc., the S&P 500 Index, and the S&P 500 Semiconductors Index. [E1: DOC-AMD-10-K-2026, , p.39-39]",
+   "n_contexts": 1,
+   "key_term_recall": 1.0,
+   "tool_selection_accuracy": 0.0,
+   "escalation": {
+    "weak_first_tool": 1,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,575 @@
+{
+ "CH-729af294": [
+  {
+   "name": "Jensen Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Co-Chief Executive Officer",
+   "roles": [
+    "interim_ceo"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-1c6f80ad": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President, Chief Executive Officer, and a member of the Board"
+  },
+  {
+   "name": "DAWN HUDSON",
+   "roles": [
+    "director"
+   ],
+   "title": "Independent Director Financial Expert"
+  },
+  {
+   "name": "HARVEY C. JONES",
+   "roles": [
+    "director"
+   ],
+   "title": "Independent Director Financial Expert"
+  },
+  {
+   "name": "MELISSA B. LORA",
+   "roles": [
+    "director"
+   ],
+   "title": "Independent Director Financial Expert"
+  }
+ ],
+ "CH-50d35e52": [
+  {
+   "name": "ROBERT K. BURGESS",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "STEPHEN C. NEAL",
+   "roles": [
+    "director",
+    "lead director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "ELLEN OCHOA",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "A. BROOKE SEAWELL",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-35080f8b": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and CEO"
+  },
+  {
+   "name": "Colette M. Kress",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ajay K. Puri",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Debora Shoquist",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Timothy S. Teter",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Robert K. Burgess",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Tench Coxe",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John O. Dabiri",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Persis S. Drell",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Dawn Hudson",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Harvey C. Jones",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Stephen C. Neal",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ellen Ochoa",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "A. Brooke Seawell",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Aarti Shah",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark A. Stevens",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-36c54e27": [
+  {
+   "name": "Timothy S. Teter",
+   "roles": [
+    "secretary"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-914c4b1f": [],
+ "CH-c031f4cf": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Dawn Hudson",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Harvey C. Jones",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Melissa B. Lora",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Stephen C. Neal",
+   "roles": [
+    "director",
+    "lead director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ellen Ochoa",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "A. Brooke Seawell",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Aarti Shah",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark A. Stevens",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Tench Coxe",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-4876c277": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and CEO"
+  },
+  {
+   "name": "Colette M. Kress",
+   "roles": [
+    "executive"
+   ],
+   "title": "EVP and CFO"
+  },
+  {
+   "name": "Ajay K. Puri",
+   "roles": [
+    "executive"
+   ],
+   "title": "EVP, Worldwide Field Operations"
+  },
+  {
+   "name": "Debora Shoquist",
+   "roles": [
+    "executive"
+   ],
+   "title": "EVP, Operations"
+  },
+  {
+   "name": "Timothy S. Teter",
+   "roles": [
+    "executive"
+   ],
+   "title": "EVP, General Counsel and Secretary"
+  }
+ ],
+ "CH-cd1c8848": [
+  {
+   "name": "Jensen Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  },
+  {
+   "name": "Colette Kress",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Chief Financial Officer"
+  }
+ ],
+ "CH-fe67950c": [
+  {
+   "name": "Dawn Hudson",
+   "roles": [
+    "director",
+    "chair"
+   ],
+   "title": "Chairperson"
+  },
+  {
+   "name": "Tench Coxe",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John O. Dabiri",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Aarti Shah",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Stephen C. Neal",
+   "roles": [
+    "director",
+    "chair"
+   ],
+   "title": "Chairperson"
+  },
+  {
+   "name": "Persis S. Drell",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Harvey C. Jones",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ellen Ochoa",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark A. Stevens",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-7fc90b4d": [
+  {
+   "name": "Co-Chief Executive Officers",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-c384bf68": [
+  {
+   "name": "Timothy S. Teter",
+   "roles": [
+    "director"
+   ],
+   "title": "Secretary"
+  }
+ ],
+ "CH-25bbc1be": [
+  {
+   "name": "Timothy S. Teter",
+   "roles": [
+    "secretary"
+   ],
+   "title": "Secretary"
+  }
+ ],
+ "CH-10175717": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President & CEO, NVIDIA Corporation"
+  },
+  {
+   "name": "Dawn Hudson",
+   "roles": [
+    "executive"
+   ],
+   "title": "Chairperson"
+  },
+  {
+   "name": "Stephen C. Neal",
+   "roles": [
+    "director",
+    "chair"
+   ],
+   "title": "Chairperson"
+  },
+  {
+   "name": "Ellen Ochoa",
+   "roles": [
+    "director"
+   ],
+   "title": "Former Director, NASA Johnson Space Center"
+  },
+  {
+   "name": "A. Brooke Seawell",
+   "roles": [
+    "director",
+    "chair"
+   ],
+   "title": "Chairperson"
+  }
+ ],
+ "CH-9ab77d51": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Stephen C. Neal",
+   "roles": [
+    "interim_ceo"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Dawn Hudson",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Harvey C. Jones",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Melissa B. Lora",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "A. Brooke Seawell",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Aarti Shah",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Robert K. Burgess",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Tench Coxe",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John O. Dabiri",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Persis S. Drell",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ellen Ochoa",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-c11f374d": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-833bbde3": [
+  {
+   "name": "MELISSA B. LORA",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-04175388": [
+  {
+   "name": "Timothy S. Teter",
+   "roles": [
+    "director"
+   ],
+   "title": "Secretary"
+  }
+ ]
+}

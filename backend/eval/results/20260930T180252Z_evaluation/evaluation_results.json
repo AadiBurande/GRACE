@@ -1,0 +1,922 @@
+{
+ "summary": {
+  "D": {
+   "mode": "full system",
+   "questions": 8,
+   "errors": 0,
+   "answer_correctness": 0.25,
+   "key_term_recall": 0.5,
+   "faithfulness": null,
+   "answer_relevancy": null,
+   "context_precision": null,
+   "tool_selection_accuracy": 0.812,
+   "escalation_catch_rate": 0.143,
+   "weak_first_tool_subquestions": 7,
+   "avg_latency_s": 40.062,
+   "correctness_by_category": {
+    "chart_interpretation": 0.0,
+    "cross_company": 0.0,
+    "direct_factual": 0.0,
+    "financial_metric": 0.0,
+    "mixed_text_graph": 0.0,
+    "multi_hop_graph": 0.5,
+    "temporal": 1.0
+   }
+  }
+ },
+ "records": [
+  {
+   "id": "EV-06",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Which audit firm audits Applied Materials?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "vector"
+   ],
+   "sub_questions": [
+    "Which audit firm audits Applied Materials?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-90dc1b5e",
+     "question": "Which audit firm audits Applied Materials?",
+     "tool": "vector",
+     "raw_confidence": 0.6769405603408813,
+     "latency_ms": 935.546875,
+     "source_refs_count": 12,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.45,
+     "confidence_justification": "The evidence discusses the Audit Committee but does not specify which audit firm audits Applied Materials.",
+     "escalated_to": "graph"
+    },
+    {
+     "sub_question_id": "SQ-90dc1b5e",
+     "question": "Which audit firm audits Applied Materials?",
+     "tool": "graph",
+     "raw_confidence": 0.1,
+     "latency_ms": 4333.483457565308,
+     "source_refs_count": 0,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-90dc1b5e",
+     "question": "Which audit firm audits Applied Materials?",
+     "tool": "vision",
+     "raw_confidence": 0.3,
+     "latency_ms": 7069.251537322998,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.28,
+     "confidence_justification": "The evidence mentions Applied Materials but does not provide any information about the audit firm that audits the company."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-90dc1b5e",
+     "from_tool": "vector",
+     "to_tool": "graph",
+     "old_confidence": 0.45,
+     "new_confidence": 0.1,
+     "reason": "The evidence discusses the Audit Committee but does not specify which audit firm audits Applied Materials.",
+     "query_id": "Q-d8c13b9f",
+     "timestamp": "2026-09-30T18:03:04.738681+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-90dc1b5e",
+     "from_tool": "graph",
+     "to_tool": "vision",
+     "old_confidence": 0.1,
+     "new_confidence": 0.28,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-d8c13b9f",
+     "timestamp": "2026-09-30T18:03:09.073165+00:00"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The independent registered public accounting firm is responsible for auditing Applied's annual consolidated financial statements and Applied's internal control over financial reporting.",
+     "source_ids": [
+      "E6: DOC-AMAT-DEF14A-2026, Audit Committee, p.34-97",
+      "E7: DOC-AMAT-DEF14A-2025, Audit Committee, p.6-92"
+     ],
+     "evidence_ids": [
+      "E6",
+      "E7"
+     ],
+     "confidence": 0.65,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-90dc1b5e"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-90dc1b5e": 0.45
+   },
+   "latency_s": 45.3,
+   "answer": "The independent registered public accounting firm responsible for auditing Applied Materials' annual consolidated financial statements and internal control over financial reporting is not specified in the given evidence (E1).\n\n* The independent registered public accounting firm is responsible for auditing Applied's annual consolidated financial statements and Applied's internal control over financial reporting. [E6: DOC-AMAT-DEF14A-2026, Audit Committee, p.34-97], [E7: DOC-AMAT-DEF14A-2025, Audit Committee, p.6-92]",
+   "n_contexts": 13,
+   "key_term_recall": 0.0,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 1,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "incorrect",
+    "score": 0.0,
+    "reason": "Candidate answer does not specify the audit firm."
+   }
+  },
+  {
+   "id": "EV-07",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CFO of the company whose CEO is Lisa Su?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "graph"
+   ],
+   "sub_questions": [
+    "Who is the CEO of the company whose CEO is Lisa Su?",
+    "Who is the CFO of the company identified in the previous sub-question?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-b314ea1e",
+     "question": "Who is the CEO of the company whose CEO is Lisa Su?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 10.004758834838867,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence directly states that Lisa T. Su is the CEO of Advanced Micro Devices, which is the company whose CEO is Lisa Su."
+    },
+    {
+     "sub_question_id": "SQ-4d7dd5fd",
+     "question": "Who is the CFO of the company identified in the previous sub-question?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 204.01334762573242,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence provides the specific name of the CFO, Jean Hu, for the company Advanced Micro Devices, directly answering the sub-question."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "Lisa T. Su is the CEO of Advanced Micro Devices.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-b314ea1e"
+    },
+    {
+     "claim": "Jean Hu is the Executive Vice President, Chief Financial Officer and Treasurer (Principal Financial Officer) of Advanced Micro Devices.",
+     "source_ids": [
+      "E2: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E2"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-4d7dd5fd"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-b314ea1e": 0.92,
+    "SQ-4d7dd5fd": 0.92
+   },
+   "latency_s": 22.8,
+   "answer": "Jean Hu is the CFO of Advanced Micro Devices, the company where Lisa T. Su is the CEO.\n\n* Lisa T. Su is the CEO of Advanced Micro Devices. [E1: Knowledge Graph, ]\n* Jean Hu is the Executive Vice President, Chief Financial Officer and Treasurer (Principal Financial Officer) of Advanced Micro Devices. [E2: Knowledge Graph, ]",
+   "n_contexts": 2,
+   "key_term_recall": 1.0,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-10",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CFO of the company led by Timothy Archer?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "graph"
+   ],
+   "sub_questions": [
+    "Who is the CEO of the company led by Timothy Archer?",
+    "What is the CFO of the company whose CEO is the person identified in the previous sub-question?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-aa431201",
+     "question": "Who is the CEO of the company led by Timothy Archer?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 7.053852081298828,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.62,
+     "confidence_justification": "The evidence mentions Timothy M. Archer but does not specify his role as the CEO of the company he leads.",
+     "escalated_to": "vector"
+    },
+    {
+     "sub_question_id": "SQ-aa431201",
+     "question": "Who is the CEO of the company led by Timothy Archer?",
+     "tool": "vector",
+     "raw_confidence": 0.7413462400436401,
+     "latency_ms": 1377.1567344665527,
+     "source_refs_count": 12,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence clearly states that Timothy Archer has served as the Company’s President and Chief Executive Officer since December 5, 2018, directly answering the sub-question."
+    },
+    {
+     "sub_question_id": "SQ-275c2089",
+     "question": "What is the CFO of the company whose CEO is the person identified in the previous sub-question?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 42.180538177490234,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not provide any information about the CFO of the company whose CEO was identified in the previous sub-question.",
+     "escalated_to": "vector"
+    },
+    {
+     "sub_question_id": "SQ-275c2089",
+     "question": "What is the CFO of the company whose CEO is the person identified in the previous sub-question?",
+     "tool": "vector",
+     "raw_confidence": 0.7630218863487244,
+     "latency_ms": 1045.301914215088,
+     "source_refs_count": 12,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.62,
+     "confidence_justification": "Evidence addresses the question with sufficient specific detail.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-275c2089",
+     "question": "What is the CFO of the company whose CEO is the person identified in the previous sub-question?",
+     "tool": "vision",
+     "raw_confidence": 0.3,
+     "latency_ms": 6921.191692352295,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not address the question about the CFO of the company whose CEO was identified in the previous sub-question."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-aa431201",
+     "from_tool": "graph",
+     "to_tool": "vector",
+     "old_confidence": 0.62,
+     "new_confidence": 0.92,
+     "reason": "The evidence mentions Timothy M. Archer but does not specify his role as the CEO of the company he leads.",
+     "query_id": "Q-4247fbdb",
+     "timestamp": "2026-09-30T18:04:15.753057+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-275c2089",
+     "from_tool": "graph",
+     "to_tool": "vector",
+     "old_confidence": 0.1,
+     "new_confidence": 0.62,
+     "reason": "The evidence does not provide any information about the CFO of the company whose CEO was identified in the previous sub-question.",
+     "query_id": "Q-4247fbdb",
+     "timestamp": "2026-09-30T18:04:25.738675+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-275c2089",
+     "from_tool": "vector",
+     "to_tool": "vision",
+     "old_confidence": 0.62,
+     "new_confidence": 0.1,
+     "reason": "Evidence addresses the question with sufficient specific detail.",
+     "query_id": "Q-4247fbdb",
+     "timestamp": "2026-09-30T18:04:31.521723+00:00"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Timothy M. Archer has served as the Company’s President and Chief Executive Officer since December 5, 2018.",
+     "source_ids": [
+      "E1: Knowledge Graph, Knowledge graph query",
+      "E3: DOC-LRCX-DEF14A-2025, Audit Committee, p.24-126",
+      "E5: DOC-LRCX-10-K-2025, Item 10 Directors Officers, p.111-117"
+     ],
+     "evidence_ids": [
+      "E1",
+      "E3",
+      "E5"
+     ],
+     "confidence": 0.8,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-aa431201"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-aa431201": 0.92,
+    "SQ-275c2089": 0.62
+   },
+   "latency_s": 54.5,
+   "answer": "The evidence does not provide information about the CFO of the company led by Timothy Archer.\n\n* Timothy M. Archer has served as the Company’s President and Chief Executive Officer since December 5, 2018. [E1: Knowledge Graph, Knowledge graph query], [E3: DOC-LRCX-DEF14A-2025, Audit Committee, p.24-126], [E5: DOC-LRCX-10-K-2025, Item 10 Directors Officers, p.111-117]\n\nNot found: The evidence does not provide information about the CFO of the company led by Timothy Archer.",
+   "n_contexts": 27,
+   "key_term_recall": 0.0,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 2,
+    "recovered": 1,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "incorrect",
+    "score": 0.0,
+    "reason": "No CFO is mentioned."
+   }
+  },
+  {
+   "id": "EV-14",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "cross_company",
+   "difficulty": "hard",
+   "question": "Do AMD and Intel share any board members?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "graph"
+   ],
+   "sub_questions": [
+    "What board members does AMD have?",
+    "What board members does Intel have?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-a928d1fe",
+     "question": "What board members does AMD have?",
+     "tool": "graph",
+     "raw_confidence": 0.95,
+     "latency_ms": 5.681276321411133,
+     "source_refs_count": 10,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence lists the board members of AMD with their titles, which directly answers the sub-question."
+    },
+    {
+     "sub_question_id": "SQ-b51bb700",
+     "question": "What board members does Intel have?",
+     "tool": "graph",
+     "raw_confidence": 0.95,
+     "latency_ms": 8.092880249023438,
+     "source_refs_count": 11,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence lists the board members of Intel with their titles, which directly answers the sub-question."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "Advanced Micro Devices has board members Abhi Y. Talwalkar, Elizabeth W. Vanderslice, and John W. Marren.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-a928d1fe"
+    },
+    {
+     "claim": "Intel Corporation has board members including Dion J. Weisler.",
+     "source_ids": [
+      "E2: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E2"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-b51bb700"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-a928d1fe": 0.92,
+    "SQ-b51bb700": 0.92
+   },
+   "latency_s": 24.3,
+   "answer": "AMD has board members Abhi Y. Talwalkar, Elizabeth W. Vanderslice, and John W. Marren, while Intel Corporation has board members including Dion J. Weisler. There is no overlap in board members between AMD and Intel based on the provided information.\n\n* Advanced Micro Devices has board members Abhi Y. Talwalkar, Elizabeth W. Vanderslice, and John W. Marren. [E1: Knowledge Graph, ]\n* Intel Corporation has board members including Dion J. Weisler. [E2: Knowledge Graph, ]",
+   "n_contexts": 2,
+   "key_term_recall": 1.0,
+   "tool_selection_accuracy": 0.5,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "incorrect",
+    "score": 0.0,
+    "reason": "It lists board members for both companies, contradicting the reference answer."
+   }
+  },
+  {
+   "id": "EV-20",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "What was Intel's net revenue in 2025?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "vector"
+   ],
+   "sub_questions": [
+    "What was Intel's net revenue in 2025 according to its SEC filings?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-af5e7b66",
+     "question": "What was Intel's net revenue in 2025 according to its SEC filings?",
+     "tool": "vector",
+     "raw_confidence": 0.7761904001235962,
+     "latency_ms": 1843.576431274414,
+     "source_refs_count": 12,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.62,
+     "confidence_justification": "The evidence provides a revenue figure for 2025 but does not specify if it is net revenue or if it comes from SEC filings.",
+     "escalated_to": "graph"
+    },
+    {
+     "sub_question_id": "SQ-af5e7b66",
+     "question": "What was Intel's net revenue in 2025 according to its SEC filings?",
+     "tool": "graph",
+     "raw_confidence": 0.1,
+     "latency_ms": 5416.525840759277,
+     "source_refs_count": 0,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-af5e7b66",
+     "question": "What was Intel's net revenue in 2025 according to its SEC filings?",
+     "tool": "vision",
+     "raw_confidence": 0.3,
+     "latency_ms": 6968.431711196899,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not address Intel's net revenue in 2025 according to SEC filings; instead, it provides a pay vs performance chart."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-af5e7b66",
+     "from_tool": "vector",
+     "to_tool": "graph",
+     "old_confidence": 0.62,
+     "new_confidence": 0.1,
+     "reason": "The evidence provides a revenue figure for 2025 but does not specify if it is net revenue or if it comes from SEC filings.",
+     "query_id": "Q-c5224e40",
+     "timestamp": "2026-09-30T18:05:38.496050+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-af5e7b66",
+     "from_tool": "graph",
+     "to_tool": "vision",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-c5224e40",
+     "timestamp": "2026-09-30T18:05:43.913573+00:00"
+    }
+   ],
+   "claims": [],
+   "confidence_scores": {
+    "SQ-af5e7b66": 0.62
+   },
+   "latency_s": 40.1,
+   "answer": "The indexed filings don't contain enough evidence to answer this question reliably.\n\nNot found: The evidence does not provide net revenue figures for the year 2025.",
+   "n_contexts": 13,
+   "key_term_recall": 0.0,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 1,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "incorrect",
+    "score": 0.0,
+    "reason": "No data for 2025 is provided."
+   }
+  },
+  {
+   "id": "EV-28",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "temporal",
+   "difficulty": "hard",
+   "question": "Which director joined AMD's board according to its 2026 proxy statement?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph"
+   ],
+   "sub_questions": [
+    "Which directors joined AMD according to its 2026 proxy statement?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-48a125cd",
+     "question": "Which directors joined AMD according to its 2026 proxy statement?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 129.12821769714355,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.78,
+     "confidence_justification": "The evidence provides specific details about a director joining AMD according to its 2026 proxy statement."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "KC McClure joined AMD as a director on 2026-03-27.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-48a125cd"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-48a125cd": 0.78
+   },
+   "latency_s": 14.3,
+   "answer": "According to the 2026 proxy statement, KC McClure joined AMD's board on 2026-03-27.\n\n* KC McClure joined AMD as a director on 2026-03-27. [E1: Knowledge Graph, ]",
+   "n_contexts": 1,
+   "key_term_recall": 1.0,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-34",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "What does AMD compare its stock against in its cumulative total return graph?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "vector"
+   ],
+   "sub_questions": [
+    "What does AMD's 10-K disclose about its stock in its cumulative total return graph?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-2802fa41",
+     "question": "What does AMD's 10-K disclose about its stock in its cumulative total return graph?",
+     "tool": "vector",
+     "raw_confidence": 0.7149178981781006,
+     "latency_ms": 2177.001714706421,
+     "source_refs_count": 16,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not address what AMD's 10-K discloses about its stock in its cumulative total return graph.",
+     "escalated_to": "graph"
+    },
+    {
+     "sub_question_id": "SQ-2802fa41",
+     "question": "What does AMD's 10-K disclose about its stock in its cumulative total return graph?",
+     "tool": "graph",
+     "raw_confidence": 0.0,
+     "latency_ms": 5497.077703475952,
+     "source_refs_count": 0,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-2802fa41",
+     "question": "What does AMD's 10-K disclose about its stock in its cumulative total return graph?",
+     "tool": "vision",
+     "raw_confidence": 0.75,
+     "latency_ms": 8641.265153884888,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.62,
+     "confidence_justification": "The evidence provides a cumulative total return graph for AMD, but does not disclose specific information about AMD's stock as requested by the sub-question."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-2802fa41",
+     "from_tool": "vector",
+     "to_tool": "graph",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "The evidence does not address what AMD's 10-K discloses about its stock in its cumulative total return graph.",
+     "query_id": "Q-a91adc5e",
+     "timestamp": "2026-09-30T18:06:35.053054+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-2802fa41",
+     "from_tool": "graph",
+     "to_tool": "vision",
+     "old_confidence": 0.1,
+     "new_confidence": 0.62,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-a91adc5e",
+     "timestamp": "2026-09-30T18:06:40.551132+00:00"
+    }
+   ],
+   "claims": [],
+   "confidence_scores": {
+    "SQ-2802fa41": 0.62
+   },
+   "latency_s": 40.6,
+   "answer": "The indexed filings don't contain enough evidence to answer this question reliably.\n\nNot found: The evidence does not provide information about what AMD compares its stock against in its cumulative total return graph.",
+   "n_contexts": 17,
+   "key_term_recall": 0.0,
+   "tool_selection_accuracy": 0.0,
+   "escalation": {
+    "weak_first_tool": 1,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "incorrect",
+    "score": 0.0,
+    "reason": "The candidate answer states that the evidence is insufficient, while the reference answer provides specific indices."
+   }
+  },
+  {
+   "id": "EV-43",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "mixed_text_graph",
+   "difficulty": "hard",
+   "question": "Who is Intel's current CEO, and what does Intel say about export controls?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "vector"
+   ],
+   "sub_questions": [
+    "Who is Intel's current CEO?",
+    "What does Intel say about export controls in its SEC filings?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-ee6050b7",
+     "question": "Who is Intel's current CEO?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 4.566669464111328,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.62,
+     "confidence_justification": "The evidence indicates that Lip-Bu Tan is Intel's CEO as of March 27, 2025, but it does not explicitly state that this is the current CEO.",
+     "escalated_to": "vector"
+    },
+    {
+     "sub_question_id": "SQ-ee6050b7",
+     "question": "Who is Intel's current CEO?",
+     "tool": "vector",
+     "raw_confidence": 0.7584109902381897,
+     "latency_ms": 1659.2152118682861,
+     "source_refs_count": 12,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.62,
+     "confidence_justification": "The evidence mentions the CEO but does not specify the current CEO of Intel.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-ee6050b7",
+     "question": "Who is Intel's current CEO?",
+     "tool": "vision",
+     "raw_confidence": 0.3,
+     "latency_ms": 11581.273317337036,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not address the question about Intel's current CEO and instead provides a pay vs performance chart."
+    },
+    {
+     "sub_question_id": "SQ-da68416b",
+     "question": "What does Intel say about export controls in its SEC filings?",
+     "tool": "vector",
+     "raw_confidence": 0.81867915391922,
+     "latency_ms": 1725.8615493774414,
+     "source_refs_count": 12,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not address Intel's statements about export controls in its SEC filings, instead focusing on executive compensation details.",
+     "escalated_to": "graph"
+    },
+    {
+     "sub_question_id": "SQ-da68416b",
+     "question": "What does Intel say about export controls in its SEC filings?",
+     "tool": "graph",
+     "raw_confidence": 0.1,
+     "latency_ms": 5427.363157272339,
+     "source_refs_count": 0,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "No results returned from the tool -- evidence is empty or not found.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-da68416b",
+     "question": "What does Intel say about export controls in its SEC filings?",
+     "tool": "vision",
+     "raw_confidence": 0.3,
+     "latency_ms": 6762.245655059814,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not address Intel's statements about export controls in its SEC filings."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-ee6050b7",
+     "from_tool": "graph",
+     "to_tool": "vector",
+     "old_confidence": 0.62,
+     "new_confidence": 0.62,
+     "reason": "The evidence indicates that Lip-Bu Tan is Intel's CEO as of March 27, 2025, but it does not explicitly state that this is the current CEO.",
+     "query_id": "Q-0073a3f6",
+     "timestamp": "2026-09-30T18:07:18.146236+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-ee6050b7",
+     "from_tool": "vector",
+     "to_tool": "vision",
+     "old_confidence": 0.62,
+     "new_confidence": 0.1,
+     "reason": "The evidence mentions the CEO but does not specify the current CEO of Intel.",
+     "query_id": "Q-0073a3f6",
+     "timestamp": "2026-09-30T18:07:24.053038+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-da68416b",
+     "from_tool": "vector",
+     "to_tool": "graph",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "The evidence does not address Intel's statements about export controls in its SEC filings, instead focusing on executive compensation details.",
+     "query_id": "Q-0073a3f6",
+     "timestamp": "2026-09-30T18:07:53.110829+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-da68416b",
+     "from_tool": "graph",
+     "to_tool": "vision",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "No results returned from the tool -- evidence is empty or not found.",
+     "query_id": "Q-0073a3f6",
+     "timestamp": "2026-09-30T18:07:58.539192+00:00"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Lip-Bu Tan is Intel's current CEO, effective in March 2025.",
+     "source_ids": [
+      "E13: Knowledge Graph, Knowledge graph query"
+     ],
+     "evidence_ids": [
+      "E13"
+     ],
+     "confidence": 0.95,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-ee6050b7"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-ee6050b7": 0.62,
+    "SQ-da68416b": 0.1
+   },
+   "latency_s": 78.6,
+   "answer": "Lip-Bu Tan is Intel's current CEO, effective in March 2025. The company does not mention any statements regarding export controls in its SEC filings.\n\n* Lip-Bu Tan is Intel's current CEO, effective in March 2025. [E13: Knowledge Graph, Knowledge graph query]\n\nNot found: The evidence does not contain any information about Intel's statements regarding export controls.",
+   "n_contexts": 27,
+   "key_term_recall": 1.0,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 2,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "incorrect",
+    "score": 0.0,
+    "reason": "CEO date is wrong and no mention of export controls."
+   }
+  }
+ ]
+}

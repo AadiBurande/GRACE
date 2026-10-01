@@ -1,0 +1,82 @@
+.docket { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+.docket__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--text-2);
+}
+.docket__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  font-size: var(--text-micro);
+  color: var(--text-2);
+}
+
+.docket__empty-text { font-size: var(--text-caption); color: var(--text-3); }
+
+.docket__tabs { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+.docket-tab {
+  position: relative;
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--sp-3);
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast), transform var(--dur) var(--ease-out);
+}
+.docket-tab:hover { border-color: var(--hairline-strong); transform: translateY(-1px); box-shadow: var(--shadow-2); }
+.docket-tab--active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring), var(--shadow-1);
+}
+.docket-tab--active:hover { border-color: var(--primary); }
+
+.docket-tab__dot { display: inline-flex; padding-top: 1px; }
+
+.docket-tab__content { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.docket-tab__header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.docket-tab__id {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--text-3);
+}
+.docket-tab__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-micro);
+  color: var(--text-3);
+}
+.docket-tab__question {
+  font-size: var(--text-body-sm);
+  line-height: 1.4;
+  color: var(--text);
+}
+.docket-tab__badge { margin-top: 2px; }
+.docket-tab__running { font-size: var(--text-micro); color: var(--primary-text); }
+
+@media (max-width: 959px) {
+  .docket__tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--sp-2);
+  }
+  .docket-tab { flex: 0 0 min(280px, 80vw); scroll-snap-align: start; }
+}

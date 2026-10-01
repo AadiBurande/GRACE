@@ -1,0 +1,52 @@
+{
+ "AMAT": {
+  "name": "Applied Materials",
+  "document_id": "DOC-AMAT-10-K-2025",
+  "profile": "Applied Materials offers a range of products and technologies addressing key steps in semiconductor manufacturing, including patterning, transistor and interconnect fabrication, process control, and advanced packaging, to improve device power, performance, yield, and costs. These solutions are provided to customers in the foundry, logic, DRAM, and flash memory markets."
+ },
+ "AMD": {
+  "name": "Advanced Micro Devices",
+  "document_id": "DOC-AMD-10-K-2026",
+  "profile": "Advanced Micro Devices (AMD) develops high-performance and AI computing technologies, including AI-optimized CPUs, GPUs, and DPUs, and offers them through various product portfolios for data centers and embedded systems. These products serve markets such as cloud and AI infrastructure, embedded systems, AI PCs, gaming, aerospace and defense, automotive, industrial, and data center applications."
+ },
+ "AVGO": {
+  "name": "Broadcom Inc.",
+  "document_id": "DOC-AVGO-10-K-2025",
+  "profile": "Broadcom Inc. offers mission-critical fiber channel storage area networking products and related software, as well as a broad range of semiconductor and infrastructure software solutions, serving leading business and government customers through a comprehensive suite of innovative technology products."
+ },
+ "INTC": {
+  "name": "Intel Corporation",
+  "document_id": "DOC-INTC-10-K-2026",
+  "profile": "Intel Corporation designs, develops, markets, sells, supports, and services CPUs and related products, including the Intel Core Ultra, Intel Core, and Intel Xeon processor families, primarily for the PC and edge device markets, serving both consumer and commercial enterprises across various industries."
+ },
+ "KLAC": {
+  "name": "KLA Corporation",
+  "document_id": "DOC-KLAC-10-K-2026",
+  "profile": "KLA Corporation provides advanced products, including inspection, metrology, and software solutions, to help customers achieve high yields and reduce costs in semiconductor and related manufacturing processes. The company serves the semiconductor industry through its three reportable segments: Semiconductor Process Control, Specialty Semiconductor Process, and PCB and Component Inspection."
+ },
+ "LRCX": {
+  "name": "Lam Research",
+  "document_id": "DOC-LRCX-10-K-2026",
+  "profile": "Lam Research is a global supplier of innovative wafer fabrication equipment and services to the semiconductor industry, serving primary markets including memory, foundry, and logic/integrated device manufacturing. Its products and services enable the production of smaller and better-performing devices used in various electronic products."
+ },
+ "MU": {
+  "name": "Micron Technology",
+  "document_id": "DOC-MU-10-K-2025",
+  "profile": "Micron Technology produces and sells memory and storage products through its Micron® and Crucial® brands, serving the data center, intelligent edge, and client and mobile user experience markets. These products include advanced memory technologies with improved performance characteristics and increased density, developed through significant R&D investments and manufacturing innovations."
+ },
+ "NVDA": {
+  "name": "NVIDIA Corporation",
+  "document_id": "DOC-NVDA-10-K-2026",
+  "profile": "NVIDIA Corporation develops and sells platforms for scientific computing, AI, data science, autonomous vehicles, robotics, and digital twins, as well as GPUs for gaming and enterprise workstations. These platforms serve the Data Center, Gaming, Professional Visualization, and Automotive markets, providing accelerated computing solutions for a variety of applications."
+ },
+ "QCOM": {
+  "name": "Qualcomm Incorporated",
+  "document_id": "DOC-QCOM-10-K-2025",
+  "profile": "Qualcomm Incorporated primarily develops and supplies integrated circuit platforms and system software for mobile devices, automotive systems, and IoT devices through its QCT segment, while also licensing its intellectual property portfolio through QTL to support the manufacture and sale of wireless products. The company serves the mobile, automotive, and IoT markets, as well as makes strategic investments through its QSI segment."
+ },
+ "TXN": {
+  "name": "Texas Instruments",
+  "document_id": "DOC-TXN-10-K-2026",
+  "profile": "Texas Instruments manufactures a wide range of analog and embedded processing semiconductors, serving diverse markets including industrial, automotive, consumer, and medical. Their main products include semiconductors and related technologies, which they develop and sell globally."
+ }
+}

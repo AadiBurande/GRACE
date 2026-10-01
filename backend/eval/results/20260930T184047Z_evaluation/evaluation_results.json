@@ -1,0 +1,499 @@
+{
+ "summary": {
+  "D": {
+   "mode": "full system",
+   "questions": 5,
+   "errors": 0,
+   "answer_correctness": 1.0,
+   "key_term_recall": 0.8,
+   "faithfulness": null,
+   "answer_relevancy": null,
+   "context_precision": null,
+   "tool_selection_accuracy": 0.7,
+   "escalation_catch_rate": 0.0,
+   "weak_first_tool_subquestions": 2,
+   "avg_latency_s": 27.56,
+   "correctness_by_category": {
+    "multi_hop_graph": 1.0
+   }
+  }
+ },
+ "records": [
+  {
+   "id": "EV-08",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Which company does Sanjay Mehrotra lead, and who is that company's CFO?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "graph"
+   ],
+   "sub_questions": [
+    "Which company does Sanjay Mehrotra lead?",
+    "Who is the CFO of the company that Sanjay Mehrotra leads?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-7ec2f4d7",
+     "question": "Which company does Sanjay Mehrotra lead?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 51.02944374084473,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence directly states that Sanjay Mehrotra leads Micron Technology, providing a specific answer to the question."
+    },
+    {
+     "sub_question_id": "SQ-62b8764c",
+     "question": "Who is the CFO of the company that Sanjay Mehrotra leads?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 46.25868797302246,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.62,
+     "confidence_justification": "The evidence provides the CFO of Micron Technology but does not specify the company Sanjay Mehrotra leads.",
+     "escalated_to": "vector"
+    },
+    {
+     "sub_question_id": "SQ-62b8764c",
+     "question": "Who is the CFO of the company that Sanjay Mehrotra leads?",
+     "tool": "vector",
+     "raw_confidence": 0.8158673048019409,
+     "latency_ms": 1861.5021705627441,
+     "source_refs_count": 12,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.45,
+     "confidence_justification": "The evidence mentions Sanjay Mehrotra but does not provide the CFO's name or any specific details about the CFO.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-62b8764c",
+     "question": "Who is the CFO of the company that Sanjay Mehrotra leads?",
+     "tool": "vision",
+     "raw_confidence": 0.3,
+     "latency_ms": 6810.528993606567,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.28,
+     "confidence_justification": "The evidence mentions the company led by Sanjay Mehrotra but does not provide the CFO's name."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-62b8764c",
+     "from_tool": "graph",
+     "to_tool": "vector",
+     "old_confidence": 0.62,
+     "new_confidence": 0.45,
+     "reason": "The evidence provides the CFO of Micron Technology but does not specify the company Sanjay Mehrotra leads.",
+     "query_id": "Q-7cbd1270",
+     "timestamp": "2026-09-30T18:41:03.759162+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-62b8764c",
+     "from_tool": "vector",
+     "to_tool": "vision",
+     "old_confidence": 0.45,
+     "new_confidence": 0.28,
+     "reason": "The evidence mentions Sanjay Mehrotra but does not provide the CFO's name or any specific details about the CFO.",
+     "query_id": "Q-7cbd1270",
+     "timestamp": "2026-09-30T18:41:10.506144+00:00"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Sanjay Mehrotra leads Micron Technology.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-7ec2f4d7"
+    },
+    {
+     "claim": "The CFO of the company that Sanjay Mehrotra leads is Mark J. Murphy.",
+     "source_ids": [
+      "E14: Knowledge Graph, Knowledge graph query"
+     ],
+     "evidence_ids": [
+      "E14"
+     ],
+     "confidence": 0.95,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-62b8764c"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-7ec2f4d7": 0.92,
+    "SQ-62b8764c": 0.62
+   },
+   "latency_s": 47.9,
+   "answer": "Sanjay Mehrotra leads Micron Technology, and the CFO of Micron Technology is Mark J. Murphy.\n\n* Sanjay Mehrotra leads Micron Technology. [E1: Knowledge Graph, ]\n* The CFO of the company that Sanjay Mehrotra leads is Mark J. Murphy. [E14: Knowledge Graph, Knowledge graph query]",
+   "n_contexts": 15,
+   "key_term_recall": 1.0,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 1,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-09",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CEO of the company where Colette Kress is CFO?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph"
+   ],
+   "sub_questions": [
+    "Who is the CEO of the company where Colette Kress is CFO?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-fb41dce5",
+     "question": "Who is the CEO of the company where Colette Kress is CFO?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 203.84526252746582,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence provides the specific name of the CEO, Jen-Hsun Huang, of the company where Colette Kress is CFO, NVIDIA Corporation."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "The CEO of the company where Colette Kress is CFO is Jen-Hsun Huang.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-fb41dce5"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-fb41dce5": 0.92
+   },
+   "latency_s": 12.8,
+   "answer": "The CEO of the company where Colette Kress is CFO is Jen-Hsun Huang.\n\n* The CEO of the company where Colette Kress is CFO is Jen-Hsun Huang. [E1: Knowledge Graph, ]",
+   "n_contexts": 1,
+   "key_term_recall": 0.5,
+   "tool_selection_accuracy": 0.5,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-10",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CFO of the company led by Timothy Archer?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph"
+   ],
+   "sub_questions": [
+    "Who is the CFO of the company led by Timothy Archer?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-53adadff",
+     "question": "Who is the CFO of the company led by Timothy Archer?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 51.89394950866699,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.78,
+     "confidence_justification": "The evidence provides the specific name of the CFO, Douglas R. Bettinger, for the company led by Timothy Archer."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "The CFO of the company led by Timothy Archer is Douglas R. Bettinger.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-53adadff"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-53adadff": 0.78
+   },
+   "latency_s": 15.1,
+   "answer": "The CFO of the company led by Timothy Archer is Douglas R. Bettinger.\n\n* The CFO of the company led by Timothy Archer is Douglas R. Bettinger. [E1: Knowledge Graph, ]",
+   "n_contexts": 1,
+   "key_term_recall": 1.0,
+   "tool_selection_accuracy": 0.5,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-11",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Which company is led by Gary Dickerson, and who is its CFO?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "graph"
+   ],
+   "sub_questions": [
+    "Which company is led by Gary Dickerson?",
+    "Who is the CFO of the company led by Gary Dickerson?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-4981695e",
+     "question": "Which company is led by Gary Dickerson?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 29.091596603393555,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence directly states that Applied Materials is led by Gary E. Dickerson in his role as CEO."
+    },
+    {
+     "sub_question_id": "SQ-92dec202",
+     "question": "Who is the CFO of the company led by Gary Dickerson?",
+     "tool": "graph",
+     "raw_confidence": 0.7,
+     "latency_ms": 44.556379318237305,
+     "source_refs_count": 2,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.62,
+     "confidence_justification": "The evidence provides CFO information but does not specify if the company is led by Gary Dickerson.",
+     "escalated_to": "vector"
+    },
+    {
+     "sub_question_id": "SQ-92dec202",
+     "question": "Who is the CFO of the company led by Gary Dickerson?",
+     "tool": "vector",
+     "raw_confidence": 0.8088653683662415,
+     "latency_ms": 1659.592628479004,
+     "source_refs_count": 12,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not address the CFO of the company led by Gary Dickerson; it only provides information about Gary Dickerson's roles within Applied Materials, Inc.",
+     "escalated_to": "vision"
+    },
+    {
+     "sub_question_id": "SQ-92dec202",
+     "question": "Who is the CFO of the company led by Gary Dickerson?",
+     "tool": "vision",
+     "raw_confidence": 0.3,
+     "latency_ms": 6793.137073516846,
+     "source_refs_count": 1,
+     "attempt": 3,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence does not address the question about the CFO of the company led by Gary Dickerson."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-92dec202",
+     "from_tool": "graph",
+     "to_tool": "vector",
+     "old_confidence": 0.62,
+     "new_confidence": 0.1,
+     "reason": "The evidence provides CFO information but does not specify if the company is led by Gary Dickerson.",
+     "query_id": "Q-309476d7",
+     "timestamp": "2026-09-30T18:42:20.627558+00:00"
+    },
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-92dec202",
+     "from_tool": "vector",
+     "to_tool": "vision",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "The evidence does not address the CFO of the company led by Gary Dickerson; it only provides information about Gary Dickerson's roles within Applied Materials, Inc.",
+     "query_id": "Q-309476d7",
+     "timestamp": "2026-09-30T18:42:26.810629+00:00"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Applied Materials is led by Gary Dickerson.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-4981695e"
+    },
+    {
+     "claim": "Timothy J. Hill is the Senior Vice President and Chief Financial Officer of Applied Materials, Inc.",
+     "source_ids": [
+      "E2: DOC-AMAT-DEF14A-2025, Corporate Governance, p.8-36",
+      "E14: Knowledge Graph, Knowledge graph query"
+     ],
+     "evidence_ids": [
+      "E2",
+      "E14"
+     ],
+     "confidence": 0.88,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-92dec202"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-4981695e": 0.92,
+    "SQ-92dec202": 0.62
+   },
+   "latency_s": 49.1,
+   "answer": "Gary Dickerson leads Applied Materials, and Timothy J. Hill is its Chief Financial Officer.\n\n* Applied Materials is led by Gary Dickerson. [E1: Knowledge Graph, ]\n* Timothy J. Hill is the Senior Vice President and Chief Financial Officer of Applied Materials, Inc. [E2: DOC-AMAT-DEF14A-2025, Corporate Governance, p.8-36], [E14: Knowledge Graph, Knowledge graph query]",
+   "n_contexts": 15,
+   "key_term_recall": 0.5,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 1,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-12",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CEO of the company where Kirsten Spears is CFO?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph"
+   ],
+   "sub_questions": [
+    "Who is the CEO of the company where Kirsten Spears is CFO?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-2b5ee48f",
+     "question": "Who is the CEO of the company where Kirsten Spears is CFO?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 40.1308536529541,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.78,
+     "confidence_justification": "The evidence provides the specific name of the CEO, Hock E. Tan, of the company where Kirsten Spears is CFO, Broadcom Inc."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "The CEO of the company where Kirsten Spears is CFO is Hock E. Tan.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-2b5ee48f"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-2b5ee48f": 0.78
+   },
+   "latency_s": 12.9,
+   "answer": "The CEO of the company where Kirsten Spears is CFO is Hock E. Tan.\n\n* The CEO of the company where Kirsten Spears is CFO is Hock E. Tan. [E1: Knowledge Graph, ]",
+   "n_contexts": 1,
+   "key_term_recall": 1.0,
+   "tool_selection_accuracy": 0.5,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,608 @@
+{
+ "CH-91ceee50": [
+  {
+   "name": "Robert Calderoni",
+   "roles": [
+    "chair"
+   ],
+   "title": "Chairman of the Board"
+  }
+ ],
+ "CH-2e17bc62": [
+  {
+   "name": "Richard Wallace",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and Chief Executive Officer"
+  }
+ ],
+ "CH-e3aed16e": [
+  {
+   "name": "Richard Wallace",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and Chief Executive Officer"
+  },
+  {
+   "name": "Bren Higgins",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Ahmad Khan",
+   "roles": [
+    "executive"
+   ],
+   "title": "President, Semiconductor Products and Customers"
+  },
+  {
+   "name": "Mary Beth Wilkinson",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Chief Legal Officer and Corporate Secretary"
+  }
+ ],
+ "CH-66272656": [
+  {
+   "name": "Richard Wallace",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and Chief Executive Officer"
+  },
+  {
+   "name": "Jeneanne Hanley",
+   "roles": [
+    "director"
+   ],
+   "title": "Former Senior Vice President and President of E-Systems Division of Lear Corporation"
+  },
+  {
+   "name": "Emiko Higashi",
+   "roles": [
+    "director"
+   ],
+   "title": "Founder of Tohmon Capital Partners, LLC"
+  },
+  {
+   "name": "Kevin Kennedy",
+   "roles": [
+    "director"
+   ],
+   "title": "Former Chairman of Quanergy Systems, Inc."
+  },
+  {
+   "name": "Michael McMullen",
+   "roles": [
+    "director"
+   ],
+   "title": "Former Senior Advisor of Agilent Technologies, Inc."
+  },
+  {
+   "name": "Gary Moore",
+   "roles": [
+    "director"
+   ],
+   "title": "Former Executive Chairman and Chief Executive Officer of ServiceSource International, Inc."
+  },
+  {
+   "name": "Victor Peng",
+   "roles": [
+    "director"
+   ],
+   "title": "Former President, Adaptive, Embedded, and AI Group of Advanced Micro Devices, Inc."
+  },
+  {
+   "name": "Jamie Samath",
+   "roles": [
+    "director"
+   ],
+   "title": "Executive Vice President, Chief Financial Officer and Enterprise Technology Leader of Intuitive Surgical, Inc."
+  },
+  {
+   "name": "Susan Taylor",
+   "roles": [
+    "director"
+   ],
+   "title": "Former Chief Accounting Officer of Meta Platforms, Inc."
+  }
+ ],
+ "CH-d0c40d59": [
+  {
+   "name": "Tracy Embree",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jeneanne Hanley",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Kevin Kennedy",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Michael McMullen",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-55ce4982": [
+  {
+   "name": "Michael McMullen",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Victor Peng",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jamie Samath",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Susan Taylor",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-c85694b5": [
+  {
+   "name": "Richard Wallace",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and Chief Executive Officer"
+  }
+ ],
+ "CH-80f963dd": [
+  {
+   "name": "James A. Wallace",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "John R. Higgins",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Operations"
+  },
+  {
+   "name": "S. M. Khan",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Sales and Marketing"
+  },
+  {
+   "name": "Michael J. Lorig",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Engineering"
+  },
+  {
+   "name": "Christina Wilkinson",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Products"
+  },
+  {
+   "name": "John P. Donzella",
+   "roles": [
+    "executive"
+   ],
+   "title": "Senior Advisor"
+  }
+ ],
+ "CH-56105492": [
+  {
+   "name": "Richard Wallace",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and Chief Executive Officer"
+  },
+  {
+   "name": "Bren Higgins",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Ahmad Khan",
+   "roles": [
+    "executive"
+   ],
+   "title": "President, Semiconductor Products and Customers"
+  },
+  {
+   "name": "Oreste Donzella",
+   "roles": [
+    "executive"
+   ],
+   "title": "Former Executive Vice President and Chief Strategy Officer"
+  },
+  {
+   "name": "Brian Lorig",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, KLA Global Services"
+  },
+  {
+   "name": "Mary Beth Wilkinson",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Chief Legal Officer and Corporate Secretary"
+  }
+ ],
+ "CH-6f687eea": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  },
+  {
+   "name": "James C. Cleary",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "John P. Hartley",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Operations"
+  },
+  {
+   "name": "David A. Martin",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Sales and Marketing"
+  },
+  {
+   "name": "David A. Seidel",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Engineering Services"
+  },
+  {
+   "name": "David J. Seidel",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Products"
+  },
+  {
+   "name": "John J. Swain",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Services"
+  },
+  {
+   "name": "David J. Weppler",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Technology Solutions"
+  },
+  {
+   "name": "William J. Welch",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Manufacturing"
+  },
+  {
+   "name": "James J. White",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and General Counsel"
+  },
+  {
+   "name": "John J. Swain",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Services"
+  },
+  {
+   "name": "William J. Welch",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Manufacturing"
+  },
+  {
+   "name": "James J. White",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and General Counsel"
+  }
+ ],
+ "CH-12ce6825": [
+  {
+   "name": "Robert Calderoni",
+   "roles": [
+    "director",
+    "chair"
+   ],
+   "title": "Director Since: 2007 Age: 65 Board Committees: Audit Nominating and Governance (Chair)"
+  }
+ ],
+ "CH-87ac9819": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  }
+ ],
+ "CH-9449b268": [
+  {
+   "name": "Gary Moore",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Richard Wallace",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Robert Calderoni",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Michael McMullen",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jason Conley",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Victor Peng",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Tracy Embree",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jamie Samath",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jeneanne Hanley",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Susan Taylor",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Kevin Kennedy",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-b0858bab": [
+  {
+   "name": "Mr. Wallace",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-6f7d05ac": [
+  {
+   "name": "Robert Calderoni",
+   "roles": [
+    "director",
+    "Audit Committee Chair"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Emiko Higashi",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Kevin Kennedy",
+   "roles": [
+    "director",
+    "Compensation and Talent Committee Chair"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Michael McMullen",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Gary Moore",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Victor Peng",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jamie Samath",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Susan Taylor",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Richard Wallace",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-4e3f0343": [
+  {
+   "name": "Richard Wallace",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and Chief Executive Officer"
+  },
+  {
+   "name": "Bren Higgins",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  }
+ ],
+ "CH-dcb4cdd1": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  }
+ ],
+ "CH-0118a0e6": [
+  {
+   "name": "Richard Wallace",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Bren Higgins",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ahmad Khan",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Oreste Donzella",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Brian Lorig",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mary Beth Wilkinson",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ]
+}

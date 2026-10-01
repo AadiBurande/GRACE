@@ -1,0 +1,7 @@
+key,mode,questions,errors,answer_correctness,key_term_recall,faithfulness,answer_relevancy,context_precision,tool_selection_accuracy,escalation_catch_rate,avg_latency_s
+A,vector-only baseline,50,0,0.68,0.647,0.629,0.728,0.43,,,3.972
+B,"GraphRAG, no escalation",50,0,0.7,0.633,0.644,0.829,0.558,0.677,0.0,33.636
+C,"agentic, no vision",50,0,0.73,0.643,0.634,0.827,0.501,0.68,0.091,40.5
+D,full system,50,0,0.74,0.653,0.62,0.829,0.541,0.68,0.214,44.208
+E,"full system, no temporal graph",50,0,0.6,0.593,0.547,0.827,0.572,0.68,0.2,41.95
+F,"full system, no schema-guided decomposition",50,0,0.69,0.643,0.647,0.837,0.579,0.637,0.378,36.71

@@ -1,0 +1,454 @@
+{
+ "CH-f8bcd53e": [
+  {
+   "name": "Aart J. de Geus",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Chair of the Board of Directors"
+  },
+  {
+   "name": "Gary E. Dickerson",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and Chief Executive Officer"
+  }
+ ],
+ "CH-1ab77e9c": [
+  {
+   "name": "Lynne C. Bruner",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-7c00fce9": [
+  {
+   "name": "James R. Anderson",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer, Coherent Corp."
+  },
+  {
+   "name": "Aart J. de Geus",
+   "roles": [
+    "director"
+   ],
+   "title": "Executive Chair of the Board of Directors, Synopsys, Inc."
+  },
+  {
+   "name": "Kevin P. March",
+   "roles": [
+    "director"
+   ],
+   "title": "Executive Vice President, Administration and Chief Financial Officer, SanDisk Corporation (retired)"
+  },
+  {
+   "name": "Rani Borkar",
+   "roles": [
+    "director"
+   ],
+   "title": "President, Azure Hardware Systems and Infrastructure, Microsoft Corporation"
+  },
+  {
+   "name": "Gary E. Dickerson",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and Chief Executive Officer, Applied Materials, Inc."
+  },
+  {
+   "name": "Scott A. McGregor",
+   "roles": [
+    "director"
+   ],
+   "title": "Senior Vice President, Chief Financial Officer, Texas Instruments, Incorporated (retired)"
+  },
+  {
+   "name": "Judy Bruner",
+   "roles": [
+    "director"
+   ],
+   "title": "Executive Vice President, Administration and Chief Financial Officer, SanDisk Corporation (retired)"
+  },
+  {
+   "name": "Thomas J. Iannotti",
+   "roles": [
+    "director"
+   ],
+   "title": "Senior Vice President and General Manager, Enterprise Services, Hewlett-Packard Company (retired)"
+  },
+  {
+   "name": "Xun (Eric) Chen",
+   "roles": [
+    "director"
+   ],
+   "title": "Executive Chairman, ParityBit Technologies, Inc."
+  },
+  {
+   "name": "Alexander A. Karsner",
+   "roles": [
+    "director"
+   ],
+   "title": "Senior Strategist, X (parent company: Alphabet Inc.)"
+  }
+ ],
+ "CH-bf36185e": [
+  {
+   "name": "Scott A. McGregor",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-79b0861b": [
+  {
+   "name": "James R. Anderson",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Rani Borkar",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Judy Bruner",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Xun (Eric) Chen",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Aart J. de Geus",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Thomas J. Iannotti",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Alexander A. Karsner",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Kevin P. March",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Scott A. McGregor",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Gary E. Dickerson",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Brice Hill",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Prabu G. Raja",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Timothy M. Deane",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Omkaram Nalamasu",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-a2955d45": [
+  {
+   "name": "James R. Anderson",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  }
+ ],
+ "CH-12611130": [
+  {
+   "name": "John Dickerson",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  }
+ ],
+ "CH-4bed5438": [
+  {
+   "name": "Thomas J. Iannotti",
+   "roles": [
+    "chair"
+   ],
+   "title": "Chairman of the Board"
+  },
+  {
+   "name": "Gary E. Dickerson",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and Chief Executive Officer"
+  }
+ ],
+ "CH-2408eff7": [
+  {
+   "name": "Kevin P. March",
+   "roles": [
+    "executive"
+   ],
+   "title": "Senior Vice President, Chief Financial Officer"
+  },
+  {
+   "name": "Scott A. McGregor",
+   "roles": [
+    "executive"
+   ],
+   "title": "President and Chief Executive Officer"
+  },
+  {
+   "name": "James C. Morgan",
+   "roles": [
+    "director"
+   ],
+   "title": "Chairman Emeritus"
+  }
+ ],
+ "CH-a6cc91d8": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chairman and Chief Executive Officer"
+  },
+  {
+   "name": "John C. Flannery",
+   "roles": [
+    "executive"
+   ],
+   "title": "President and Chief Operating Officer"
+  },
+  {
+   "name": "Rajiv Sodhi",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Applied Materials, Inc."
+  },
+  {
+   "name": "Suk Lee",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Products Group"
+  },
+  {
+   "name": "John C. Flannery",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Products Group"
+  },
+  {
+   "name": "Rajiv Sodhi",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Products Group"
+  },
+  {
+   "name": "Suk Lee",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Global Products Group"
+  },
+  {
+   "name": "Dr. Ramesh Nalamasu",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-f60bc066": [
+  {
+   "name": "Teri A. Little",
+   "roles": [
+    "executive"
+   ],
+   "title": "Senior Vice President, Chief Legal Officer and Corporate Secretary"
+  }
+ ],
+ "CH-a0defd8d": [
+  {
+   "name": "Mr. Deane",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mr. Dickerson",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Prabu G. Raja",
+   "roles": [
+    "executive"
+   ],
+   "title": "President, Semiconductor Products Group"
+  }
+ ],
+ "CH-40378792": [
+  {
+   "name": "John Anderson",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-d84032b7": [
+  {
+   "name": "Thomas J. Iannotti",
+   "roles": [
+    "Chairman of the Board"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Alexander A. Karsner",
+   "roles": [
+    "Director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-bbd62d1b": [
+  {
+   "name": "Mr. Iannotti",
+   "roles": [
+    "chair"
+   ],
+   "title": "independent Board Chair"
+  }
+ ],
+ "CH-13f93f38": [
+  {
+   "name": "Judy Bruner",
+   "roles": [
+    "director"
+   ],
+   "title": "Audit Committee Chair"
+  },
+  {
+   "name": "Kevin P. March",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Scott A. McGregor",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-b93b00c1": [
+  {
+   "name": "Mr. Dickerson",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Dr. Raja",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-bae345d8": [
+  {
+   "name": "Kevin P. March",
+   "roles": [
+    "chair",
+    "director"
+   ],
+   "title": "Chairman of the Corporate Governance and Nominating Committee"
+  },
+  {
+   "name": "Judy Bruner",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Alexander A. Karsner",
+   "roles": [
+    "director",
+    "chair",
+    "executive"
+   ],
+   "title": "Chairman of the Human Resources and Compensation Committee"
+  }
+ ]
+}

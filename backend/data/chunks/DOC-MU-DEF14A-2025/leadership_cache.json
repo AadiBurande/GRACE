@@ -1,0 +1,591 @@
+{
+ "CH-2acd3be5": [
+  {
+   "name": "Steven J. Gomo",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chairman, President and Chief Executive Officer"
+  },
+  {
+   "name": "Lynn A. Dugle",
+   "roles": [
+    "director"
+   ],
+   "title": "Micron’s Lead Independent Director; Former Chairman, Chief Executive Officer, and President of Engility Holdings Inc."
+  },
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "director"
+   ],
+   "title": "Micron’s Chairman, President and Chief Executive Officer"
+  },
+  {
+   "name": "A. Christine Simons",
+   "roles": [
+    "director"
+   ],
+   "title": "Former Executive Vice President, Finance and Chief Financial Officer of NetApp, Inc. Former Audit & Assurance partner of Deloitte & Touche LLP"
+  },
+  {
+   "name": "Linnie M. Haynesworth",
+   "roles": [
+    "director"
+   ],
+   "title": "Former Sector Vice President, Cyber and Intelligence of Mission Solutions Division at Northrop Grumman"
+  },
+  {
+   "name": "Robert H. Swan",
+   "roles": [
+    "director"
+   ],
+   "title": "Operating Partner at Andreessen Horowitz; Former Chief Executive Officer and Chief Financial Officer of Intel Corporation"
+  },
+  {
+   "name": "T. Mark Liu",
+   "roles": [
+    "director"
+   ],
+   "title": "Former Sector Vice President, Cyber and Intelligence of Mission Solutions Division at Northrop Grumman"
+  },
+  {
+   "name": "MaryAnn Wright",
+   "roles": [
+    "director"
+   ],
+   "title": "Founder and Chairman of J&M Copper Beech Ventures and Former Chairman of Taiwan Semiconductor Manufacturing Company Limited"
+  }
+ ],
+ "CH-71a83be0": [
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chairman, President and Chief Executive Officer"
+  },
+  {
+   "name": "Lynn A. Dugle",
+   "roles": [
+    "director",
+    "chair"
+   ],
+   "title": "Lead Independent Director"
+  }
+ ],
+ "CH-b3d54389": [
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chairman, Chief Executive Officer"
+  },
+  {
+   "name": "Lynn A. Dugle",
+   "roles": [
+    "director"
+   ],
+   "title": "Lead Independent Director"
+  },
+  {
+   "name": "Steven J. Gomo",
+   "roles": [
+    "director"
+   ],
+   "title": "Independent"
+  },
+  {
+   "name": "Linnie M. Haynesworth",
+   "roles": [
+    "director"
+   ],
+   "title": "Independent"
+  },
+  {
+   "name": "T. Mark Liu",
+   "roles": [
+    "director"
+   ],
+   "title": "Independent"
+  }
+ ],
+ "CH-7dc127f3": [
+  {
+   "name": "A. Christine Simons",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Robert H. Swan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "MaryAnn Wright",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-4847bbf7": [
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chairman, President and Chief Executive Officer"
+  }
+ ],
+ "CH-9ae33c56": [
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark Murphy",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Manish Bhatia",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Scott DeBoer",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Sumit Sadana",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-cea6e76e": [
+  {
+   "name": "Mary Pat McCarthy",
+   "roles": [
+    "director",
+    "chair",
+    "audit committee chair",
+    "finance committee member",
+    "governance and sustainability committee member",
+    "security committee member"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Steven J. Gomo",
+   "roles": [
+    "director",
+    "audit committee member",
+    "finance committee chair",
+    "security committee member"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Linnie M. Haynesworth",
+   "roles": [
+    "director",
+    "security committee chair"
+   ],
+   "title": ""
+  },
+  {
+   "name": "A. Christine Simons",
+   "roles": [
+    "director",
+    "audit committee member",
+    "security committee member"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Robert H. Swan",
+   "roles": [
+    "director",
+    "audit committee member",
+    "finance committee member",
+    "security committee member"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Richard M. Beyer",
+   "roles": [
+    "director",
+    "compensation committee chair"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Lynn A. Dugle",
+   "roles": [
+    "director",
+    "compensation committee member",
+    "governance and sustainability committee member"
+   ],
+   "title": ""
+  },
+  {
+   "name": "MaryAnn Wright",
+   "roles": [
+    "director",
+    "compensation committee member",
+    "governance and sustainability committee chair"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-0681f7c2": [
+  {
+   "name": "Mr. Sanjay Mehrotra",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  },
+  {
+   "name": "Mr. Sanjay Mehrotra",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-fac85074": [
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "ceo",
+    "executive"
+   ],
+   "title": "Chairman, President and Chief Executive Officer"
+  },
+  {
+   "name": "Mark Murphy",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Manish Bhatia",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Global Operations"
+  },
+  {
+   "name": "Scott DeBoer",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Chief Technology and Products Officer"
+  },
+  {
+   "name": "Sumit Sadana",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Business Officer"
+  }
+ ],
+ "CH-1bf6ae75": [
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-fa5581eb": [
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chairman, President and Chief Executive Officer"
+  },
+  {
+   "name": "Mark Murphy",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Manish Bhatia",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President of Global Operations"
+  },
+  {
+   "name": "Scott DeBoer",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Chief Technology and Products Officer"
+  },
+  {
+   "name": "Sumit Sadana",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Business Officer"
+  }
+ ],
+ "CH-630e36aa": [
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-902fc662": [
+  {
+   "name": "Richard M. Beyer",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Lynn A. Dugle",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Steven J. Gomo",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Linnie M. Haynesworth",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "T. Mark Liu",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mary Pat McCarthy",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "A. Christine Simons",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Robert H. Swan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Robert Switz",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "MaryAnn Wright",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-9f8924ff": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  },
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "executive"
+   ],
+   "title": "President and Chief Operating Officer"
+  }
+ ],
+ "CH-e4e8947f": [
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-243db519": [
+  {
+   "name": "Mark Murphy",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Manish Bhatia",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Scott DeBoer",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Sumit Sadana",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-69e0a5f0": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  },
+  {
+   "name": "John P. Hulme",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Client Computing Group"
+  },
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Data Center Group"
+  },
+  {
+   "name": "John P. Hulme",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "John P. Hulme",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Client Computing Group"
+  },
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Data Center Group"
+  }
+ ],
+ "CH-f1c746c8": [
+  {
+   "name": "Sanjay Mehrotra",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark Murphy",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Manish Bhatia",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Scott DeBoer",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Sumit Sadana",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ]
+}

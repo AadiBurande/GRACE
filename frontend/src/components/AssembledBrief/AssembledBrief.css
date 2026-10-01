@@ -1,0 +1,139 @@
+.brief {
+  position: relative;
+  padding: var(--sp-6);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+}
+/* A thin brand gradient along the top edge marks the primary result */
+.brief::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--mesh-1), var(--mesh-2), var(--mesh-3), var(--primary));
+}
+.brief--empty::before { opacity: 0.35; }
+
+.brief__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.brief__title {
+  font-size: var(--text-display);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.brief__summary { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.brief__hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--sp-2);
+  font-size: var(--text-caption);
+  color: var(--text-3);
+}
+
+.brief__content {
+  margin-top: var(--sp-4);
+  max-width: 72ch;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.brief__placeholder { margin-top: var(--sp-3); color: var(--text-2); font-size: var(--text-body-sm); }
+.brief__fallback {
+  margin-top: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--text);
+  white-space: pre-wrap;
+}
+.brief__skeleton { display: flex; flex-direction: column; gap: 10px; margin-top: var(--sp-4); max-width: 60ch; }
+
+/* ── Claims ── */
+.claim-span {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 2px 3px;
+  margin: 0 -3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  text-decoration: underline dotted var(--hairline-input);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  transition: background-color var(--dur-fast), text-decoration-color var(--dur-fast), box-shadow var(--dur-fast);
+  animation: claim-in 0.5s var(--ease-out) both;
+}
+.claim-span + .claim-span::before { content: ' '; }
+.claim-span:hover,
+.claim-span--hovered {
+  background: var(--primary-bg);
+  text-decoration-color: var(--primary);
+}
+.claim-span--pinned {
+  background: var(--primary-bg);
+  text-decoration: underline solid var(--primary);
+  text-decoration-thickness: 2px;
+  box-shadow: inset 0 0 0 1px var(--primary-ring);
+}
+.claim-span:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.claim-span--flagged { text-decoration-color: var(--flagged); }
+.claim-span--flagged:hover,
+.claim-span--flagged.claim-span--hovered,
+.claim-span--flagged.claim-span--pinned { background: var(--flagged-bg); text-decoration-color: var(--flagged); }
+
+.claim-span__flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: var(--sp-2);
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--flagged-bg);
+  color: var(--flagged-text);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  line-height: 1.7;
+  vertical-align: 2px;
+  text-decoration: none;
+}
+
+.claim-span__cite { display: inline-flex; gap: 3px; margin-left: 5px; vertical-align: 2px; }
+.claim-span__chip {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  border: 1px solid var(--hairline);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+.claim-span:hover .claim-span__chip,
+.claim-span--hovered .claim-span__chip,
+.claim-span--pinned .claim-span__chip {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+@keyframes claim-in { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
+
+@media (max-width: 640px) {
+  .brief { padding: var(--sp-5) var(--sp-4); }
+  .brief__content { font-size: 1rem; }
+}

@@ -1,0 +1,257 @@
+{
+  "timestamp": "20260926T102527Z",
+  "mode": "retrieval_only",
+  "config": {
+    "limit": 5,
+    "query_type_filter": null,
+    "golden_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\backend\\eval\\golden.jsonl"
+  },
+  "summary": {
+    "total_questions": 5,
+    "successful": 5,
+    "failed": 0,
+    "success_rate": 1.0,
+    "avg_latency_s": 33.008,
+    "avg_topic_recall": 0.867,
+    "avg_entity_recall": 0.8,
+    "avg_judge_overall": 0.0,
+    "avg_judge_completeness": 0.0,
+    "avg_judge_accuracy": 0.0,
+    "avg_hallucination_risk": 0.0,
+    "avg_graph_utilization": 0.48,
+    "avg_tool_calls": 2.8,
+    "avg_claims_per_answer": 2.4,
+    "avg_evidence_items": 1.6,
+    "by_query_type": {
+      "entity_seeking": {
+        "count": 2,
+        "avg_topic_recall": 0.834,
+        "avg_entity_recall": 0.5,
+        "avg_judge_overall": 0.0,
+        "avg_latency_s": 27.07
+      },
+      "factual": {
+        "count": 1,
+        "avg_topic_recall": 0.667,
+        "avg_entity_recall": 1.0,
+        "avg_judge_overall": 0.0,
+        "avg_latency_s": 28.16
+      },
+      "narrative_risk": {
+        "count": 2,
+        "avg_topic_recall": 1.0,
+        "avg_entity_recall": 1.0,
+        "avg_judge_overall": 0.0,
+        "avg_latency_s": 41.37
+      }
+    }
+  },
+  "results": [
+    {
+      "query": "What risk factors did NVIDIA disclose about supply chain concentration?",
+      "query_type": "narrative_risk",
+      "difficulty": "medium",
+      "status": "done",
+      "error": null,
+      "latency_s": 46.85,
+      "answer_length": 882,
+      "claims_count": 3,
+      "evidence_items": 2,
+      "sub_questions": 2,
+      "retrieval": {
+        "topic_recall": 1.0,
+        "entity_recall": 1.0,
+        "found_topics": [
+          "supply chain",
+          "concentration",
+          "foundry",
+          "wafer",
+          "manufacturing"
+        ],
+        "missing_topics": [],
+        "found_entities": [
+          "NVIDIA"
+        ],
+        "missing_entities": []
+      },
+      "tool_utilization": {
+        "tool_counts": {
+          "vector": 2,
+          "graph": 2,
+          "vision": 0,
+          "other": 0
+        },
+        "graph_utilization": 0.5,
+        "vector_utilization": 0.5,
+        "total_tool_calls": 4,
+        "escalations": 0
+      },
+      "judge": {},
+      "final_answer": "NVIDIA's 10-K highlights supply chain risks, geographic concentration, and export controls as significant business risks.\n\n* NVIDIA identifies lack of guaranteed supply of wafer, component and capacity as a key supply chain risk in its 10-K. [E2: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82], [E4: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66]\n* NVIDIA faces geographic concentration risk from a limited number of global suppliers, foundries, and contract manufacturers. [E8: DOC-NVDA-10-K"
+    },
+    {
+      "query": "Who are the primary competitors of NVIDIA?",
+      "query_type": "entity_seeking",
+      "difficulty": "easy",
+      "status": "done",
+      "error": null,
+      "latency_s": 38.79,
+      "answer_length": 789,
+      "claims_count": 3,
+      "evidence_items": 2,
+      "sub_questions": 2,
+      "retrieval": {
+        "topic_recall": 1.0,
+        "entity_recall": 0.0,
+        "found_topics": [
+          "competition",
+          "market share"
+        ],
+        "missing_topics": [],
+        "found_entities": [],
+        "missing_entities": [
+          "AMD",
+          "Intel"
+        ]
+      },
+      "tool_utilization": {
+        "tool_counts": {
+          "vector": 2,
+          "graph": 2,
+          "vision": 1,
+          "other": 0
+        },
+        "graph_utilization": 0.4,
+        "vector_utilization": 0.4,
+        "total_tool_calls": 5,
+        "escalations": 2
+      },
+      "judge": {},
+      "final_answer": "NVIDIA's 10-K filings highlight supply chain risks, geographic concentration, and potential financial impacts as significant risk factors.\n\n* NVIDIA identifies lack of guaranteed supply of wafer, component and capacity as a key supply chain risk in its 10-K. [E2: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66], [E4: DOC-NVDA-10-K-2025, Board of Directors, p.67-85]\n* NVIDIA faces geographic concentration risk from a limited number of global suppliers, foundries, and contract manufacturers. [E8"
+    },
+    {
+      "query": "What is NVIDIA's revenue for fiscal year 2024?",
+      "query_type": "factual",
+      "difficulty": "easy",
+      "status": "done",
+      "error": null,
+      "latency_s": 28.16,
+      "answer_length": 916,
+      "claims_count": 3,
+      "evidence_items": 1,
+      "sub_questions": 1,
+      "retrieval": {
+        "topic_recall": 0.667,
+        "entity_recall": 1.0,
+        "found_topics": [
+          "revenue",
+          "fiscal year"
+        ],
+        "missing_topics": [
+          "financial results"
+        ],
+        "found_entities": [
+          "NVIDIA"
+        ],
+        "missing_entities": []
+      },
+      "tool_utilization": {
+        "tool_counts": {
+          "vector": 1,
+          "graph": 1,
+          "vision": 0,
+          "other": 0
+        },
+        "graph_utilization": 0.5,
+        "vector_utilization": 0.5,
+        "total_tool_calls": 2,
+        "escalations": 1
+      },
+      "judge": {},
+      "final_answer": "NVIDIA's fiscal year 2024 revenue from the Data Center market was $1,337 million, with supply chain risks and customer concentration being key risk factors.\n\n* NVIDIA identifies lack of guaranteed supply of wafer, component and capacity as a key supply chain risk in its 10-K. [E2: DOC-NVDA-10-K-2025, Corporate Governance, p.113-123], [E4: DOC-NVDA-10-K-2026, Board of Directors, p.79-121]\n* NVIDIA's revenue from the Data Center market for fiscal year 2024 was $1,337 million, based on the 10-K fil"
+    },
+    {
+      "query": "What export control risks does NVIDIA face?",
+      "query_type": "narrative_risk",
+      "difficulty": "medium",
+      "status": "done",
+      "error": null,
+      "latency_s": 35.89,
+      "answer_length": 851,
+      "claims_count": 3,
+      "evidence_items": 2,
+      "sub_questions": 2,
+      "retrieval": {
+        "topic_recall": 1.0,
+        "entity_recall": 1.0,
+        "found_topics": [
+          "export controls",
+          "regulations",
+          "China",
+          "government"
+        ],
+        "missing_topics": [],
+        "found_entities": [
+          "NVIDIA",
+          "USG"
+        ],
+        "missing_entities": []
+      },
+      "tool_utilization": {
+        "tool_counts": {
+          "vector": 2,
+          "graph": 0,
+          "vision": 0,
+          "other": 0
+        },
+        "graph_utilization": 0.0,
+        "vector_utilization": 1.0,
+        "total_tool_calls": 2,
+        "escalations": 0
+      },
+      "judge": {},
+      "final_answer": "NVIDIA's 10-K highlights supply chain risks, geographic concentration, and the impact of export controls on its business.\n\n* NVIDIA identifies lack of guaranteed supply of wafer, component and capacity as a key supply chain risk in its 10-K. [E2: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66], [E4: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66]\n* NVIDIA faces geographic concentration risk from a limited number of global suppliers, foundries, and contract manufacturers. [E8: DOC-NVDA-10-K"
+    },
+    {
+      "query": "Who serves on NVIDIA's board of directors?",
+      "query_type": "entity_seeking",
+      "difficulty": "medium",
+      "status": "done",
+      "error": null,
+      "latency_s": 15.35,
+      "answer_length": 446,
+      "claims_count": 0,
+      "evidence_items": 1,
+      "sub_questions": 1,
+      "retrieval": {
+        "topic_recall": 0.667,
+        "entity_recall": 1.0,
+        "found_topics": [
+          "board",
+          "directors"
+        ],
+        "missing_topics": [
+          "governance"
+        ],
+        "found_entities": [
+          "NVIDIA"
+        ],
+        "missing_entities": []
+      },
+      "tool_utilization": {
+        "tool_counts": {
+          "vector": 0,
+          "graph": 1,
+          "vision": 0,
+          "other": 0
+        },
+        "graph_utilization": 1.0,
+        "vector_utilization": 0.0,
+        "total_tool_calls": 1,
+        "escalations": 0
+      },
+      "judge": {},
+      "final_answer": "**Who serves on NVIDIA's board of directors?**\nFound 6 result(s):\n  1. company: NVIDIA Corporation, ceo: executives\n  2. company: NVIDIA Corporation, ceo: Chief Security Officer\n  3. company: NVIDIA Corporation, ceo: Senior Vice President of Software Engineering\n  4. company: NVIDIA Corporation, ceo: Chief Executive Officer\n  5. company: NVIDIA Corporation, ceo: Chief Financial Officer\n  6. company: NVIDIA Corporation, ceo: Board of Directors"
+    }
+  ]
+}

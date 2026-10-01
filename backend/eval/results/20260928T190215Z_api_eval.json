@@ -1,0 +1,247 @@
+{
+  "summary": {
+    "total": 2,
+    "done": 2,
+    "errors": 0,
+    "timeouts": 0,
+    "avg_latency_s": 105.85,
+    "avg_topic_recall": null,
+    "avg_entity_recall": null,
+    "avg_claims": 5.5,
+    "answers_with_no_claims": 0,
+    "unresolved_citation_answers": 0,
+    "template_echo_answers": 0,
+    "questions_with_escalation": 2,
+    "escalations_that_improved": 4,
+    "escalations_total": 11,
+    "graph_used": 2
+  },
+  "results": [
+    {
+      "query": "Compare NVIDIA, AMD and Intel on supply chain risk, competition and export controls.",
+      "query_type": "custom",
+      "difficulty": "",
+      "query_id": "Q-f8893fbd",
+      "latency_s": 149.4,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What supply chain risks does NVIDIA disclose?",
+          "tool": "vector"
+        },
+        {
+          "question": "What supply chain risks does AMD disclose?",
+          "tool": "vector"
+        },
+        {
+          "question": "What supply chain risks does Intel disclose?",
+          "tool": "vector"
+        },
+        {
+          "question": "What companies does NVIDIA compete with in the AI accelerator market?",
+          "tool": "graph"
+        },
+        {
+          "question": "What companies does AMD compete with in the AI accelerator market?",
+          "tool": "graph"
+        },
+        {
+          "question": "What companies does Intel compete with in the AI accelerator market?",
+          "tool": "graph"
+        },
+        {
+          "question": "What export controls does NVIDIA mention in its filings?",
+          "tool": "vector"
+        },
+        {
+          "question": "What export controls does AMD mention in its filings?",
+          "tool": "vector"
+        },
+        {
+          "question": "What export controls does Intel mention in its filings?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "verified",
+        "escalate",
+        "escalate",
+        "escalate",
+        "escalate",
+        "escalate",
+        "escalate",
+        "escalate",
+        "flagged"
+      ],
+      "tool_calls": {
+        "vector": 9,
+        "graph": 8
+      },
+      "escalations": 8,
+      "escalation_gains": [
+        -0.34,
+        0.0,
+        0.0,
+        0.35,
+        0.52,
+        -0.35,
+        -0.35,
+        0.0
+      ],
+      "confidence_scores": [
+        0.78,
+        0.62,
+        0.28,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.1,
+        0.45,
+        0.1,
+        0.62,
+        0.45,
+        0.1,
+        0.45,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "claims": 7,
+      "verified_claims": 7,
+      "claims_detail": [
+        {
+          "claim": "NVIDIA faces supply chain risks including lack of guaranteed supply of components and capacity, decommitment by suppliers, and potential higher wafer and component prices.",
+          "verified": true,
+          "sub_question_id": "SQ-a47bd534",
+          "notes": []
+        },
+        {
+          "claim": "AMD faces risks of product diversion into restricted markets, including reexports or sales to prohibited end users/end uses.",
+          "verified": true,
+          "sub_question_id": "SQ-623dbe93",
+          "notes": []
+        },
+        {
+          "claim": "Intel faces supply chain risks including disruptions at fabrication and assembly and test facilities due to accidents, maintenance issues, power interruptions, equipment malfunctions, or unsafe working conditions.",
+          "verified": true,
+          "sub_question_id": "SQ-e6a78873",
+          "notes": []
+        },
+        {
+          "claim": "NVIDIA competes with companies that provide or intend to provide GPUs, CPUs, DPUs, embedded SoCs, and other accelerators.",
+          "verified": true,
+          "sub_question_id": "SQ-7c9adead",
+          "notes": []
+        },
+        {
+          "claim": "NVIDIA is a competitor in the supply of discrete graphics, which is part of the AI accelerator market for AMD.",
+          "verified": true,
+          "sub_question_id": "SQ-1f84476c",
+          "notes": []
+        },
+        {
+          "claim": "Intel competes with AMD in the AI accelerator market.",
+          "verified": true,
+          "sub_question_id": "SQ-c2b5fcaa",
+          "notes": []
+        },
+        {
+          "claim": "NVIDIA mentions export requirements and tariffs as a risk factor.",
+          "verified": true,
+          "sub_question_id": "SQ-0d3c799e",
+          "notes": []
+        }
+      ],
+      "vision_calls": 0,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": null,
+      "entity_recall": null,
+      "missing_entities": [],
+      "final_answer": "NVIDIA faces risks related to component supply, potential price increases, and competition from companies providing GPUs, CPUs, DPUs, and other accelerators. AMD faces risks of product diversion into restricted markets, while Intel faces risks of supply chain disruptions. Both NVIDIA and AMD mention export requirements and tariffs as risks, whereas Intel does not disclose any export controls in its filings.\n\n* NVIDIA faces supply chain risks including lack of guaranteed supply of components and capacity, decommitment by suppliers, and potential higher wafer and component prices. [E2: DOC-NVDA-"
+    },
+    {
+      "query": "Is there any overlap between the board members of NVIDIA and Intel?",
+      "query_type": "custom",
+      "difficulty": "",
+      "query_id": "Q-33e9ad43",
+      "latency_s": 62.3,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who are the board members of NVIDIA Corporation?",
+          "tool": "graph"
+        },
+        {
+          "question": "Who are the board members of Intel Corporation?",
+          "tool": "graph"
+        },
+        {
+          "question": "What is the overlap between the board members of NVIDIA and Intel?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate",
+        "flagged"
+      ],
+      "tool_calls": {
+        "graph": 3,
+        "vector": 3
+      },
+      "escalations": 3,
+      "escalation_gains": [
+        0.17,
+        -0.17,
+        0.18
+      ],
+      "confidence_scores": [
+        0.45,
+        0.62,
+        0.62,
+        0.45,
+        0.1,
+        0.28
+      ],
+      "claims": 4,
+      "verified_claims": 4,
+      "claims_detail": [
+        {
+          "claim": "The board members of NVIDIA Corporation include Burgess, Coxe, Hudson, Dabiri, Drell, and Shah.",
+          "verified": true,
+          "sub_question_id": "SQ-2d27cd7f",
+          "notes": []
+        },
+        {
+          "claim": "David A. Zinsner is a board member of Intel Corporation.",
+          "verified": true,
+          "sub_question_id": "SQ-08bff30f",
+          "notes": []
+        },
+        {
+          "claim": "Naga Chandrasekaran is a board member of Intel Corporation.",
+          "verified": true,
+          "sub_question_id": "SQ-08bff30f",
+          "notes": []
+        },
+        {
+          "claim": "Patrick Gelsinger is a board member of Intel Corporation.",
+          "verified": true,
+          "sub_question_id": "SQ-08bff30f",
+          "notes": []
+        }
+      ],
+      "vision_calls": 0,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": null,
+      "entity_recall": null,
+      "missing_entities": [],
+      "final_answer": "There is no overlap between the board members of NVIDIA and Intel based on the provided information.\n\n* The board members of NVIDIA Corporation include Burgess, Coxe, Hudson, Dabiri, Drell, and Shah. [E13: Knowledge Graph, Knowledge graph query], [E1: DOC-NVDA-DEF14A-2026, Executive Compensation, p.8-61], [E2: DOC-NVDA-DEF14A-2026, Executive Compensation, p.8-61]\n* David A. Zinsner is a board member of Intel Corporation. [E14: Knowledge Graph, Knowledge graph query], [E16: DOC-INTC-DEF14A-2025, Corporate Governance, p.7-112]\n* Naga Chandrasekaran is a board member of Intel Corporation. [E14: K"
+    }
+  ]
+}

@@ -1,0 +1,818 @@
+{
+ "CH-9bb65f64": [
+  {
+   "name": "Haviv Ilan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Director, President & Chief Executive Officer"
+  },
+  {
+   "name": "Rafael Lizardi",
+   "roles": [
+    "executive"
+   ],
+   "title": "Senior Vice President & Chief Financial Officer"
+  },
+  {
+   "name": "Richard Templeton",
+   "roles": [
+    "executive"
+   ],
+   "title": "Chairman of the board"
+  },
+  {
+   "name": "Amichai Ron",
+   "roles": [
+    "executive"
+   ],
+   "title": "Senior Vice President"
+  },
+  {
+   "name": "Hagop Kozanian",
+   "roles": [
+    "executive"
+   ],
+   "title": "Senior Vice President"
+  }
+ ],
+ "CH-0a95972d": [
+  {
+   "name": "Mr. Bluedorn",
+   "roles": [
+    "chair"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ms. Hobby",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ms. Patsley",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-fa795be3": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chairman and Chief Executive Officer"
+  },
+  {
+   "name": "Rafael L. Lizardi",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Analog Group"
+  },
+  {
+   "name": "Naveen Rao",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Processor and Infrastructure Group"
+  },
+  {
+   "name": "Rajiv Raman",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Wireless and Connectivity Group"
+  },
+  {
+   "name": "David H. Vickers",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Corporate Development and Strategy"
+  },
+  {
+   "name": "Rajiv D. J. Shah",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "chair"
+   ],
+   "title": "Chairman of the Board"
+  }
+ ],
+ "CH-f0a87ab2": [
+  {
+   "name": "Mark Blinn",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Todd Bluedorn",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Janet Clark",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Carrie Cox",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Martin Craighead",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Reginald DesRoches",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Curtis Farmer",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-473ea1a3": [
+  {
+   "name": "Haviv Ilan",
+   "roles": [
+    "ceo",
+    "chair"
+   ],
+   "title": "Chairman, president and chief executive officer of Texas Instruments Incorporated"
+  }
+ ],
+ "CH-51c17432": [
+  {
+   "name": "Haviv Ilan",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Rafael Lizardi",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Richard Templeton",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Hagop Kozanian",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Amichai Ron",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-40c155ce": [
+  {
+   "name": "Katie Kane",
+   "roles": [
+    "secretary",
+    "general counsel"
+   ],
+   "title": "Senior Vice President, Secretary and General Counsel"
+  }
+ ],
+ "CH-bad150d6": [
+  {
+   "name": "Haviv Ilan",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Rafael Lizardi",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Richard Templeton",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Hagop Kozanian",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Amichai Ron",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-6a568a67": [
+  {
+   "name": "Richard D. Templeton",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chairman and Chief Executive Officer"
+  },
+  {
+   "name": "Naveen G. Rao",
+   "roles": [
+    "executive"
+   ],
+   "title": "President and Chief Operating Officer"
+  },
+  {
+   "name": "John T. Kehoe",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Rajiv N. Joshi",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Analog Group"
+  },
+  {
+   "name": "Raj M. Kothandaraman",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Infrastructure and Design Solutions Group"
+  },
+  {
+   "name": "Rajesh V. Nair",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Wireless and Connectivity Group"
+  },
+  {
+   "name": "Sudhakar K. Katti",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Analog and Logic Group"
+  },
+  {
+   "name": "Rajesh Gopinathan",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Enterprise and Edge Computing Group"
+  },
+  {
+   "name": "John J. Derderian",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "James J. Kilmurray",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Rajiv D. Shah",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "S. R. Subrahmanyam",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "S. R. Ranganathan",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "S. R. Rajagopalan",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "S. R. Rajan",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "S. R. Rajesh",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "S. R. Rajesh",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  }
+ ],
+ "CH-f4254a12": [
+  {
+   "name": "Haviv Ilan",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Rafael Lizardi",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Richard Templeton",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Hagop Kozanian",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Amichai Ron",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-45d94dbf": [
+  {
+   "name": "Mark Blinn",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Todd Bluedorn",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Janet Clark",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Carrie Cox",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Martin Craighead",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Reginald DesRoches",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Curtis Farmer",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jean Hobby",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Haviv Ilan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ronald Kirk",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Pamela Patsley",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Robert Sanchez",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-f06716b8": [
+  {
+   "name": "Haviv Ilan",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Rafael Lizardi",
+   "roles": [
+    "executive"
+   ],
+   "title": "Chief Financial Officer"
+  },
+  {
+   "name": "Richard Templeton",
+   "roles": [
+    "director",
+    "chair"
+   ],
+   "title": "Chairman of the Board"
+  },
+  {
+   "name": "Hagop Kozanian",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Amichai Ron",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-0982b8f4": [
+  {
+   "name": "Haviv Ilan",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Rafael Lizardi",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Richard Templeton",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Amichai Ron",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Hagop Kozanian",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-a7646b60": [],
+ "CH-9ad03796": [
+  {
+   "name": "Katie Kane",
+   "roles": [
+    "secretary",
+    "general counsel"
+   ],
+   "title": "Senior Vice President, Secretary and General Counsel"
+  },
+  {
+   "name": "Mark Blinn",
+   "roles": [
+    "director"
+   ],
+   "title": "Nominee"
+  },
+  {
+   "name": "Todd Bluedorn",
+   "roles": [
+    "director"
+   ],
+   "title": "Nominee"
+  },
+  {
+   "name": "Janet Clark",
+   "roles": [
+    "director"
+   ],
+   "title": "Nominee"
+  },
+  {
+   "name": "Carrie Cox",
+   "roles": [
+    "director"
+   ],
+   "title": "Nominee"
+  },
+  {
+   "name": "Martin Craighead",
+   "roles": [
+    "director"
+   ],
+   "title": "Nominee"
+  },
+  {
+   "name": "Reginald DesRoches",
+   "roles": [
+    "director"
+   ],
+   "title": "Nominee"
+  },
+  {
+   "name": "Curtis Farmer",
+   "roles": [
+    "director"
+   ],
+   "title": "Nominee"
+  },
+  {
+   "name": "Jean Hobby",
+   "roles": [
+    "director"
+   ],
+   "title": "Nominee"
+  },
+  {
+   "name": "Haviv Ilan",
+   "roles": [
+    "director"
+   ],
+   "title": "Nominee"
+  },
+  {
+   "name": "Ronald Kirk",
+   "roles": [
+    "director"
+   ],
+   "title": "Nominee"
+  },
+  {
+   "name": "Pamela Patsley",
+   "roles": [
+    "director"
+   ],
+   "title": "Nominee"
+  },
+  {
+   "name": "Robert Sanchez",
+   "roles": [
+    "director"
+   ],
+   "title": "Nominee"
+  }
+ ],
+ "CH-6435b301": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chairman and Chief Executive Officer"
+  },
+  {
+   "name": "Rafael L. Lizardi",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Richard D. Templeton",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Analog Group"
+  },
+  {
+   "name": "Naveen G. Rao",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Processor and Infrastructure Group"
+  },
+  {
+   "name": "Rajiv R. Joshi",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Wireless and Connectivity Group"
+  }
+ ],
+ "CH-d7dfeebc": [
+  {
+   "name": "Ms. Clark",
+   "roles": [
+    "lead director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-19b40b0a": [
+  {
+   "name": "Mark Blinn",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Todd Bluedorn",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Janet Clark",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Carrie Cox",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Martin Craighead",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Reginald DesRoches",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Curtis Farmer",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jean Hobby",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Haviv Ilan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ronald Kirk",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Pamela Patsley",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Robert Sanchez",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Richard Templeton",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ]
+}

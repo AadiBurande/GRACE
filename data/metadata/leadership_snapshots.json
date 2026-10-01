@@ -1,0 +1,1341 @@
+[
+ {
+  "document_id": "DOC-AMAT-10-K-2024",
+  "ticker": "AMAT",
+  "filing_type": "10-K",
+  "filing_date": "2024-12-13",
+  "ceo": [
+   "Gary E. Dickerson"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Adam Sanders",
+   "Brice Hill",
+   "Omkaram Nalamasu",
+   "Prabu Raja",
+   "Teri Little",
+   "Timothy M. Deane"
+  ],
+  "directors": [],
+  "titles": {
+   "Gary E. Dickerson": "President, Chief Executive Officer and Director (Principal Executive Officer)",
+   "Brice Hill": "Senior Vice President, Chief Financial Officer and Global Information Services",
+   "Prabu Raja": "President, Semiconductor Products Group",
+   "Teri Little": "Senior Vice President, Chief Legal Officer and Corporate Secretary",
+   "Omkaram Nalamasu": "Senior Vice President, Chief Technology Officer",
+   "Timothy M. Deane": "Group Vice President, Applied Global Services",
+   "Adam Sanders": "Vice President, Corporate Controller and Chief Accounting Officer (Principal Accounting Officer)",
+   "Thomas J. Iannotti": "Chairman of the Board"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-AMAT-DEF14A-2025",
+  "ticker": "AMAT",
+  "filing_type": "DEF-14A",
+  "filing_date": "2025-01-22",
+  "ceo": [
+   "Gary E. Dickerson"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Aart J. de Geus",
+   "Alexander A. Karsner",
+   "Gary E. Dickerson",
+   "Rani Borkar",
+   "Scott A. McGregor",
+   "Thomas J. Iannotti",
+   "Xun Chen",
+   "Yvonne McGill"
+  ],
+  "titles": {
+   "Gary E. Dickerson": "President and Chief Executive Officer",
+   "Xun Chen": "Executive Chairman",
+   "Aart J. de Geus": "Executive Chair of the Board of Directors",
+   "Rani Borkar": "Corporate Vice President, Azure Hardware Systems and Infrastructure, Microsoft Corporation",
+   "Judy Bruner": "Executive Vice President, Administration and Chief Financial Officer",
+   "Kevin P. March": "Senior Vice President, Chief Financial Officer",
+   "Scott A. McGregor": "President and Chief Executive Officer",
+   "Thomas J. Iannotti": "Chairman of the Board of Applied",
+   "Brice Hill": "Senior Vice President, Chief Financial Officer and Global Information Services",
+   "Prabu G. Raja": "President, Semiconductor Products Group",
+   "Omkaram Nalamasu": "Senior Vice President, Chief Technology Officer",
+   "Timothy M. Deane": "Group Vice President, Applied Global Services"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-AMAT-10-K-2025",
+  "ticker": "AMAT",
+  "filing_type": "10-K",
+  "filing_date": "2025-12-12",
+  "ceo": [
+   "Gary E. Dickerson"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Brice Hill",
+   "Omkaram Nalamasu",
+   "Prabu Raja",
+   "Teri Little",
+   "Timothy J. Hill",
+   "Timothy M. Deane"
+  ],
+  "directors": [],
+  "titles": {
+   "Gary E. Dickerson": "President, Chief Executive Officer",
+   "Brice Hill": "Senior Vice President, Chief Financial Officer and Global Information Services",
+   "Thomas J. Iannotti": "Chairman of the Board",
+   "Prabu Raja": "President, Semico",
+   "Timothy M. Deane": "Senior Vice President, Applied Global Services",
+   "Teri Little": "Senior Vice President, Chief Legal Officer and Corporate Secretary",
+   "Omkaram Nalamasu": "Senior Vice President, Chief Technology Officer",
+   "Timothy J. Hill": "Senior Vice President and Chief Financial Officer"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-AMAT-DEF14A-2026",
+  "ticker": "AMAT",
+  "filing_type": "DEF-14A",
+  "filing_date": "2026-01-28",
+  "ceo": [
+   "Gary E. Dickerson"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Aart J. de Geus",
+   "Alexander A. Karsner",
+   "James R. Anderson",
+   "Judy Bruner",
+   "Kevin P. March",
+   "Rani Borkar",
+   "Scott A. McGregor",
+   "Thomas J. Iannotti",
+   "Xun Chen"
+  ],
+  "titles": {
+   "Aart J. de Geus": "Executive Chair of the Board of Directors, Synopsys, Inc.",
+   "Gary E. Dickerson": "President and Chief Executive Officer",
+   "James R. Anderson": "Chief Executive Officer, Coherent Corp.",
+   "Rani Borkar": "President, Azure Hardware Systems and Infrastructure, Microsoft Corporation",
+   "Xun Chen": "Executive Chairman, ParityBit Technologies, Inc.",
+   "Alexander A. Karsner": "Chairman of the Human Resources and Compensation Committee",
+   "Scott A. McGregor": "President and Chief Executive Officer",
+   "Judy Bruner": "Audit Committee Chair",
+   "Thomas J. Iannotti": "Chairman of the Board",
+   "Kevin P. March": "Chairman of the Corporate Governance and Nominating Committee",
+   "Prabu G. Raja": "President, Semiconductor Products Group",
+   "Teri A. Little": "Senior Vice President, Chief Legal Officer and Corporate Secretary"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-AMD-10-K-2025",
+  "ticker": "AMD",
+  "filing_type": "10-K",
+  "filing_date": "2025-02-05",
+  "ceo": [
+   "Lisa T. Su"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Jean Hu",
+   "Philip M. Carter"
+  ],
+  "directors": [],
+  "titles": {
+   "Lisa T. Su": "President and Chief Executive Officer (Principal Executive Officer), Director",
+   "Jean Hu": "Executive Vice President, Chief Financial Officer and Treasurer (Principal Financial Officer)",
+   "Philip M. Carter": "Corporate Vice President, Chief Accounting Officer (Principal Accounting Officer)",
+   "Nora M. Denzel": "Lead Independent Director",
+   "Mark Durcan": "Director"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-AMD-DEF14A-2025",
+  "ticker": "AMD",
+  "filing_type": "DEF-14A",
+  "filing_date": "2025-03-28",
+  "ceo": [
+   "Lisa T. Su"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Abhi Y. Talwalkar",
+   "Elizabeth W. Vanderslice",
+   "John W. Marren",
+   "Jon A. Olson",
+   "Joseph A. Householder",
+   "Lisa T. Su",
+   "Mark Durcan",
+   "Michael P. Gregoire",
+   "Nora M. Denzel"
+  ],
+  "titles": {
+   "Lisa T. Su": "AMD Chair, President and Chief Executive Officer",
+   "Nora M. Denzel": "Lead Independent Director",
+   "Jon A. Olson": "Director"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-AMD-10-K-2026",
+  "ticker": "AMD",
+  "filing_type": "10-K",
+  "filing_date": "2026-02-04",
+  "ceo": [],
+  "interim_ceo": false,
+  "executives": [
+   "Mark Papermaster",
+   "Philip Carter"
+  ],
+  "directors": [],
+  "titles": {
+   "Mark Papermaster": "Executive Vice President, Chief Technology Officer"
+  },
+  "executives_still_named": [
+   "Jean Hu"
+  ]
+ },
+ {
+  "document_id": "DOC-AMD-DEF14A-2026",
+  "ticker": "AMD",
+  "filing_type": "DEF-14A",
+  "filing_date": "2026-03-27",
+  "ceo": [
+   "Lisa T. Su"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Abhi Y. Talwalkar",
+   "Elizabeth W. Vanderslice",
+   "John W. Marren",
+   "Jon A. Olson",
+   "Joseph A. Householder",
+   "KC McClure",
+   "Lisa T. Su",
+   "Mark Durcan",
+   "Michael P. Gregoire",
+   "Nora M. Denzel"
+  ],
+  "titles": {
+   "Lisa T. Su": "Chair of the Board and President and Chief Executive Officer",
+   "John W. Marren": "Director",
+   "KC McClure": "Director",
+   "Nora M. Denzel": "Lead Independent Director",
+   "Su Lisa M": "Chair, President and Chief Executive Officer"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-AVGO-10-K-2024",
+  "ticker": "AVGO",
+  "filing_type": "10-K",
+  "filing_date": "2024-12-20",
+  "ceo": [
+   "Hock E. Tan"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Charlie B. Kawwas",
+   "Kirsten M. Spears",
+   "Mark D. Brazeal"
+  ],
+  "directors": [],
+  "titles": {
+   "Hock E. Tan": "President, Chief Executive Officer and Director (Principal Executive Officer)",
+   "Kirsten M. Spears": "Chief Financial Officer (Principal Financial Officer and Principal Accounting Officer)",
+   "Mark D. Brazeal": "Chief Legal and Corporate Affairs Officer",
+   "Charlie B. Kawwas": "President, Semiconductor Solutions Group",
+   "Henry Samueli": "Chairman of the Board of Directors",
+   "Eddy W. Hartenstein": "Lead Independent Director"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-AVGO-DEF14A-2025",
+  "ticker": "AVGO",
+  "filing_type": "DEF-14A",
+  "filing_date": "2025-03-03",
+  "ceo": [
+   "Hock E. Tan"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Check Kian Low",
+   "Diane M. Bryant",
+   "Eddy W. Hartenstein",
+   "Gayla J. Delly",
+   "Harry L. You",
+   "Henry Samueli",
+   "Hock E. Tan",
+   "Justine F. Page",
+   "Kenneth Y. Hao"
+  ],
+  "titles": {
+   "Hock E. Tan": "President, Chief Executive Officer and Director",
+   "Harry L. You": "Harry L. You",
+   "Eddy W. Hartenstein": "Lead Independent Director",
+   "Gayla J. Delly": "Chair",
+   "Kirsten M. Spears": "Chief Financial Officer and Chief Accounting Officer",
+   "Mark D. Brazeal": "Chief Legal and Corporate Affairs Officer",
+   "Charlie B. Kawwas": "President, Semiconductor Solutions Group"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-AVGO-10-K-2025",
+  "ticker": "AVGO",
+  "filing_type": "10-K",
+  "filing_date": "2025-12-18",
+  "ceo": [
+   "Hock E. Tan"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Charlie B. Kawwas",
+   "Kirsten M. Spears",
+   "Mark D. Brazeal"
+  ],
+  "directors": [],
+  "titles": {
+   "Hock E. Tan": "President, Chief Executive Officer and Director",
+   "Kirsten M. Spears": "Chief Financial Officer (Principal Financial Officer and Principal Accounting Officer)",
+   "Mark D. Brazeal": "Chief Legal and Corporate Affairs Officer",
+   "Charlie B. Kawwas": "President, Semiconductor Solutions Group",
+   "Henry Samueli": "Chairman of the Board of Directors",
+   "Eddy W. Hartenstein": "Lead Independent Director",
+   "Diane M. Bryant": "Director"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-AVGO-DEF14A-2026",
+  "ticker": "AVGO",
+  "filing_type": "DEF-14A",
+  "filing_date": "2026-03-02",
+  "ceo": [
+   "Hock E. Tan"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Check Kian Low",
+   "Diane M. Bryant",
+   "Eddy W. Hartenstein",
+   "Gayla J. Delly",
+   "Henry Samueli",
+   "Justine F. Page",
+   "Kenneth Y. Hao"
+  ],
+  "titles": {
+   "Hock E. Tan": "President, Chief Executive Officer and Director",
+   "Henry Samueli": "independent Chairman of the Board",
+   "Harry L. You": "Chief Financial Officer",
+   "Kirsten M. Spears": "Chief Financial Officer and Chief Accounting Officer",
+   "Mark D. Brazeal": "Chief Legal and Corporate Affairs Officer",
+   "Charlie B. Kawwas": "President, Semiconductor Solutions Group",
+   "Eddy W. Hartenstein": "lead independent director"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-INTC-10-K-2025",
+  "ticker": "INTC",
+  "filing_type": "10-K",
+  "filing_date": "2025-01-31",
+  "ceo": [
+   "David Zinsner",
+   "Michelle Johnston Holthaus"
+  ],
+  "interim_ceo": true,
+  "executives": [
+   "April Miller Boise",
+   "Christoph Schell",
+   "Justin Hotard",
+   "Sandra Rivera",
+   "Scott Gawel"
+  ],
+  "directors": [],
+  "titles": {
+   "David Zinsner": "Interim Co-Chief Executive Officer and Executive Vice President and Chief Financial Officer",
+   "Justin Hotard": "Executive Vice President and General Manager of the Data Center and AI Group (DCAI)",
+   "April Miller Boise": "Executive Vice President and Chief Legal Officer",
+   "Christoph Schell": "Executive Vice President and Chief Commercial Officer and General Manager of the Sales, Marketing and Communications Group",
+   "Frank D. Yeary": "Interim Executive Chair of Intel's Board of Directors",
+   "Michelle Johnston Holthaus": "Interim Co-Chief Executive Officer of Intel and Chief Executive Officer of Intel Products",
+   "Scott Gawel": "Corporate Vice President and Chief Accounting Officer (Principal Accounting Officer)",
+   "James J. Goetz": "Director",
+   "Omar Ishrak": "Director",
+   "Tsu-Jae King Liu": "Director",
+   "Eric Meurice": "Director",
+   "Steve Sanghi": "Director",
+   "Stacy J. Smith": "Director"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-INTC-DEF14A-2025",
+  "ticker": "INTC",
+  "filing_type": "DEF-14A",
+  "filing_date": "2025-03-27",
+  "ceo": [
+   "Lip-Bu Tan"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Alyssa H. Henry",
+   "Andrea J. Goldsmith",
+   "Barbara G. Novick",
+   "Dion J. Weisler",
+   "Eric Meurice",
+   "Frank D. Yeary",
+   "Gregory D. Smith",
+   "James J. Goetz",
+   "Lip-Bu Tan",
+   "Stacy J. Smith",
+   "Steve Sanghi"
+  ],
+  "titles": {
+   "Lip-Bu Tan": "Chief Executive Officer Director",
+   "Christoph Schell": "EVP and CCO, SMG",
+   "April Miller Boise": "EVP and CLO",
+   "Gregory D. Smith": "Chair",
+   "Frank D. Yeary": "Independent Board Chair",
+   "James J. Goetz": "Partner at Sequoia Capital",
+   "Andrea J. Goldsmith": "Dean of Engineering and Applied Science and Professor of Engineering at Princeton University",
+   "Stacy J. Smith": "Executive Chairman at Kioxia",
+   "Dion J. Weisler": "Chairman of the Talent and Compensation Committee"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-INTC-10-K-2026",
+  "ticker": "INTC",
+  "filing_type": "10-K",
+  "filing_date": "2026-01-23",
+  "ceo": [
+   "Lip-Bu Tan"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "April Miller Boise",
+   "David Zinsner",
+   "Nagasubramaniyan Chandrasekaran",
+   "Scott Gawel"
+  ],
+  "directors": [],
+  "titles": {
+   "Lip-Bu Tan": "Chief Executive Officer and Director (Principal Executive Officer)",
+   "Nagasubramaniyan Chandrasekaran": "Executive Vice President, Chief Technology and Operations Officer, General Manager of Intel Foundry",
+   "April Miller Boise": "Executive Vice President and Chief Legal Officer",
+   "David Zinsner": "Executive Vice President and Chief Financial Officer (Principal Financial Officer)",
+   "Scott Gawel": "Corporate Vice President and Chief Accounting Officer (Principal Accounting Officer)",
+   "Frank D. Yeary": "Chair of the Board and Director"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-INTC-DEF14A-2026",
+  "ticker": "INTC",
+  "filing_type": "DEF-14A",
+  "filing_date": "2026-03-23",
+  "ceo": [
+   "Lip-Bu Tan"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Alyssa H. Henry",
+   "Andrea J. Goldsmith",
+   "Craig H. Barratt",
+   "Dion J. Weisler",
+   "Eric Meurice",
+   "Frank D. Yeary",
+   "Gregory D. Smith",
+   "James J. Goetz",
+   "Lip-Bu Tan",
+   "Stacy J. Smith",
+   "Steve Sanghi"
+  ],
+  "titles": {
+   "Craig H. Barratt": "Independent Director",
+   "Eric Meurice": "Audit | Audit Committee Report Director",
+   "Andrea J. Goldsmith": "Audit | Audit Committee Report Director",
+   "Dion J. Weisler": "Independent Director",
+   "Frank D. Yeary": "Chair of the Board",
+   "Stacy J. Smith": "Audit & Finance Committee, as of January 23, 2026 Chair",
+   "Gregory D. Smith": "Audit | Audit Committee Report Director",
+   "April Miller Boise": "Executive Vice President and Chief Legal Officer",
+   "Lip-Bu Tan": "Chief Executive Officer Director",
+   "Michelle Johnston Holthaus": "Executive Vice President and Chief Legal Officer",
+   "Nagasubramaniyan Chandrasekaran": "Executive Vice President, Chief Technology and Operations Officer and General Manager, Intel Foundry",
+   "David A. Zinsner": "Executive Vice President and Chief Financial Officer"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-KLAC-DEF14A-2024",
+  "ticker": "KLAC",
+  "filing_type": "DEF-14A",
+  "filing_date": "2024-09-24",
+  "ceo": [
+   "Richard Wallace"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Emiko Higashi",
+   "Gary Moore",
+   "Jeneanne Hanley",
+   "Kevin Kennedy",
+   "Michael Kennedy",
+   "Michael McMullen",
+   "Richard Wallace",
+   "Robert Calderoni",
+   "Robert Rango",
+   "Victor Peng"
+  ],
+  "titles": {
+   "Robert Calderoni": "Director Since: 2007 Age: 64 Board Committees: Compensation and Talent Nominating and Governance (Chair)",
+   "Emiko Higashi": "Founder of Tohmon Capital Partners, LLC",
+   "Richard Wallace": "President and Chief Executive Officer",
+   "Bren Higgins": "Executive Vice President and Chief Financial Officer",
+   "Ahmad Khan": "President, Semiconductor Process Control",
+   "Oreste Donzella": "Executive Vice President, Electronics, Packaging and Components",
+   "Brian Lorig": "Executive Vice President, Global Support and Services",
+   "Gary Moore": "Chair",
+   "Michael McMullen": "Senior Advisor of Agilent Technologies, Inc.",
+   "Victor Peng": "Director",
+   "Robert Rango": "Director",
+   "Marie Myers": "Executive Vice President and Chief Financial Officer",
+   "Mary Beth Wilkinson": "Executive Vice President, Chief Legal Officer and Corporate Secretary"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-KLAC-10-K-2025",
+  "ticker": "KLAC",
+  "filing_type": "10-K",
+  "filing_date": "2025-08-08",
+  "ceo": [
+   "Richard P. Wallace"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Bren D. Higgins",
+   "Virendra A. Kirloskar"
+  ],
+  "directors": [],
+  "titles": {
+   "Richard P. Wallace": "President and Chief Executive Officer",
+   "Bren D. Higgins": "Executive Vice President and Chief Financial Officer",
+   "Virendra A. Kirloskar": "Senior Vice President and Chief Accounting Officer",
+   "Robert M. Calderoni": "Chairman of the Board and Director",
+   "Jeneanne Hanley": "Director",
+   "Emiko Higashi": "Director",
+   "Kevin J. Kennedy": "Director",
+   "Michael R. McMullen": "Director",
+   "Gary B. Moore": "Director",
+   "Victor Peng": "Director",
+   "Jamie E. Samath": "Director",
+   "Susan J.S. Taylor": "Director"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-KLAC-DEF14A-2025",
+  "ticker": "KLAC",
+  "filing_type": "DEF-14A",
+  "filing_date": "2025-09-23",
+  "ceo": [
+   "Richard Wallace"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Emiko Higashi",
+   "Gary Moore",
+   "Jamie Samath",
+   "Jason Conley",
+   "Jeneanne Hanley",
+   "Kevin Kennedy",
+   "Michael McMullen",
+   "Richard Wallace",
+   "Robert Calderoni",
+   "Susan Taylor",
+   "Tracy Embree",
+   "Victor Peng"
+  ],
+  "titles": {
+   "Robert Calderoni": "Director Since: 2007 Age: 65 Board Committees: Audit Nominating and Governance (Chair)",
+   "Richard Wallace": "President and Chief Executive Officer",
+   "Bren Higgins": "Executive Vice President and Chief Financial Officer",
+   "Ahmad Khan": "President, Semiconductor Products and Customers",
+   "Mary Beth Wilkinson": "Executive Vice President, Chief Legal Officer and Corporate Secretary",
+   "Emiko Higashi": "Founder of Tohmon Capital Partners, LLC",
+   "S. M. Khan": "Executive Vice President and President, Global Sales and Marketing",
+   "Brian Lorig": "Executive Vice President, KLA Global Services"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-KLAC-10-K-2026",
+  "ticker": "KLAC",
+  "filing_type": "10-K",
+  "filing_date": "2026-08-06",
+  "ceo": [
+   "Richard P. Wallace"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Bren D. Higgins",
+   "Virendra A. Kirloskar"
+  ],
+  "directors": [],
+  "titles": {
+   "Richard P. Wallace": "President and Chief Executive Officer",
+   "Bren D. Higgins": "Executive Vice President and Chief Financial Officer",
+   "Virendra A. Kirloskar": "Senior Vice President and Chief Accounting Officer",
+   "Robert M. Calderoni": "Chairman of the Board and Director",
+   "Jason Conley": "Director",
+   "Tracy Embree": "Director",
+   "Jeneanne Hanley": "Director",
+   "Kevin J. Kennedy": "Director",
+   "Michael R. McMullen": "Director",
+   "Victor Peng": "Director",
+   "Jamie E. Samath": "Director",
+   "Susan J.S. Taylor": "Director"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-KLAC-DEF14A-2026",
+  "ticker": "KLAC",
+  "filing_type": "DEF-14A",
+  "filing_date": "2026-09-22",
+  "ceo": [
+   "Richard Wallace"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Emiko Higashi",
+   "Jamie Samath",
+   "Jeneanne Hanley",
+   "Kevin Kennedy",
+   "Michael McMullen",
+   "Richard Wallace",
+   "Robert Calderoni",
+   "Susan Taylor",
+   "Tracy Embree",
+   "Victor Peng"
+  ],
+  "titles": {
+   "Robert Calderoni": "Director Since: 2007 Age: 66 Board Committees: Compensation and Talent Nominating and Governance (Chair)",
+   "Jason Conley": "Executive Vice President and Chief Financial Officer",
+   "Richard Wallace": "President and Chief Executive Officer",
+   "Bren Higgins": "Executive Vice President and Chief Financial Officer",
+   "Ahmad Khan": "President, Semiconductor Products and Customers",
+   "Brian Lorig": "Executive Vice President, KLA Global Services",
+   "Mary Beth Wilkinson": "Executive Vice President, Chief Legal Officer and Corporate Secretary",
+   "Jeneanne Hanley": "Director",
+   "Tracy Embree": "Director"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-LRCX-DEF14A-2024",
+  "ticker": "LRCX",
+  "filing_type": "DEF-14A",
+  "filing_date": "2024-09-25",
+  "ceo": [
+   "Timothy M. Archer"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Abhijit Y. Talwalkar",
+   "Bethany J. Mayer",
+   "Eric K. Brandt",
+   "Ho Kyu Kang",
+   "Ita M. Brennan",
+   "John M. Dineen",
+   "Jyoti K. Mehra",
+   "Leslie F. Varon",
+   "Lih Shyng Tsai",
+   "Mark Fields",
+   "Michael R. Cannon",
+   "Sohail U. Ahmed",
+   "Timothy M. Archer"
+  ],
+  "titles": {
+   "Abhijit Y. Talwalkar": "Chairman of the Board",
+   "Timothy M. Archer": "President, Chief Executive Officer",
+   "Eric K. Brandt": "Chair of the audit committee",
+   "Leslie F. Varon": "Chair of the audit committee",
+   "Ita M. Brennan": "Director",
+   "Michael R. Cannon": "Director",
+   "Vahid Vahedi": "Senior Vice President, Chief Technology and Sustainability Officer",
+   "Douglas R. Bettinger": "Executive Vice President, Chief Financial Officer",
+   "Patrick J. Lord": "Executive Vice President, Chief Operating Officer",
+   "Seshasayee Varadarajan": "Senior Vice President, Global Products Group"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-LRCX-10-K-2025",
+  "ticker": "LRCX",
+  "filing_type": "10-K",
+  "filing_date": "2025-08-11",
+  "ceo": [
+   "Timothy M. Archer"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Christina C. Correia",
+   "Douglas R. Bettinger",
+   "Patrick J. Lord"
+  ],
+  "directors": [],
+  "titles": {
+   "Timothy M. Archer": "President and Chief Executive Officer",
+   "Douglas R. Bettinger": "Executive Vice President and Chief Financial Officer",
+   "Patrick J. Lord": "Executive Vice President, Chief Operating Officer",
+   "Christina C. Correia": "Group Vice President and Chief Accounting Officer",
+   "Abhijit Y. Talwalkar": "Chairman"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-LRCX-DEF14A-2025",
+  "ticker": "LRCX",
+  "filing_type": "DEF-14A",
+  "filing_date": "2025-09-24",
+  "ceo": [
+   "Timothy M. Archer"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Abhijit Y. Talwalkar",
+   "Bethany J. Mayer",
+   "Eric K. Brandt",
+   "Ho Kyu Kang",
+   "Ita M. Brennan",
+   "John M. Dineen",
+   "Jyoti K. Mehra",
+   "Mark Fields",
+   "Michael R. Cannon",
+   "Sohail U. Ahmed",
+   "Timothy M. Archer"
+  ],
+  "titles": {
+   "Timothy M. Archer": "President, Chief Executive Officer",
+   "Abhijit Y. Talwalkar": "Chair of the Board",
+   "Seshasayee Varadarajan": "Senior Vice President, Global Products Group",
+   "Patrick J. Lord": "Executive Vice President, Chief Operating Officer",
+   "Ava A. Harter": "Senior Vice President, Chief Legal Officer and Secretary",
+   "Douglas R. Bettinger": "Executive Vice President, Chief Financial Officer"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-LRCX-10-K-2026",
+  "ticker": "LRCX",
+  "filing_type": "10-K",
+  "filing_date": "2026-08-07",
+  "ceo": [
+   "Timothy M. Archer"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Ava A. Harter",
+   "Douglas R. Bettinger",
+   "Karthikeyan Rammohan",
+   "Neil J. Fernandes",
+   "Seshasayee Varadarajan",
+   "Vahid Vahedi"
+  ],
+  "directors": [],
+  "titles": {
+   "Timothy M. Archer": "President and Chief Executive Officer",
+   "Douglas R. Bettinger": "Executive Vice President and Chief Financial Officer",
+   "Seshasayee Varadarajan": "Executive Vice President, Chief Operating Officer",
+   "Neil J. Fernandes": "Senior Vice President, Global Customer Operations",
+   "Ava A. Harter": "Senior Vice President, Chief Legal Officer and Secretary",
+   "Vahid Vahedi": "Senior Vice President, Chief Technology and Sustainability Officer",
+   "Karthikeyan Rammohan": "Senior Vice President, Global Operations and Enterprise Solutions",
+   "Abhijit Y. Talwalkar": "Chairman"
+  },
+  "executives_still_named": [
+   "Christina C. Correia"
+  ]
+ },
+ {
+  "document_id": "DOC-LRCX-DEF14A-2026",
+  "ticker": "LRCX",
+  "filing_type": "DEF-14A",
+  "filing_date": "2026-09-24",
+  "ceo": [
+   "Timothy M. Archer"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Abhijit Y. Talwalkar",
+   "Anirudh Devgan",
+   "Bethany J. Mayer",
+   "Ho Kyu Kang",
+   "Ita M. Brennan",
+   "John M. Dineen",
+   "Jyoti K. Mehra",
+   "Mark Fields",
+   "Michael R. Cannon",
+   "Sohail U. Ahmed",
+   "Timothy M. Archer"
+  ],
+  "titles": {
+   "Abhijit Y. Talwalkar": "Chair of the Board",
+   "Timothy M. Archer": "President and Chief Executive Officer",
+   "Eric K. Brandt": "Executive Vice President and Chief Financial Officer",
+   "Douglas R. Bettinger": "Executive Vice President, Chief Financial Officer",
+   "Seshasayee Varadarajan": "Executive Vice President, Chief Operating Officer",
+   "Neil J. Fernandes": "Senior Vice President, Global Customer Operations",
+   "Vahid Vahedi": "Senior Vice President, Chief Technology and Sustainability Officer"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-MU-10-K-2024",
+  "ticker": "MU",
+  "filing_type": "10-K",
+  "filing_date": "2024-10-04",
+  "ceo": [
+   "Sanjay Mehrotra"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "April S. Arnzen",
+   "Manish Bhatia",
+   "Mark J. Murphy",
+   "Michael W. Bokan",
+   "Scott J. DeBoer",
+   "Scott R. Allen"
+  ],
+  "directors": [],
+  "titles": {
+   "Scott R. Allen": "Corporate Vice President and Chief Accounting Officer",
+   "April S. Arnzen": "Executive Vice President and Chief People Officer",
+   "Manish Bhatia": "Executive Vice President, Global Operations",
+   "Michael W. Bokan": "Senior Vice President, Worldwide Sales",
+   "Scott J. DeBoer": "Executive Vice President, Technology & Products",
+   "Sanjay Mehrotra": "President, Chief Executive Officer, and Director",
+   "Mark J. Murphy": "Executive Vice President and Chief Financial Officer",
+   "Robert E. Switz": "Chair of the Board"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-MU-DEF14A-2024",
+  "ticker": "MU",
+  "filing_type": "DEF-14A",
+  "filing_date": "2024-11-26",
+  "ceo": [
+   "Sanjay Mehrotra"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Linnie M. Haynesworth",
+   "Lynn A. Dugle",
+   "Mary Pat McCarthy",
+   "MaryAnn Wright",
+   "Richard M. Beyer",
+   "Robert E. Switz",
+   "Robert Swan",
+   "Sanjay Mehrotra",
+   "Steven J. Gomo"
+  ],
+  "titles": {
+   "Sanjay Mehrotra": "Micron’s President and Chief Executive Officer",
+   "Steven J. Gomo": "Micron’s President and Chief Executive Officer",
+   "Lynn A. Dugle": "Lead Independent Director",
+   "Mark J. Murphy": "Executive Vice President and Chief Financial Officer",
+   "Robert E. Switz": "Chair of the Board",
+   "Manish Bhatia": "Executive Vice President, Global Operations",
+   "Sumit Sadana": "Executive Vice President and Chief Business Officer",
+   "Scott DeBoer": "Executive Vice President, Chief Technology and Products Officer"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-MU-10-K-2025",
+  "ticker": "MU",
+  "filing_type": "10-K",
+  "filing_date": "2025-10-03",
+  "ceo": [
+   "Sanjay Mehrotra"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "April S. Arnzen",
+   "Manish Bhatia",
+   "Mark J. Murphy",
+   "Michael D. Cordano",
+   "Scott J. DeBoer",
+   "Scott R. Allen"
+  ],
+  "directors": [],
+  "titles": {
+   "Sanjay Mehrotra": "Chairman, President and Chief Executive Officer",
+   "Scott J. DeBoer": "Executive Vice President, Chief Technology and Products Officer",
+   "Mark J. Murphy": "Executive Vice President and Chief Financial Officer",
+   "Scott R. Allen": "Corporate Vice President and Chief Accounting Officer",
+   "April S. Arnzen": "Executive Vice President and Chief People Officer",
+   "Manish Bhatia": "Executive Vice President, Global Operations",
+   "Michael D. Cordano": "Executive Vice President, Worldwide Sales"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-MU-DEF14A-2025",
+  "ticker": "MU",
+  "filing_type": "DEF-14A",
+  "filing_date": "2025-11-25",
+  "ceo": [
+   "Sanjay Mehrotra"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "A. Christine Simons",
+   "Linnie M. Haynesworth",
+   "Lynn A. Dugle",
+   "Mary Pat McCarthy",
+   "MaryAnn Wright",
+   "Richard M. Beyer",
+   "Robert H. Swan",
+   "Robert Switz",
+   "Sanjay Mehrotra",
+   "Steven J. Gomo",
+   "T. Mark Liu"
+  ],
+  "titles": {
+   "Sanjay Mehrotra": "Micron’s Chairman, President and Chief Executive Officer",
+   "Lynn A. Dugle": "Lead Independent Director",
+   "Steven J. Gomo": "Independent",
+   "Linnie M. Haynesworth": "Independent",
+   "T. Mark Liu": "Independent",
+   "Mark Murphy": "Executive Vice President and Chief Financial Officer",
+   "Manish Bhatia": "Executive Vice President of Global Operations",
+   "Scott DeBoer": "Executive Vice President, Chief Technology and Products Officer",
+   "Sumit Sadana": "Executive Vice President and Chief Business Officer"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-NVDA-10-K-2025",
+  "ticker": "NVDA",
+  "filing_type": "10-K",
+  "filing_date": "2025-02-26",
+  "ceo": [
+   "Jen-Hsun Huang"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Ajay K. Puri",
+   "Colette M. Kress",
+   "Debora Shoquist",
+   "Donald Robertson",
+   "Timothy S. Teter"
+  ],
+  "directors": [],
+  "titles": {
+   "Jen-Hsun Huang": "President and Chief Executive Officer",
+   "Colette M. Kress": "Executive Vice President and Chief Financial Officer",
+   "Ajay K. Puri": "Executive Vice President, Worldwide Field Operations",
+   "Debora Shoquist": "Executive Vice President, Operations",
+   "Timothy S. Teter": "Executive Vice President and General Counsel",
+   "Donald Robertson": "Vice President and Chief Accounting Officer"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-NVDA-DEF14A-2025",
+  "ticker": "NVDA",
+  "filing_type": "DEF-14A",
+  "filing_date": "2025-05-13",
+  "ceo": [
+   "Jen-Hsun Huang"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "A. Brooke Seawell",
+   "Aarti Shah",
+   "Dawn Hudson",
+   "Ellen Ochoa",
+   "Harvey C. Jones",
+   "Jen-Hsun Huang",
+   "John O. Dabiri",
+   "Mark A. Stevens",
+   "Melissa B. Lora",
+   "Persis S. Drell",
+   "Robert K. Burgess",
+   "Stephen C. Neal",
+   "Tench Coxe"
+  ],
+  "titles": {
+   "Jen-Hsun Huang": "President, Chief Executive Officer, and a member of the Board",
+   "Dawn Hudson": "Independent Director Financial Expert",
+   "Harvey C. Jones": "Independent Director Financial Expert",
+   "Melissa B. Lora": "Independent Director Financial Expert",
+   "Stephen C. Neal": "Chairperson",
+   "A. Brooke Seawell": "Chairperson",
+   "Colette M. Kress": "EVP and CFO",
+   "Timothy S. Teter": "EVP, General Counsel and Secretary"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-NVDA-10-K-2026",
+  "ticker": "NVDA",
+  "filing_type": "10-K",
+  "filing_date": "2026-02-25",
+  "ceo": [
+   "Jen-Hsun Huang"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Ajay K. Puri",
+   "Colette M. Kress",
+   "Debora Shoquist",
+   "Donald Robertson",
+   "Timothy S. Teter"
+  ],
+  "directors": [],
+  "titles": {
+   "Colette M. Kress": "Executive Vice President and Chief Financial Officer",
+   "Jen-Hsun Huang": "President and Chief Executive Officer",
+   "Ajay K. Puri": "Executive Vice President, Worldwide Field Operations",
+   "Debora Shoquist": "Executive Vice President, Operations",
+   "Timothy S. Teter": "Executive Vice President and General Counsel",
+   "Donald Robertson": "Vice President and Chief Accounting Officer"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-NVDA-DEF14A-2026",
+  "ticker": "NVDA",
+  "filing_type": "DEF-14A",
+  "filing_date": "2026-05-12",
+  "ceo": [
+   "Jen-Hsun Huang"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "A. Brooke Seawell",
+   "Aarti Shah",
+   "Dawn Hudson",
+   "Ellen Ochoa",
+   "Harvey C. Jones",
+   "Jen-Hsun Huang",
+   "John O. Dabiri",
+   "Mark A. Stevens",
+   "Melissa B. Lora",
+   "Persis S. Drell",
+   "Stephen C. Neal",
+   "Tench Coxe"
+  ],
+  "titles": {
+   "Jen-Hsun Huang": "President and Chief Executive Officer, NVIDIA Corporation",
+   "John O. Dabiri": "Centennial Professor of Aeronautics and Mechanical Engineering, California Institute of Technology",
+   "Dawn Hudson": "Chairperson",
+   "Stephen C. Neal": "Director since 2019",
+   "Colette M. Kress": "EVP and CFO",
+   "Timothy S. Teter": "EVP, General Counsel and Secretary"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-QCOM-10-K-2024",
+  "ticker": "QCOM",
+  "filing_type": "10-K",
+  "filing_date": "2024-11-06",
+  "ceo": [
+   "Cristiano R. Amon"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Akash Palkhiwala",
+   "Alexander H. Rogers",
+   "Ann Chaplin",
+   "Heather Ace",
+   "James H. Thompson"
+  ],
+  "directors": [],
+  "titles": {
+   "Cristiano R. Amon": "President and Chief Executive Officer",
+   "Heather Ace": "Chief Human Resources Officer",
+   "Ann Chaplin": "General Counsel and Corporate Secretary",
+   "Akash Palkhiwala": "Chief Financial Officer and Chief Operating Officer",
+   "Alexander H. Rogers": "President, QTL and Global Affairs",
+   "James H. Thompson": "Chief Technology Officer, QTI"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-QCOM-DEF14A-2025",
+  "ticker": "QCOM",
+  "filing_type": "DEF-14A",
+  "filing_date": "2025-01-23",
+  "ceo": [
+   "Cristiano R. Amon"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Ann M. Livermore",
+   "Anthony Vinciquerra",
+   "Cristiano R. Amon",
+   "Gregory Johnson",
+   "Irene B. Rosenfeld",
+   "Jean-Pascal Tricoire",
+   "Jeffrey W. Henderson",
+   "Mark D. McLaughlin",
+   "Mark Fields",
+   "Neil Smit",
+   "Sylvia Acevedo"
+  ],
+  "titles": {
+   "Mark D. McLaughlin": "INDEPENDENT DIRECTOR",
+   "Ann M. Livermore": "INDEPENDENT DIRECTOR",
+   "Jamie S. Miller": "EXECUTIVE",
+   "Jean-Pascal Tricoire": "INDEPENDENT DIRECTOR",
+   "Cristiano R. Amon": "President and Chief Executive Officer",
+   "Mark Fields": "Independent Director",
+   "Jeffrey W. Henderson": "Independent Director",
+   "Akash Palkhiwala": "COO",
+   "Neil Smit": "INDEPENDENT DIRECTOR"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-QCOM-10-K-2025",
+  "ticker": "QCOM",
+  "filing_type": "10-K",
+  "filing_date": "2025-11-05",
+  "ceo": [
+   "Cristiano R. Amon"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Akash Palkhiwala",
+   "Alexander H. Rogers",
+   "Ann Chaplin",
+   "Baaziz Achour",
+   "Heather Ace",
+   "Patricia Y. Grech"
+  ],
+  "directors": [],
+  "titles": {
+   "Cristiano R. Amon": "President and Chief Executive Officer",
+   "Heather Ace": "Chief Human Resources Officer",
+   "Baaziz Achour": "Chief Technology Officer, QTI",
+   "Ann Chaplin": "General Counsel and Corporate Secretary",
+   "Akash Palkhiwala": "Chief Financial Officer and Chief Operating Officer",
+   "Alexander H. Rogers": "President, QTL and Global Affairs",
+   "Patricia Y. Grech": "Senior Vice President and Chief Accounting Officer"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-QCOM-DEF14A-2026",
+  "ticker": "QCOM",
+  "filing_type": "DEF-14A",
+  "filing_date": "2026-01-22",
+  "ceo": [
+   "Cristiano R. Amon"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Ann M. Livermore",
+   "Cristiano R. Amon",
+   "Irene B. Rosenfeld",
+   "Jamie S. Miller",
+   "Jean-Pascal Tricoire",
+   "Jeremy Kolter",
+   "Marie Myers",
+   "Mark D. McLaughlin",
+   "Sylvia Acevedo"
+  ],
+  "titles": {
+   "Jeremy Kolter": "Independent Director",
+   "Ann M. Livermore": "Independent Director",
+   "Mark D. McLaughlin": "Independent Director",
+   "Jamie S. Miller": "Independent Director",
+   "Marie Myers": "INDEPENDENT DIRECTOR",
+   "Irene B. Rosenfeld": "INDEPENDENT DIRECTOR",
+   "Jean-Pascal Tricoire": "INDEPENDENT DIRECTOR",
+   "Cristiano R. Amon": "President and Chief Executive Officer",
+   "Akash Palkhiwala": "Executive Vice President, Chief Financial Officer and Chief Operating Officer",
+   "Alexander H. Rogers": "Executive Vice President and President, Qualcomm Technology Licensing and Global Affairs",
+   "Baaziz Achour": "Executive Vice President, Chief Technology Officer",
+   "Ann Chaplin": "Executive Vice President, General Counsel and Corporate Secretary"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-TXN-10-K-2025",
+  "ticker": "TXN",
+  "filing_type": "10-K",
+  "filing_date": "2025-02-14",
+  "ceo": [
+   "Haviv Ilan"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Amichai Ron",
+   "Mark Roberts",
+   "Mohammad Yunus",
+   "Rafael Lizardi",
+   "Richard Templeton"
+  ],
+  "directors": [],
+  "titles": {
+   "Haviv Ilan": "Director, President and Chief Executive Officer",
+   "Rafael Lizardi": "Senior Vice President and Chief Financial Officer",
+   "Mark Roberts": "Senior Vice President",
+   "Amichai Ron": "Senior Vice President",
+   "Richard Templeton": "Senior Vice President",
+   "Mohammad Yunus": "Senior Vice President"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-TXN-DEF14A-2025",
+  "ticker": "TXN",
+  "filing_type": "DEF-14A",
+  "filing_date": "2025-03-05",
+  "ceo": [
+   "Haviv Ilan"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Carrie Cox",
+   "Curtis Farmer",
+   "Haviv Ilan",
+   "Janet Clark",
+   "Jean Hobby",
+   "Mark Blinn",
+   "Martin Craighead",
+   "Pamela Patsley",
+   "Reginald DesRoches",
+   "Richard Templeton",
+   "Robert Sanchez",
+   "Ronald Kirk",
+   "Todd Bluedorn"
+  ],
+  "titles": {
+   "Martin Craighead": "Chair",
+   "Haviv Ilan": "Director, President & Chief Executive Officer",
+   "Rafael Lizardi": "Senior Vice President & Chief Financial Officer",
+   "Richard Templeton": "Chairman of Texas Instruments Incorporated",
+   "Amichai Ron": "Senior Vice President"
+  },
+  "executives_still_named": []
+ },
+ {
+  "document_id": "DOC-TXN-10-K-2026",
+  "ticker": "TXN",
+  "filing_type": "10-K",
+  "filing_date": "2026-02-06",
+  "ceo": [
+   "Haviv Ilan"
+  ],
+  "interim_ceo": false,
+  "executives": [
+   "Ahmad Bahai",
+   "Amichai Ron",
+   "Chief Executive Officer and Chief Financial Officer",
+   "Christine Witzsche",
+   "Katie Kane",
+   "Mark Gary",
+   "Mohammad Yunus",
+   "Rafael Lizardi",
+   "Shanon Leonard"
+  ],
+  "directors": [],
+  "titles": {
+   "Haviv Ilan": "Director, Chairman of the Board, President and Chief Executive Officer",
+   "Mark Gary": "Senior Vice President",
+   "Ahmad Bahai": "Senior Vice President",
+   "Katie Kane": "Senior Vice President, Secretary and General Counsel",
+   "Rafael Lizardi": "Senior Vice President and Chief Financial Officer",
+   "Shanon Leonard": "Senior Vice President",
+   "Amichai Ron": "Senior Vice President",
+   "Christine Witzsche": "Senior Vice President",
+   "Mohammad Yunus": "Senior Vice President"
+  },
+  "executives_still_named": [
+   "Mark Roberts"
+  ]
+ },
+ {
+  "document_id": "DOC-TXN-DEF14A-2026",
+  "ticker": "TXN",
+  "filing_type": "DEF-14A",
+  "filing_date": "2026-03-04",
+  "ceo": [
+   "Haviv Ilan"
+  ],
+  "interim_ceo": false,
+  "executives": [],
+  "directors": [
+   "Carrie Cox",
+   "Curtis Farmer",
+   "Haviv Ilan",
+   "Janet Clark",
+   "Jean Hobby",
+   "Mark Blinn",
+   "Martin Craighead",
+   "Pamela Patsley",
+   "Reginald DesRoches",
+   "Richard Templeton",
+   "Robert Sanchez",
+   "Ronald Kirk",
+   "Todd Bluedorn"
+  ],
+  "titles": {
+   "Haviv Ilan": "Chairman, president and chief executive officer of Texas Instruments Incorporated",
+   "Rafael Lizardi": "Senior Vice President & Chief Financial Officer",
+   "Richard Templeton": "Chairman of the board",
+   "Amichai Ron": "Senior Vice President",
+   "Hagop Kozanian": "Senior Vice President",
+   "Mark Blinn": "Nominee",
+   "Todd Bluedorn": "Nominee",
+   "Janet Clark": "Nominee",
+   "Carrie Cox": "Nominee",
+   "Martin Craighead": "Nominee",
+   "Reginald DesRoches": "Nominee",
+   "Curtis Farmer": "Nominee",
+   "Jean Hobby": "Nominee",
+   "Ronald Kirk": "Nominee",
+   "Pamela Patsley": "Nominee",
+   "Robert Sanchez": "Nominee"
+  },
+  "executives_still_named": []
+ }
+]

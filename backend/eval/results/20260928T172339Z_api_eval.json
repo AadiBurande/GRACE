@@ -1,0 +1,1233 @@
+{
+  "summary": {
+    "total": 30,
+    "done": 30,
+    "errors": 0,
+    "timeouts": 0,
+    "avg_latency_s": 36.177,
+    "avg_topic_recall": 0.74,
+    "avg_entity_recall": 0.883,
+    "avg_claims": 3.3,
+    "answers_with_no_claims": 0,
+    "unresolved_citation_answers": 0,
+    "template_echo_answers": 1,
+    "questions_with_escalation": 30,
+    "graph_used": 30
+  },
+  "results": [
+    {
+      "query": "What risk factors did NVIDIA disclose about supply chain concentration?",
+      "query_type": "narrative_risk",
+      "difficulty": "medium",
+      "query_id": "Q-d98214ae",
+      "latency_s": 48.5,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What does NVIDIA's 10-K disclose about supply chain concentration risk and dependence on specific suppliers and foundries?",
+          "tool": "vector"
+        },
+        {
+          "question": "What does NVIDIA's 10-K disclose about geographic concentration risk for its supply chain, including single-country dependencies?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 2,
+        "graph": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.65,
+        -0.1,
+        -0.65,
+        -0.1
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.2,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA faces risks from export controls, geopolitical events, and competition from rivals due to AI and semiconductor regulations.\n\n* Excessive or shifting export controls have already and may in the future encourage overseas governments to request that our customers purchase from our competitors. [E14: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66]\n* Export controls targeting GPUs and semiconductors associated with AI would further restrict our ability to export our technology, products, or services. [E22: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66]\n* Geopolitical and domestic poli"
+    },
+    {
+      "query": "Who are the primary competitors of NVIDIA?",
+      "query_type": "entity_seeking",
+      "difficulty": "easy",
+      "query_id": "Q-35d8c850",
+      "latency_s": 40.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who are the primary competitors of NVIDIA according to its SEC filings?",
+          "tool": "graph"
+        },
+        {
+          "question": "How does NVIDIA describe its competitive position in the AI accelerator market in its SEC filings?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 2,
+        "vector": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.65,
+        -0.65,
+        -0.65,
+        -0.1
+      ],
+      "claims": 4,
+      "verified_claims": 4,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 1.0,
+      "entity_recall": 0.0,
+      "missing_entities": [
+        "AMD",
+        "Intel"
+      ],
+      "final_answer": "NVIDIA operates in multiple industries and faces competition from various tech companies.\n\n* NVIDIA's business spans the autonomous driving, healthcare, and financial services industries. [E17: DOC-NVDA-10-K-2025, Item 1 Business, p.11-24]\n* NVIDIA's computing solutions are used to accelerate applications such as simulating molecular dynamics and climate forecasting. [E17: DOC-NVDA-10-K-2025, Item 1 Business, p.11-24]\n* NVIDIA faces increased interest from regulators worldwide due to its position in AI markets. [E18: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82], [E19: DOC-NVDA-10-K-2025,"
+    },
+    {
+      "query": "What is NVIDIA's revenue for fiscal year 2024?",
+      "query_type": "factual",
+      "difficulty": "easy",
+      "query_id": "Q-27e39931",
+      "latency_s": 24.0,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What is NVIDIA's revenue for fiscal year 2024?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 1,
+        "vector": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.65
+      ],
+      "claims": 1,
+      "verified_claims": 1,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.67,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA's revenue for fiscal year 2024 was $26.0 billion.\n\n* NVIDIA's revenue for fiscal year 2024 was $26.0 billion. [E13: Knowledge Graph, Knowledge graph query, p.0-0]"
+    },
+    {
+      "query": "What export control risks does NVIDIA face?",
+      "query_type": "narrative_risk",
+      "difficulty": "medium",
+      "query_id": "Q-8100910c",
+      "latency_s": 48.2,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What export control risks does NVIDIA Corporation disclose in its SEC filings?",
+          "tool": "vector"
+        },
+        {
+          "question": "What export control risks does NVIDIA Corporation mention regarding its supply chain and suppliers?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 2,
+        "graph": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.65,
+        -0.1,
+        -0.65,
+        -0.1
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 1.0,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "Export controls may encourage customers to 'design-out' U.S. semiconductors, disadvantage NVIDIA against competitors, and restrict its ability to export AI-related products, impacting its global competitiveness.\n\n* Export controls have already and may in the future encourage customers outside China and other impacted regions to 'design-out' certain U.S. semiconductors from their products to reduce the compliance burden and risk, and to ensure that they are able to serve markets worldwide. [E1: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82], [E2: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p."
+    },
+    {
+      "query": "Who serves on NVIDIA's board of directors?",
+      "query_type": "entity_seeking",
+      "difficulty": "medium",
+      "query_id": "Q-d2fc4faf",
+      "latency_s": 26.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who serves on NVIDIA's board of directors?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 1,
+        "vector": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.65
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 1.0,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA's board of directors comprises 9 independent directors and 1 officer, Mr. Huang, with a Lead Director overseeing the board's leadership structure.\n\n* NVIDIA's board of directors includes 9 independent directors and 1 officer, Mr. Huang. [E12: DOC-NVDA-DEF14A-2026, Executive Compensation, p.8-61]\n* The board consists of 10 members, with 9 of them being independent directors as defined by Nasdaq rules. [E12: DOC-NVDA-DEF14A-2026, Executive Compensation, p.8-61]\n* The board leadership structure includes a Lead Director, but the specific role of the Lead Director is not detailed in the prov"
+    },
+    {
+      "query": "What does NVIDIA's 10-K say about cybersecurity risks?",
+      "query_type": "narrative_risk",
+      "difficulty": "medium",
+      "query_id": "Q-5cffff06",
+      "latency_s": 26.2,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What does NVIDIA's 10-K say about cybersecurity risks?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 1,
+        "graph": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.1
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.75,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA has established cybersecurity risk management processes and policies, including regular reviews of third-party vendors and consultations with external experts.\n\n* NVIDIA has in place certain infrastructure, systems, policies, and procedures to address cybersecurity incidents, including processes for assessing, identifying, and managing material risks from cybersecurity threats. [E1: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66], [E6: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82], [E8: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66]\n* NVIDIA takes steps to review that third-"
+    },
+    {
+      "query": "How does NVIDIA describe its competitive advantages?",
+      "query_type": "narrative",
+      "difficulty": "medium",
+      "query_id": "Q-0cdfa4da",
+      "latency_s": 28.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What competitive advantages does NVIDIA mention in its SEC filings?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 1,
+        "graph": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.1
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.75,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA positions itself as a leader in AI infrastructure, with a strong market presence and a high brand value.\n\n* NVIDIA describes its competitive advantages as leveraging its GPU architecture to create platforms for scientific computing, AI, data science, autonomous vehicles, robotics, and digital twin applications, and being a data center scale AI infrastructure company reshaping all industries (E1, E5). [E1: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82], [E5: DOC-NVDA-10-K-2025, Item 1 Business, p.11-24]\n* NVIDIA's competitive advantages include powering over 75% of the supercomputers"
+    },
+    {
+      "query": "What are Intel's main business segments?",
+      "query_type": "factual",
+      "difficulty": "easy",
+      "query_id": "Q-663cb4d8",
+      "latency_s": 30.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What are Intel's main business segments according to its latest 10-K filing?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 1,
+        "graph": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.65
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 1.0,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "Intel's main business segments are Client Computing Group, Data Center and AI, Network and Edge, and Intel Foundry.\n\n* Intel's main business segments are Client Computing Group (CCG), Data Center and AI (DCAI), and Network and Edge (NEX). [E2: DOC-INTC-10-K-2026, Board of Directors, p.115-191], [E3: DOC-INTC-10-K-2025, Corporate Governance, p.41-147], [E5: DOC-INTC-10-K-2025, Corporate Governance, p.41-147]\n* Intel Foundry is also a reportable operating segment, providing process engineering, manufacturing, and foundry services. [E5: DOC-INTC-10-K-2025, Corporate Governance, p.41-147], [E6: DO"
+    },
+    {
+      "query": "What litigation risks does NVIDIA disclose?",
+      "query_type": "narrative_risk",
+      "difficulty": "medium",
+      "query_id": "Q-33fdd143",
+      "latency_s": 26.2,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What litigation risks does NVIDIA Corporation disclose?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 1,
+        "graph": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.1
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.67,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA discloses multiple litigation risks, including IP infringement, data privacy breaches, and indemnity provisions.\n\n* NVIDIA discloses risks related to IP ownership and infringement, which could impact their business (E1, E2, E4, E8, E9, E13). [E1: DOC-NVDA-10-K-2025, Item 1 Business, p.11-24], [E2: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66], [E4: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82]\n* NVIDIA faces risks from data privacy breaches, which could lead to litigation and harm their reputation (E2, E4). [E2: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66], [E4: DOC-NVDA"
+    },
+    {
+      "query": "Who are Intel's primary competitors in the semiconductor market?",
+      "query_type": "entity_seeking",
+      "difficulty": "easy",
+      "query_id": "Q-c0e1e67c",
+      "latency_s": 42.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who are Intel's primary competitors in the semiconductor market?",
+          "tool": "graph"
+        },
+        {
+          "question": "What risk factors does Intel report regarding competition in the semiconductor market?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 2,
+        "vector": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.65,
+        -0.65,
+        -0.65,
+        -0.1
+      ],
+      "claims": 5,
+      "verified_claims": 5,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 1.0,
+      "entity_recall": 0.0,
+      "missing_entities": [
+        "Intel",
+        "AMD",
+        "NVIDIA"
+      ],
+      "final_answer": "The company faces significant competitive pressures and supply chain risks that could impact its business and financial results.\n\n* The market for the company's products is intensely competitive and characterized by rapid technological change and evolving industry standards. [E16: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66]\n* Competition could adversely impact the company's market share and financial results. [E16: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66]\n* The company's supply chain is mainly concentrated in the Asia-Pacific region, which could be impacted by export controls "
+    },
+    {
+      "query": "What does AMD's 10-K say about dependence on third-party manufacturers?",
+      "query_type": "narrative_risk",
+      "difficulty": "medium",
+      "query_id": "Q-001b4775",
+      "latency_s": 28.2,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What does AMD's 10-K say about dependence on third-party manufacturers?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 1,
+        "graph": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.1
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.75,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "AMD's business is significantly dependent on third-party manufacturers, which poses risks related to supply, pricing, and inventory management.\n\n* AMD faces risks related to third-party manufacturers, including limited control over delivery schedules, yield, cycle times, quality assurance, price increases, and lack of capacity in periods of excess demand (E1, E2, E4, E7, E10, E11). [E1: DOC-AMD-10-K-2025, Item 8 Financial Statements, p.14-127], [E2: DOC-AMD-10-K-2026, Item 1A Risk Factors, p.15-79], [E4: DOC-AMD-10-K-2026, Item 1A Risk Factors, p.15-79]\n* AMD relies on third-party manufacturer"
+    },
+    {
+      "query": "What intellectual property risks does NVIDIA describe?",
+      "query_type": "narrative_risk",
+      "difficulty": "medium",
+      "query_id": "Q-cb54c6b3",
+      "latency_s": 24.2,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What intellectual property risks does NVIDIA Corporation disclose?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 1,
+        "graph": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.1
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.5,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA identifies several intellectual property risks, including data breaches, export controls, and increased compliance costs, that could impact its business.\n\n* NVIDIA mentions that breaches of security measures, including those protecting confidential and proprietary information, could result in litigation and damage to its brand and reputation. [E2: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66], [E4: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82]\n* NVIDIA faces risks related to export controls, which could encourage customers to 'design-out' certain U.S. semiconductors to reduce "
+    },
+    {
+      "query": "What is AMD's total revenue?",
+      "query_type": "factual",
+      "difficulty": "easy",
+      "query_id": "Q-19f62404",
+      "latency_s": 38.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What is AMD's total reported revenue?",
+          "tool": "graph"
+        },
+        {
+          "question": "In which periods does AMD report its revenue according to its SEC filings?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 2,
+        "vector": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.1,
+        -0.65,
+        -0.1,
+        -0.65
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 1.0,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "Advanced Micro Devices, Inc. saw significant growth in both its Data Center and Client and Gaming segments in 2025, with overall net revenue increasing by 34%.\n\n* Advanced Micro Devices, Inc. reported net revenue of $34.6 billion in 2025, a 34% increase from $25.8 billion in 2024. [E18: DOC-AMD-10-K-2025, Item 11 Executive Compensation, p.78-125]\n* The Data Center segment contributed $16.6 billion to net revenue in 2025, representing a 32% increase from $12.6 billion in 2024. [E18: DOC-AMD-10-K-2025, Item 11 Executive Compensation, p.78-125]\n* The Client and Gaming segment, which was combined "
+    },
+    {
+      "query": "How does NVIDIA's Data Center segment contribute to total revenue?",
+      "query_type": "factual",
+      "difficulty": "medium",
+      "query_id": "Q-a0d75f99",
+      "latency_s": 46.5,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What is the revenue contribution of NVIDIA's Data Center segment according to its most recent financial report?",
+          "tool": "graph"
+        },
+        {
+          "question": "How does NVIDIA report on the Data Center segment's performance in its most recent 10-K filing?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 2,
+        "vector": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.65,
+        -0.65,
+        -0.65,
+        -0.1
+      ],
+      "claims": 4,
+      "verified_claims": 4,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 1.0,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA experienced significant growth in Compute & Networking and Graphics revenue, with increased R&D expenses, and revenue concentration among a limited number of direct customers.\n\n* NVIDIA's revenue from Compute & Networking grew 59% year over year, driven by demand for the Blackwell computing platform. [E19: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82]\n* NVIDIA's Graphics revenue increased year over year, driven by sales of the Blackwell architecture. [E19: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82]\n* NVIDIA's revenue is concentrated among a limited number of direct customer"
+    },
+    {
+      "query": "What environmental and sustainability risks does NVIDIA mention?",
+      "query_type": "narrative_risk",
+      "difficulty": "hard",
+      "query_id": "Q-04b4942e",
+      "latency_s": 38.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What environmental and sustainability risks does NVIDIA mention in its filings?",
+          "tool": "vector"
+        },
+        {
+          "question": "Does NVIDIA mention any specific environmental or sustainability risks related to its supply chain in its filings?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 2,
+        "graph": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.65,
+        -0.1,
+        -0.65,
+        -0.1
+      ],
+      "claims": 4,
+      "verified_claims": 4,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.75,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA faces multiple risks including data privacy, tax, litigation, and energy concerns that could impact its business.\n\n* NVIDIA faces risks related to data privacy and security laws, which could damage its reputation and result in legal or regulatory proceedings. [E20: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66], [E21: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66]\n* NVIDIA's operating results may be adversely impacted by additional tax liabilities, higher than expected tax rates, and changes in tax laws. [E20: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66]\n* NVIDIA's busines"
+    },
+    {
+      "query": "Who is the CEO of NVIDIA?",
+      "query_type": "entity_seeking",
+      "difficulty": "easy",
+      "query_id": "Q-cf3f8ffd",
+      "latency_s": 28.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who is the CEO of NVIDIA Corporation?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 1,
+        "vector": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.65
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 1.0,
+      "entity_recall": 0.5,
+      "missing_entities": [
+        "Jensen Huang"
+      ],
+      "final_answer": "Jen-Hsun Huang is the CEO of NVIDIA, having founded the company in 1993 and serving as CEO since its inception.\n\n* Jen-Hsun Huang is the CEO of NVIDIA. [E2: DOC-NVDA-DEF14A-2025, Board of Directors, p.3-94], [E3: DOC-NVDA-DEF14A-2025, Board of Directors, p.3-94], [E4: DOC-NVDA-DEF14A-2025, Board of Directors, p.3-94]\n* Jen-Hsun Huang founded NVIDIA in 1993 and has served as CEO since its inception. [E4: DOC-NVDA-DEF14A-2025, Board of Directors, p.3-94], [E5: DOC-NVDA-DEF14A-2026, Executive Compensation, p.8-61]\n* Jen-Hsun Huang holds a BSEE degree from Oregon State University and an MSEE degre"
+    },
+    {
+      "query": "What geopolitical risks does NVIDIA face from operations in China?",
+      "query_type": "narrative_risk",
+      "difficulty": "hard",
+      "query_id": "Q-c570a0c1",
+      "latency_s": 36.4,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What geopolitical risks does NVIDIA disclose in its filings regarding operations in China?",
+          "tool": "vector"
+        },
+        {
+          "question": "Does NVIDIA mention any specific geopolitical risks related to its operations in China in its recent filings?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 2,
+        "graph": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.65,
+        -0.1,
+        -0.65,
+        -0.1
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.5,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA is exposed to risks from export controls targeting China's semiconductor and supercomputing industries, which could impact its business.\n\n* NVIDIA faces risks related to export controls targeting China's semiconductor and supercomputing industries, impacting the sale of certain integrated circuits. [E18: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66], [E19: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66]\n* Regulators in China are investigating whether complying with U.S. export controls discriminates unfairly against customers in the China market. [E16: DOC-NVDA-10-K-2025, Item 1"
+    },
+    {
+      "query": "How does Intel describe its manufacturing strategy?",
+      "query_type": "narrative",
+      "difficulty": "medium",
+      "query_id": "Q-82e6a020",
+      "latency_s": 26.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What does Intel Corporation report about its manufacturing strategy in its SEC filings?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 1,
+        "graph": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.1
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.5,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "Intel's manufacturing strategy involves federal contract alignment, regaining competitiveness, and offering foundry services, with operating segments focusing on key products and using operating income for resource allocation.\n\n* Intel describes its manufacturing strategy as aligning federal contracts to the sponsoring operating segment, with a focus on regaining product and process competitiveness and providing foundry services to third parties. [E2: DOC-INTC-DEF14A-2025, Corporate Governance, p.7-112]\n* Intel's operating segments include CCG, DCAI, and NEX, which represent most of the compan"
+    },
+    {
+      "query": "What customer concentration risks does NVIDIA identify?",
+      "query_type": "narrative_risk",
+      "difficulty": "medium",
+      "query_id": "Q-48ce3259",
+      "latency_s": 36.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What does NVIDIA's 10-K disclose about customer concentration risk?",
+          "tool": "vector"
+        },
+        {
+          "question": "What does NVIDIA's 10-K disclose about geographic concentration risk for its customers?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 2,
+        "graph": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.65,
+        -0.1,
+        -0.65,
+        -0.1
+      ],
+      "claims": 4,
+      "verified_claims": 4,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.33,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA categorizes its direct customers and faces risks related to export controls affecting its supply chain.\n\n* NVIDIA refers to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, and system integrators. [E18: DOC-NVDA-10-K-2025, Board of Directors, p.67-85], [E21: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82]\n* Revenue from direct customers represented 10% of the total revenue. [E18: DOC-NVDA-10-K-2025, Board of Directors, p.67-85]\n* Export controls may disrupt NVIDIA's supply and distribution chain for a substantial portio"
+    },
+    {
+      "query": "What are NVIDIA's key product lines?",
+      "query_type": "factual",
+      "difficulty": "easy",
+      "query_id": "Q-00c2797a",
+      "latency_s": 30.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What are NVIDIA's key product lines?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 1,
+        "vector": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.65
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 1.0,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA's key product lines are divided into the Graphics segment, which includes gaming and enterprise solutions, and the Compute & Networking segment, which focuses on data center and AI infrastructure.\n\n* NVIDIA's key product lines include the Graphics segment, which includes GeForce GPUs for gaming and PCs, and the Compute & Networking segment, which includes data center solutions and AI infrastructure. [E2: DOC-NVDA-10-K-2025, Item 1 Business, p.11-24], [E8: DOC-NVDA-10-K-2025, Item 1 Business, p.11-24]\n* The Graphics segment also includes solutions for gaming platforms, Quadro/NVIDIA RTX "
+    },
+    {
+      "query": "Compare the risk factors of NVIDIA and AMD regarding supply chain dependencies.",
+      "query_type": "cross_document",
+      "difficulty": "hard",
+      "query_id": "Q-76c1eeff",
+      "latency_s": 40.3,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What supply chain risks does NVIDIA Corporation disclose regarding its dependence on specific suppliers and foundries?",
+          "tool": "vector"
+        },
+        {
+          "question": "What supply chain risks does AMD Corporation disclose regarding its dependence on specific suppliers and foundries?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 2,
+        "graph": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.65,
+        -0.65,
+        -0.65,
+        -0.1
+      ],
+      "claims": 4,
+      "verified_claims": 4,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.5,
+      "entity_recall": 0.5,
+      "missing_entities": [
+        "NVIDIA"
+      ],
+      "final_answer": "AMD's business is dependent on third-party manufacturers, and risks associated with these suppliers could impact its financial performance.\n\n* AMD relies on third-party manufacturers for the assembly, testing, marking, and packing of its products. [E17: DOC-AMD-10-K-2025, Item 8 Financial Statements, p.14-127], [E18: DOC-AMD-10-K-2026, Item 1A Risk Factors, p.15-79], [E24: DOC-AMD-10-K-2026, Item 1A Risk Factors, p.15-79]\n* AMD faces risks related to third-party manufacturers' capacity, delivery schedules, and quality assurance. [E17: DOC-AMD-10-K-2025, Item 8 Financial Statements, p.14-127], "
+    },
+    {
+      "query": "What does NVIDIA say about AI-related regulatory risks?",
+      "query_type": "narrative_risk",
+      "difficulty": "hard",
+      "query_id": "Q-5b3f48f5",
+      "latency_s": 26.2,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What does NVIDIA say about AI-related regulatory risks in its filings?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 1,
+        "graph": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.1
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 1.0,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA acknowledges that AI-related regulatory risks could impact its brand, operations, and costs.\n\n* NVIDIA states that regulatory risks related to the responsible use of AI could lead to brand or reputational harm, competitive harm, or legal liability (E3, E5, E6, E8, E9). [E3: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82], [E5: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82], [E6: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66]\n* Compliance with AI-related regulations could increase NVIDIA's costs and change its operations in certain jurisdictions (E3, E6, E7, E8, E9). [E3: DOC-"
+    },
+    {
+      "query": "What stock-based compensation does NVIDIA report?",
+      "query_type": "factual",
+      "difficulty": "medium",
+      "query_id": "Q-d6dc1083",
+      "latency_s": 24.3,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What stock-based compensation does NVIDIA report?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 1,
+        "graph": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.1
+      ],
+      "claims": 2,
+      "verified_claims": 2,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.67,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA reports stock-based compensation expense for RSUs, PSUs, and market-based PSUs, with a total expense of $4,737 million for the fiscal year ended January 26, 2025.\n\n* NVIDIA reports stock-based compensation expense associated with restricted stock units (RSUs), performance stock units (PSUs), and market-based PSUs. [E2: DOC-NVDA-10-K-2025, Item 11 Executive Compensation, p.86-112], [E8: DOC-NVDA-10-K-2025, Item 11 Executive Compensation, p.86-112], [E7: DOC-NVDA-DEF14A-2025, Executive Compensation, p.8-63]\n* For the fiscal year ended January 26, 2025, NVIDIA's stock-based compensation ex"
+    },
+    {
+      "query": "What partnerships or strategic alliances does Intel have?",
+      "query_type": "entity_seeking",
+      "difficulty": "medium",
+      "query_id": "Q-07d2798b",
+      "latency_s": 26.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What partnerships or strategic alliances does Intel report in its SEC filings?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 1,
+        "graph": 1,
+        "vision": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.65,
+        -0.65
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.67,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "Intel engages in strategic partnerships with various entities including NVIDIA, solution providers, independent software vendors, and the Responsible Business Alliance.\n\n* Intel has a strategic partnership with NVIDIA Corporation. [E1: Knowledge Graph, Knowledge graph query, p.0-0]\n* Intel collaborates with solution providers and independent software vendors. [E1: Knowledge Graph, Knowledge graph query, p.0-0]\n* Intel has a partnership with the Responsible Business Alliance. [E1: Knowledge Graph, Knowledge graph query, p.0-0]"
+    },
+    {
+      "query": "How does NVIDIA's gaming segment perform compared to its data center segment?",
+      "query_type": "cross_document",
+      "difficulty": "hard",
+      "query_id": "Q-25a997d7",
+      "latency_s": 68.2,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What segments does NVIDIA report in its financial filings?",
+          "tool": "graph"
+        },
+        {
+          "question": "How does NVIDIA's gaming segment perform according to its most recent financial filings?",
+          "tool": "vector"
+        },
+        {
+          "question": "How does NVIDIA's data center segment perform according to its most recent financial filings?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 3,
+        "vector": 3,
+        "vision": 3
+      },
+      "escalations": 6,
+      "escalation_gains": [
+        -0.65,
+        -0.65,
+        -0.65,
+        -0.65,
+        -0.65,
+        -0.65
+      ],
+      "claims": 4,
+      "verified_claims": 4,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.5,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA experienced significant growth in both Compute & Networking and Graphics revenue, with total revenue and operating income increasing substantially year over year.\n\n* NVIDIA's Compute & Networking revenue grew 145% from $47,405 million to $116,193 million year over year. [E33: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82], [E38: DOC-NVDA-10-K-2025, Board of Directors, p.67-85]\n* The year-over-year increase in Graphics revenue was driven by sales of the Blackwell architecture. [E33: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82]\n* NVIDIA's total revenue increased from $60,922 mil"
+    },
+    {
+      "query": "Is there any overlap between the board members of NVIDIA and Intel?",
+      "query_type": "demo_graph_multihop",
+      "difficulty": "hard",
+      "query_id": "Q-21c9ff1e",
+      "latency_s": 66.3,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who are the board members of NVIDIA Corporation?",
+          "tool": "graph"
+        },
+        {
+          "question": "Who are the board members of Intel Corporation?",
+          "tool": "graph"
+        },
+        {
+          "question": "What is the overlap between the board members of NVIDIA and Intel?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 3,
+        "vector": 3,
+        "vision": 3
+      },
+      "escalations": 6,
+      "escalation_gains": [
+        -0.65,
+        -0.65,
+        -0.65,
+        -0.65,
+        -0.65,
+        -0.65
+      ],
+      "claims": 4,
+      "verified_claims": 4,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.0,
+      "entity_recall": 0.5,
+      "missing_entities": [
+        "Intel"
+      ],
+      "final_answer": "NVIDIA's revenue and gross profit significantly increased from 2023 to 2025, with corresponding increases in research and development expenses.\n\n* NVIDIA's stock-based compensation expense for research and development was $3,423 million, $2,532 million, and $1,892 million for the years ended January 26, 2025, January 28, 2024, and January 29, 2023, respectively. [E33: DOC-NVDA-10-K-2025, Item 11 Executive Compensation, p.86-112]\n* NVIDIA's revenue increased from $26,974 million in 2023 to $60,922 million in 2024, and further to $130,497 million in 2025. [E33: DOC-NVDA-10-K-2025, Item 11 Execut"
+    },
+    {
+      "query": "What supply-chain risks did NVIDIA disclose?",
+      "query_type": "demo_text_retrieval",
+      "difficulty": "medium",
+      "query_id": "Q-1ec40e45",
+      "latency_s": 40.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What supply-chain risks did NVIDIA disclose in its 10-K filing?",
+          "tool": "vector"
+        },
+        {
+          "question": "Which companies does NVIDIA rely on for its supply chain, including foundries and component manufacturers?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "vector": 2,
+        "graph": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.65,
+        -0.1,
+        -0.65,
+        -0.65
+      ],
+      "claims": 4,
+      "verified_claims": 4,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [
+        "NVIDIA faces risks related to lack of guaranteed supply of wafer, component and capacity, which can adversely affect its ability to meet customer demand and scale its supply chain."
+      ],
+      "topic_recall": 1.0,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA operates in two segments, faces supply chain risks, and is subject to export controls that could impact its business.\n\n* NVIDIA faces risks related to lack of guaranteed supply of wafer, component and capacity, which can adversely affect its ability to meet customer demand and scale its supply chain. [E18: DOC-NVDA-10-K-2025, Item 1A Risk Factors, p.25-66]\n* NVIDIA's supply chain is mainly concentrated in the Asia-Pacific region, with key foundries such as Taiwan Semiconductor Manufacturing Company Limited and Samsung Electronics Co., Ltd. [E20: DOC-NVDA-10-K-2025, Item 1A Risk Factors,"
+    },
+    {
+      "query": "What revenue growth does the revenue chart in NVIDIA's 10-K show?",
+      "query_type": "demo_visual",
+      "difficulty": "hard",
+      "query_id": "Q-e12a456c",
+      "latency_s": 30.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "What revenue growth does the revenue chart in NVIDIA's 10-K show?",
+          "tool": "vision"
+        }
+      ],
+      "sub_question_states": [
+        "escalate"
+      ],
+      "tool_calls": {
+        "vision": 1,
+        "vector": 1,
+        "graph": 1
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        -0.1,
+        -0.65
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 1.0,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA Corporation experienced a 22% revenue growth in fiscal year 2026, primarily driven by accelerated computing and AI platforms.\n\n* NVIDIA Corporation reported a 22% revenue growth for the fiscal year 2026 compared to the previous fiscal year. [E1: Knowledge Graph, Knowledge graph query, p.0-0]\n* NVIDIA Corporation's revenue for fiscal year 2025 was $834,000,000, while for fiscal year 2024 it was $395,000,000, indicating a significant increase. [E6: DOC-NVDA-10-K-2025, Board of Directors, p.67-85], [E7: DOC-NVDA-10-K-2026, Board of Directors, p.79-121]\n* The revenue growth in the fiscal ye"
+    },
+    {
+      "query": "How did NVIDIA's data center revenue compare with the growth its CEO described?",
+      "query_type": "demo_mixed",
+      "difficulty": "hard",
+      "query_id": "Q-6d960944",
+      "latency_s": 46.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who is the CEO of NVIDIA Corporation?",
+          "tool": "graph"
+        },
+        {
+          "question": "What did NVIDIA's CEO describe as the growth in data center revenue in the latest 10-K filing?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 2,
+        "vector": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.65,
+        -0.65,
+        -0.65,
+        -0.65
+      ],
+      "claims": 4,
+      "verified_claims": 4,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 0.5,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "NVIDIA is a full-stack computing infrastructure company with two main operating segments, and has implemented various employee retention and compensation strategies.\n\n* NVIDIA Corporation is a full-stack computing infrastructure company with data-center-scale offerings that are reshaping industry. [E20: DOC-NVDA-10-K-2026, Item 1A Risk Factors, p.25-82]\n* NVIDIA's two operating segments are 'Compute & Networking' and 'Graphics'. [E21: DOC-NVDA-10-K-2025, Item 11 Executive Compensation, p.86-112]\n* NVIDIA's compensation and benefits are designed to reward performance and align employee interest"
+    },
+    {
+      "query": "Who was CEO of Intel in the earlier filing, and who is CEO now?",
+      "query_type": "demo_temporal",
+      "difficulty": "hard",
+      "query_id": "Q-f854933e",
+      "latency_s": 46.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who was the CEO of Intel in the earlier filing?",
+          "tool": "graph"
+        },
+        {
+          "question": "Who is the current CEO of Intel?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 2,
+        "vector": 2,
+        "vision": 2
+      },
+      "escalations": 4,
+      "escalation_gains": [
+        -0.65,
+        -0.65,
+        -0.65,
+        -0.65
+      ],
+      "claims": 4,
+      "verified_claims": 4,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": 1.0,
+      "entity_recall": 1.0,
+      "missing_entities": [],
+      "final_answer": "Intel appointed a new CEO, Lip-Bu Tan, and made changes to its leadership structure, including the resignation of Patrick P. Gelsinger and the recommendation of an independent Board Chairman.\n\n* Justin Hotard was hired as Executive Vice President and GM, Data Center and AI on February 1, 2024, and departed in March 2025. [E18: DOC-INTC-DEF14A-2025, Executive Compensation, p.34-101]\n* Lip-Bu Tan was appointed CEO of Intel in March 2025. [E25: DOC-INTC-DEF14A-2025, Corporate Governance, p.7-112]\n* The Board of Directors recommended an independent Board Chairman to improve corporate governance. ["
+    }
+  ]
+}

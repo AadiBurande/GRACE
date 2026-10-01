@@ -1,0 +1,804 @@
+{
+ "CH-0501bea3": [],
+ "CH-1739fe6f": [
+  {
+   "name": "Anirudh Devgan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John M. Dineen",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark Fields",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-c8989b1e": [
+  {
+   "name": "Abhijit Y. Talwalkar",
+   "roles": [
+    "chair"
+   ],
+   "title": "Chair of the Board"
+  }
+ ],
+ "CH-7069d27c": [
+  {
+   "name": "Timothy M. Archer",
+   "roles": [
+    "ceo",
+    "executive"
+   ],
+   "title": "President and Chief Executive Officer"
+  },
+  {
+   "name": "Eric K. Brandt",
+   "roles": [
+    "executive",
+    "director"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  }
+ ],
+ "CH-e0cf03e1": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  },
+  {
+   "name": "John R. Kehrli, Jr.",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "James C. Pryor, Jr.",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Asia Pacific"
+  },
+  {
+   "name": "David J. Ruch",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Americas"
+  },
+  {
+   "name": "Michael J. Rieger",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Europe, Middle East, and Africa"
+  },
+  {
+   "name": "David J. Ruch",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Americas"
+  },
+  {
+   "name": "James C. Pryor, Jr.",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Asia Pacific"
+  },
+  {
+   "name": "Michael J. Rieger",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Europe, Middle East, and Africa"
+  },
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John R. Kehrli, Jr.",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "James C. Pryor, Jr.",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "David J. Ruch",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Michael J. Rieger",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-40520133": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  },
+  {
+   "name": "James K. Kuo",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Asia Pacific"
+  },
+  {
+   "name": "John J. Neuffer",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Americas"
+  },
+  {
+   "name": "David J. Ruch",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Europe, Middle East, and Africa"
+  },
+  {
+   "name": "James J. Cunningham",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "David J. Ruch",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Europe, Middle East, and Africa"
+  },
+  {
+   "name": "James K. Kuo",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Asia Pacific"
+  },
+  {
+   "name": "John J. Neuffer",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Americas"
+  },
+  {
+   "name": "James J. Cunningham",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  }
+ ],
+ "CH-2fed6af0": [
+  {
+   "name": "Eric K. Brandt",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ita M. Brennan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Anirudh Devgan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-476060ba": [
+  {
+   "name": "Ho Kyu Kang",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Bethany J. Mayer",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-fe438e9c": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chairman and Chief Executive Officer"
+  },
+  {
+   "name": "James C. Kuo",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "John J. Neuffer",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "David A. Glick",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "James J. Cuff",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "John J. Flannery",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Linda M. Dillman",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Michael J. McGehee",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Robert J. Swanson",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "William C. Wuest",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "William C. Wuest",
+   "roles": [
+    "chair"
+   ],
+   "title": "Chairman of the Board"
+  }
+ ],
+ "CH-84d32d51": [
+  {
+   "name": "Timothy M. Archer",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Douglas R. Bettinger",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Seshasayee (Sesha) Varadarajan",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Neil J. Fernandes",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Vahid Vahedi",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-38da2bbe": [
+  {
+   "name": "Lip-Bu Tan",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  }
+ ],
+ "CH-df3a2261": [
+  {
+   "name": "Timothy M. Archer",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President, Chief Executive Officer"
+  },
+  {
+   "name": "Douglas R. Bettinger",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Chief Financial Officer"
+  },
+  {
+   "name": "Seshasayee (Sesha) Varadarajan",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Chief Operating Officer"
+  },
+  {
+   "name": "Neil J. Fernandes",
+   "roles": [
+    "executive"
+   ],
+   "title": "Senior Vice President, Global Customer Operations"
+  },
+  {
+   "name": "Vahid Vahedi",
+   "roles": [
+    "executive"
+   ],
+   "title": "Senior Vice President, Chief Technology and Sustainability Officer"
+  }
+ ],
+ "CH-39061a3d": [
+  {
+   "name": "Jyoti K. Mehra",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Abhijit Y. Talwalkar",
+   "roles": [
+    "chair",
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-fffdae80": [
+  {
+   "name": "Timothy M. Archer",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Eric K. Brandt",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ita M. Brennan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Anirudh Devgan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John M. Dineen",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark Fields",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ho Kyu Kang",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Bethany J. Mayer",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jyoti K. Mehra",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Abhijit Y. Talwalkar",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-25bf0ee2": [
+  {
+   "name": "Timothy M. Archer",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President, Chief Executive Officer"
+  },
+  {
+   "name": "Douglas R. Bettinger",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Chief Financial Officer"
+  },
+  {
+   "name": "Seshasayee (Sesha) Varadarajan",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President, Chief Operating Officer"
+  },
+  {
+   "name": "Neil J. Fernandes",
+   "roles": [
+    "executive"
+   ],
+   "title": "Senior Vice President, Global Customer Operations"
+  },
+  {
+   "name": "Vahid Vahedi",
+   "roles": [
+    "executive"
+   ],
+   "title": "Senior Vice President, Chief Technology and Sustainability Officer"
+  },
+  {
+   "name": "Linda J. Mayer",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Rajesh Mehra",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Rajesh Talwalkar",
+   "roles": [
+    "director",
+    "chair"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-b312faba": [
+  {
+   "name": "Seshasayee (Sesha) Varadarajan",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Neil J. Fernandes",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Vahid Vahedi",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Timothy M. Archer",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Eric K. Brandt",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ita M. Brennan",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Michael R. Cannon",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John M. Dineen",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark Fields",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ho Kyu Kang",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Bethany J. Mayer",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jyoti K. Mehra",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Abhijit Y. Talwalkar",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-b6676f50": [
+  {
+   "name": "Seshasayee (Sesha) Varadarajan",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Neil J. Fernandes",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Vahid Vahedi",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Douglas R. Bettinger",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Timothy M. Archer",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Eric K. Brandt",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Michael R. Cannon",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John M. Dineen",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark Fields",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ho Kyu Kang",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ita M. Brennan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Sohail U. Ahmed",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Anirudh Devgan",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John M. Dineen",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark Fields",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ho Kyu Kang",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Bethany J. Mayer",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jyoti K. Mehra",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Abhijit Y. Talwalkar",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-0ce781dc": [
+  {
+   "name": "Sohail U. Ahmed",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Michael R. Cannon",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ]
+}

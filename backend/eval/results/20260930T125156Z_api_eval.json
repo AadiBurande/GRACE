@@ -1,0 +1,273 @@
+{
+  "summary": {
+    "total": 4,
+    "done": 4,
+    "errors": 0,
+    "timeouts": 0,
+    "avg_latency_s": 36.2,
+    "avg_topic_recall": null,
+    "avg_entity_recall": null,
+    "avg_claims": 2.75,
+    "answers_with_no_claims": 0,
+    "unresolved_citation_answers": 0,
+    "template_echo_answers": 0,
+    "questions_with_escalation": 3,
+    "escalations_that_improved": 2,
+    "escalations_total": 4,
+    "graph_used": 4
+  },
+  "results": [
+    {
+      "query": "Who was CEO of Intel in the earlier filing, and who is CEO now?",
+      "query_type": "custom",
+      "difficulty": "",
+      "query_id": "Q-ecc1fb38",
+      "latency_s": 54.2,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who was the CEO of Intel in the earlier filing?",
+          "tool": "graph"
+        },
+        {
+          "question": "Who is the current CEO of Intel?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "escalate",
+        "verified"
+      ],
+      "tool_calls": {
+        "graph": 2,
+        "vector": 2
+      },
+      "escalations": 2,
+      "escalation_gains": [
+        0.0,
+        0.3
+      ],
+      "confidence_scores": [
+        0.45,
+        0.45,
+        0.62,
+        0.92
+      ],
+      "claims": 2,
+      "verified_claims": 2,
+      "claims_detail": [
+        {
+          "claim": "Patrick P. Gelsinger was the CEO of Intel through December 1, 2024.",
+          "verified": true,
+          "sub_question_id": "SQ-ca5a361b",
+          "notes": []
+        },
+        {
+          "claim": "The current CEO of Intel is Lip-Bu Tan.",
+          "verified": true,
+          "sub_question_id": "SQ-2de52c06",
+          "notes": []
+        }
+      ],
+      "vision_calls": 0,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": null,
+      "entity_recall": null,
+      "missing_entities": [],
+      "final_answer": "According to the earlier filing, Patrick P. Gelsinger was the CEO of Intel, whereas the current CEO is Lip-Bu Tan.\n\n* Patrick P. Gelsinger was the CEO of Intel through December 1, 2024. [E1: DOC-INTC-DEF14A-2025, Executive Compensation, p.34-101], [E2: DOC-INTC-DEF14A-2026, Executive Compensation, p.45-121], [E3: DOC-INTC-DEF14A-2025, Executive Compensation, p.34-101]\n* The current CEO of Intel is Lip-Bu Tan. [E26: Knowledge Graph, Knowledge graph query]"
+    },
+    {
+      "query": "Is there any overlap between the board members of NVIDIA and Intel?",
+      "query_type": "custom",
+      "difficulty": "",
+      "query_id": "Q-2bf08b7e",
+      "latency_s": 38.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who are the board members of NVIDIA Corporation?",
+          "tool": "graph"
+        },
+        {
+          "question": "Who are the board members of Intel Corporation?",
+          "tool": "graph"
+        },
+        {
+          "question": "What is the overlap between the board members of NVIDIA and Intel?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "verified",
+        "verified",
+        "flagged"
+      ],
+      "tool_calls": {
+        "graph": 3,
+        "vector": 1
+      },
+      "escalations": 1,
+      "escalation_gains": [
+        0.18
+      ],
+      "confidence_scores": [
+        0.78,
+        0.92,
+        0.1,
+        0.28
+      ],
+      "claims": 4,
+      "verified_claims": 4,
+      "claims_detail": [
+        {
+          "claim": "A. Brooke Seawell is the Chairperson of NVIDIA Corporation, valid from 2025-05-13.",
+          "verified": true,
+          "sub_question_id": "SQ-9979b6de",
+          "notes": []
+        },
+        {
+          "claim": "Aarti Shah is a board member of NVIDIA Corporation, valid from 2025-05-13.",
+          "verified": true,
+          "sub_question_id": "SQ-9979b6de",
+          "notes": []
+        },
+        {
+          "claim": "Dawn Hudson is a board member of NVIDIA Corporation, valid from 2025-05-13, with the title of Independent Director Financial Expert.",
+          "verified": true,
+          "sub_question_id": "SQ-9979b6de",
+          "notes": []
+        },
+        {
+          "claim": "Dion J. Weisler is a board member of Intel Corporation.",
+          "verified": true,
+          "sub_question_id": "SQ-0588c338",
+          "notes": []
+        }
+      ],
+      "vision_calls": 0,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": null,
+      "entity_recall": null,
+      "missing_entities": [],
+      "final_answer": "There is no overlap between the board members of NVIDIA and Intel based on the provided information.\n\n* A. Brooke Seawell is the Chairperson of NVIDIA Corporation, valid from 2025-05-13. [E1: Knowledge Graph, ]\n* Aarti Shah is a board member of NVIDIA Corporation, valid from 2025-05-13. [E1: Knowledge Graph, ]\n* Dawn Hudson is a board member of NVIDIA Corporation, valid from 2025-05-13, with the title of Independent Director Financial Expert. [E1: Knowledge Graph, ]\n* Dion J. Weisler is a board member of Intel Corporation. [E2: Knowledge Graph, ]\n\nNot found: The evidence does not provide infor"
+    },
+    {
+      "query": "Who is the CEO of Applied Materials?",
+      "query_type": "custom",
+      "difficulty": "",
+      "query_id": "Q-58648d08",
+      "latency_s": 34.4,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who is the CEO of NVIDIA Corporation?",
+          "tool": "graph"
+        },
+        {
+          "question": "What risk factors does NVIDIA report regarding competition in the semiconductor industry?",
+          "tool": "vector"
+        }
+      ],
+      "sub_question_states": [
+        "verified",
+        "escalate"
+      ],
+      "tool_calls": {
+        "graph": 2,
+        "vector": 1
+      },
+      "escalations": 1,
+      "escalation_gains": [
+        -0.52
+      ],
+      "confidence_scores": [
+        0.92,
+        0.62,
+        0.1
+      ],
+      "claims": 2,
+      "verified_claims": 2,
+      "claims_detail": [
+        {
+          "claim": "Jen-Hsun Huang is the President and Chief Executive Officer of NVIDIA Corporation.",
+          "verified": true,
+          "sub_question_id": "SQ-7535847a",
+          "notes": []
+        },
+        {
+          "claim": "Excessive or shifting export controls have already and may in the future encourage customers outside China and other impacted regions to \u2018design-out\u2019 certain U.S. semiconductors from their products to reduce the compliance burden and risk, and to ensure that they are able to serve markets worldwide.",
+          "verified": true,
+          "sub_question_id": "SQ-e4549a18",
+          "notes": []
+        }
+      ],
+      "vision_calls": 0,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": null,
+      "entity_recall": null,
+      "missing_entities": [],
+      "final_answer": "The information provided does not contain the details about the CEO of Applied Materials. The findings are related to NVIDIA Corporation, where Jen-Hsun Huang is the President and Chief Executive Officer.\n\n* Jen-Hsun Huang is the President and Chief Executive Officer of NVIDIA Corporation. [E1: Knowledge Graph, ]\n* Excessive or shifting export controls have already and may in the future encourage customers outside China and other impacted regions to \u2018design-out\u2019 certain U.S. semiconductors from their products to reduce the compliance burden and risk, and to ensure that they are able to serve m"
+    },
+    {
+      "query": "Who serves on Broadcom's board of directors?",
+      "query_type": "custom",
+      "difficulty": "",
+      "query_id": "Q-5bc9ad65",
+      "latency_s": 18.1,
+      "finished": true,
+      "status": "done",
+      "sub_questions": [
+        {
+          "question": "Who serves on Broadcom's board of directors?",
+          "tool": "graph"
+        }
+      ],
+      "sub_question_states": [
+        "verified"
+      ],
+      "tool_calls": {
+        "graph": 1
+      },
+      "escalations": 0,
+      "escalation_gains": [],
+      "confidence_scores": [
+        0.92
+      ],
+      "claims": 3,
+      "verified_claims": 3,
+      "claims_detail": [
+        {
+          "claim": "Eddy W. Hartenstein serves on Broadcom's board of directors and holds the title of Lead Independent Director.",
+          "verified": true,
+          "sub_question_id": "SQ-264314c8",
+          "notes": []
+        },
+        {
+          "claim": "Check Kian Low serves on Broadcom's board of directors.",
+          "verified": true,
+          "sub_question_id": "SQ-264314c8",
+          "notes": []
+        },
+        {
+          "claim": "Diane M. Bryant serves on Broadcom's board of directors.",
+          "verified": true,
+          "sub_question_id": "SQ-264314c8",
+          "notes": []
+        }
+      ],
+      "vision_calls": 0,
+      "unresolved_evidence_ids": [],
+      "template_echo_claims": [],
+      "topic_recall": null,
+      "entity_recall": null,
+      "missing_entities": [],
+      "final_answer": "Eddy W. Hartenstein, Check Kian Low, and Diane M. Bryant serve on Broadcom's board of directors, with Eddy W. Hartenstein holding the title of Lead Independent Director.\n\n* Eddy W. Hartenstein serves on Broadcom's board of directors and holds the title of Lead Independent Director. [E1: Knowledge Graph, ]\n* Check Kian Low serves on Broadcom's board of directors. [E1: Knowledge Graph, ]\n* Diane M. Bryant serves on Broadcom's board of directors. [E1: Knowledge Graph, ]"
+    }
+  ]
+}

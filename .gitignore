@@ -1,0 +1,109 @@
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.whl
+.venv/
+venv/
+env/
+.python-version
+
+# =============================================================================
+# Environment & secrets — only .env.example (placeholders) is committed
+# =============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# =============================================================================
+# Model weights (never committed)
+# =============================================================================
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.bin
+
+# =============================================================================
+# IDE / tooling / OS
+# =============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+powershell.cmd
+.claude/
+.playwright/
+skills-lock.json
+/backend/(c
+
+# =============================================================================
+# Data — rebuildable with the scripts in scripts/ (see README)
+# Kept: manifest + company profiles + leadership snapshots (data/metadata),
+# leadership extraction caches (graph rebuild without LLM calls), eval sets
+# =============================================================================
+/data/raw/
+/data/processed/
+/data/chunks/
+/data/images/
+/data/chroma/
+/data/extractions/
+/data/metadata/manifest.backup.json
+/backend/data/raw/
+/backend/data/processed/
+/backend/data/chroma/
+/backend/data/images/
+/backend/data/images_staging/
+/backend/data/query_runs/
+/backend/data/chunks/**
+!/backend/data/chunks/*/
+!/backend/data/chunks/*/leadership_cache.json
+/backend/debug_runs/
+
+# =============================================================================
+# Logs
+# =============================================================================
+*.log
+logs/
+*_logs.jsonl
+escalation_logs.jsonl
+
+# =============================================================================
+# Node / Frontend
+# =============================================================================
+node_modules/
+frontend/dist/
+frontend/.cache/
+.turbo/
+
+# =============================================================================
+# Docker
+# =============================================================================
+docker/neo4j/data/
+docker/neo4j/logs/
+
+# =============================================================================
+# Testing & Coverage
+# =============================================================================
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Evaluation outputs ARE committed (records.jsonl, evaluation_results.json/.csv,
+# ANALYSIS.md per run) so reported numbers stay reproducible; only the large
+# per-run trace logs (*_logs.jsonl, above) are left out.

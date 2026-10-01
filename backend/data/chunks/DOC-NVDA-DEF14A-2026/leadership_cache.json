@@ -1,0 +1,557 @@
+{
+ "CH-4be1eebb": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and CEO"
+  },
+  {
+   "name": "Tench Coxe",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John O. Dabiri",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Dawn Hudson",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Harvey C. Jones",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Melissa B. Lora",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Stephen C. Neal",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "A. Brooke Seawell",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Aarti Shah",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark A. Stevens",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-a14e728a": [
+  {
+   "name": "Timothy S. Teter",
+   "roles": [
+    "secretary"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-62ec6c2d": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and Chief Executive Officer, NVIDIA Corporation"
+  }
+ ],
+ "CH-471dba1d": [
+  {
+   "name": "Harvey C. Jones",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Melissa B. Lora",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-57f49477": [
+  {
+   "name": "Melissa B. Lora",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Stephen C. Neal",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-15c6c5b1": [
+  {
+   "name": "Dawn Hudson",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Tench Coxe",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John O. Dabiri",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Aarti Shah",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark Stevens",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-3283cb8f": [
+  {
+   "name": "Tench Coxe",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John O. Dabiri",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Dawn Hudson",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Harvey C. Jones",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Melissa B. Lora",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Stephen C. Neal",
+   "roles": [
+    "director",
+    "lead director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "A. Brooke Seawell",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Aarti Shah",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark A. Stevens",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-e7453470": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and Chief Executive Officer"
+  },
+  {
+   "name": "Tench Coxe",
+   "roles": [
+    "director"
+   ],
+   "title": "Former Managing Director, Sutter Hill Ventures"
+  },
+  {
+   "name": "John O. Dabiri",
+   "roles": [
+    "director"
+   ],
+   "title": "Centennial Professor of Aeronautics and Mechanical Engineering, California Institute of Technology"
+  }
+ ],
+ "CH-7089aa14": [
+  {
+   "name": "Mr. Stevens",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ms. Hudson",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Dr. Dabiri",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Dr. Shah",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-2b6083e7": [
+  {
+   "name": "Dawn Hudson",
+   "roles": [
+    "chair"
+   ],
+   "title": "Chairperson"
+  },
+  {
+   "name": "Tench Coxe",
+   "roles": [],
+   "title": ""
+  },
+  {
+   "name": "John O. Dabiri",
+   "roles": [],
+   "title": ""
+  },
+  {
+   "name": "Aarti Shah",
+   "roles": [],
+   "title": ""
+  },
+  {
+   "name": "Mark A. Stevens",
+   "roles": [],
+   "title": ""
+  }
+ ],
+ "CH-567e39fc": [
+  {
+   "name": "Timothy S. Teter",
+   "roles": [
+    "secretary"
+   ],
+   "title": "Secretary"
+  }
+ ],
+ "CH-b83f6bfc": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and CEO"
+  },
+  {
+   "name": "Tench Coxe",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "John O. Dabiri",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Persis S. Drell",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Dawn Hudson",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Harvey C. Jones",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Melissa B. Lora",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Stephen C. Neal",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ellen Ochoa",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "A. Brooke Seawell",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Aarti Shah",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mark A. Stevens",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-9ffca998": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": "President and CEO"
+  },
+  {
+   "name": "Colette M. Kress",
+   "roles": [
+    "executive"
+   ],
+   "title": "EVP and CFO"
+  },
+  {
+   "name": "Ajay K. Puri",
+   "roles": [
+    "executive"
+   ],
+   "title": "EVP, Worldwide Field Operations"
+  },
+  {
+   "name": "Debora Shoquist",
+   "roles": [
+    "executive"
+   ],
+   "title": "EVP, Operations"
+  },
+  {
+   "name": "Timothy S. Teter",
+   "roles": [
+    "executive"
+   ],
+   "title": "EVP, General Counsel and Secretary"
+  }
+ ],
+ "CH-4229620b": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-13185c0d": [
+  {
+   "name": "Jen-Hsun Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Colette M. Kress",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ajay K. Puri",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Debora Shoquist",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Timothy S. Teter",
+   "roles": [
+    "executive"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-e7ffa349": [
+  {
+   "name": "Jensen Huang",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer"
+  },
+  {
+   "name": "Colette Kress",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Compute"
+  },
+  {
+   "name": "Rick Osterle",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Gaming"
+  },
+  {
+   "name": "Morgan Quigley",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Professional Visualization"
+  },
+  {
+   "name": "John Lam",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and President, Automotive"
+  },
+  {
+   "name": "Kathy Winter",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  }
+ ],
+ "CH-f313c300": [
+  {
+   "name": "Mark A. Stevens",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-6e312472": [
+  {
+   "name": "Stephen C. Neal",
+   "roles": [
+    "director",
+    "Lead Director"
+   ],
+   "title": "Director since 2019"
+  }
+ ]
+}
