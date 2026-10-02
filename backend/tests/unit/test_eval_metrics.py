@@ -2,7 +2,7 @@
 
 from app.config.settings import settings
 from app.evaluation.ablations import MODES, mode_settings
-from app.evaluation.dataset import CATEGORIES, load_eval_set
+from app.evaluation.dataset import CORE_CATEGORIES, load_eval_set
 from app.evaluation.metrics import (
     escalation_outcomes,
     first_choice_tools,
@@ -53,7 +53,7 @@ def test_escalation_catch_counts_recovered_weak_first_tools():
 def test_eval_set_is_valid_and_covers_every_category():
     items = load_eval_set()
     assert len(items) == 50
-    assert {i.category for i in items} == set(CATEGORIES)
+    assert {i.category for i in items} == set(CORE_CATEGORIES)
     assert len({i.id for i in items}) == 50
     assert all(i.expected_answer and i.ideal_path for i in items)
 

@@ -17,12 +17,14 @@ from pydantic import BaseModel, Field, field_validator
 from app.config.settings import settings
 
 Tool = Literal["vector", "graph", "vision"]
-CATEGORIES = (
+# The spec's 8 question types — the 50-question eval set covers every one
+CORE_CATEGORIES = (
     "direct_factual", "multi_hop_graph", "cross_company", "financial_metric",
     "temporal", "chart_interpretation", "mixed_text_graph", "mixed_text_visual",
-    # Held-out set only (data/evaluation/heldout_set.json): questions phrased unlike the eval set
-    "implicit_company", "strategy_narrative",
 )
+# Held-out set v1 only (data/evaluation/heldout_set.json): questions phrased unlike the eval set
+HELDOUT_CATEGORIES = ("implicit_company", "strategy_narrative")
+CATEGORIES = CORE_CATEGORIES + HELDOUT_CATEGORIES
 
 
 class EvalItem(BaseModel):
