@@ -47,7 +47,8 @@ class Settings(BaseSettings):
     # Each role: provider + model (+ base_url for llamacpp, + context size).
     # LLM role: planning (decomposition), routing, confidence scoring, Cypher, answers.
     llm_provider: LLMProviderType = LLMProviderType.AUTO
-    llm_model: str = "qwen2.5:7b"            # local model: Ollama tag, or the llama.cpp server's model
+    # Chosen in Phase 2 (backend/eval/PHASE2_REPORT.md) and fixed for later phases
+    llm_model: str = "qwen3.5:4b"            # local model: Ollama tag, or the llama.cpp server's model
     llm_base_url: str = ""                   # llamacpp: e.g. http://localhost:8080/v1
     llm_num_ctx: int = 8192
     llm_think: bool = False                  # reasoning mode, for models that have one (qwen3.5)
@@ -57,29 +58,35 @@ class Settings(BaseSettings):
 
     # Vision role: chart reading. Same provider rule as the LLM role.
     vision_provider: LLMProviderType = LLMProviderType.AUTO
-    vision_model: str = "qwen2.5vl:3b"
+    # Same model as the LLM role (qwen3.5 is natively multimodal): with equal context
+    # sizes Ollama serves both roles from one loaded copy
+    vision_model: str = "qwen3.5:4b"
     vision_base_url: str = ""
     vision_num_ctx: int = 8192
 
     # Embedding role. It is tied to the vector index (a different model needs a
     # re-embed: scripts/reembed_collection.py), so it never switches automatically.
     embed_provider: LLMProviderType = LLMProviderType.OLLAMA   # ollama | llamacpp | api (OpenAI)
-    embed_model: str = "nomic-embed-text"
+    embed_model: str = "embeddinggemma"
     embed_base_url: str = ""
     # Input window of the embedding model. Set explicitly: Ollama otherwise loads
     # some embedding models with their full window (qwen3-embedding: 32768 → 6 GB,
     # partly on the CPU). Chunks are far shorter; longer inputs are truncated.
     embed_num_ctx: int = 2048
-    # nomic-embed-text is trained with task prefixes; without them relevant and
-    # irrelevant chunks score almost alike. "\n" in a value means a newline.
-    embed_query_prefix: str = "search_query: "
-    embed_document_prefix: str = "search_document: "
+    # Task prefixes from the model card (embeddinggemma; nomic-embed-text uses
+    # "search_query: " / "search_document: "). "\n" in a value means a newline.
+    embed_query_prefix: str = "task: search result | query: "
+    embed_document_prefix: str = "title: none | text: "
 
     # Reranker role: cross-encoder over the top retrieval candidates (applied to
     # baseline and GRACE alike). none | local (sentence-transformers, CPU) | llamacpp (/v1/rerank)
-    rerank_provider: str = "none"
+    # llamacpp = bge-reranker-v2-m3 on the GPU behind Ollama's bundled llama-server
+    # (app/vector/rerank_server.py starts it); 0.4 s per query vs 12 s on the CPU.
+    rerank_provider: str = "llamacpp"
     rerank_model: str = "BAAI/bge-reranker-v2-m3"
-    rerank_base_url: str = ""
+    rerank_base_url: str = "http://127.0.0.1:8091/v1"
+    rerank_gguf: str = "gpustack/bge-reranker-v2-m3-GGUF:bge-reranker-v2-m3-Q8_0.gguf"   # repo:file
+    rerank_server_exe: str = ""              # empty = the llama-server.exe that ships with Ollama
     rerank_candidates: int = 20
     rerank_top_n: int = 8
 
@@ -92,7 +99,7 @@ class Settings(BaseSettings):
     anthropic_api_key: SecretStr = SecretStr("")
 
     # Evaluation judge — not part of GRACE; held fixed across the systems being compared
-    eval_judge_model: str = ""               # empty = the LLM role's model
+    eval_judge_model: str = "qwen2.5:7b"     # empty = the LLM role's model
 
     # --- Ollama ---
     ollama_base_url: str = "http://localhost:11434"
@@ -104,9 +111,10 @@ class Settings(BaseSettings):
 
     # --- ChromaDB ---
     chroma_persist_dir: str = "./data/chroma"
-    # v2: chunks embedded with nomic-embed-text's task prefixes (scripts/reembed_collection.py);
-    # "graphrag_chunks" is the original, prefix-less index. Must match embed_model.
-    chroma_collection_name: str = "graphrag_chunks_v2"
+    # One collection per embedding model (scripts/reembed_collection.py); must match embed_model.
+    # Kept for reproducing earlier runs: graphrag_chunks (nomic, no prefixes; v1) and
+    # graphrag_chunks_v2 (nomic with prefixes; v2, held-out v1, Phase 2 LLM probe).
+    chroma_collection_name: str = "graphrag_chunks_embgemma"
 
     # --- Confidence Scoring ---
     confidence_threshold: float = 0.70

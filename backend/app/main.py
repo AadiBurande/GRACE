@@ -80,6 +80,13 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
             message="ChromaDB initialization failed.",
         )
 
+    # GPU reranker server (llama.cpp, shipped with Ollama): start it if it isn't running
+    if settings.rerank_provider == "llamacpp":
+        from app.vector import rerank_server
+        if not rerank_server.ensure_running():
+            logger.warning("rerank_server_unavailable", base_url=settings.rerank_base_url,
+                           message="Retrieval reranking will fail. Start it with: python scripts/serve_reranker.py start")
+
     logger.info("application_started")
 
     yield

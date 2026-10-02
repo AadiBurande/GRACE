@@ -330,7 +330,9 @@ def describe_models(judge: bool = True) -> Dict[str, Any]:
     out["rerank"] = (
         {"provider": "none"} if settings.rerank_provider == "none" else
         {"provider": settings.rerank_provider, "model": settings.rerank_model,
-         "candidates": settings.rerank_candidates, "top_n": settings.rerank_top_n}
+         "candidates": settings.rerank_candidates, "top_n": settings.rerank_top_n,
+         **({"base_url": settings.rerank_base_url, "gguf": settings.rerank_gguf}
+            if settings.rerank_provider == "llamacpp" else {})}
     )
     if judge:
         jm = settings.eval_judge_model or out["llm"]["model"]

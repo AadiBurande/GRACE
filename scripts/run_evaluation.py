@@ -136,6 +136,11 @@ async def main() -> None:
     await neo4j_client.connect()
     # The API connects Chroma in its lifespan; here every mode needs it, not just the baseline
     chroma_client.connect()
+    if settings.rerank_provider == "llamacpp":
+        from app.vector import rerank_server
+        if not rerank_server.ensure_running():
+            sys.exit(f"The reranker server at {settings.rerank_base_url} is not up "
+                     f"(see {rerank_server.LOG_PATH}); a run without it would use a different retrieval stack.")
     index_model = (chroma_client.get_or_create_collection().metadata or {}).get("embed_model")
     if index_model and index_model != settings.embed_model:
         sys.exit(f"Index {settings.chroma_collection_name} was built with {index_model}, "
