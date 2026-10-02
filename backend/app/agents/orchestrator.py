@@ -135,7 +135,7 @@ async def decompose_node(state: Dict[str, Any]) -> Dict[str, Any]:
             question = rewrite_question(question, resolution)
         state["working_question"] = question
 
-        if settings.baseline_fallback and plain_text_question(question, state.get("_schema_text", "")):
+        if settings.baseline_for_plain_text and plain_text_question(question, state.get("_schema_text", "")):
             # One named company, text only: GRACE's structure adds nothing — plain retrieve-and-answer
             state["answer_path"] = "baseline"
             state["fallback_reason"] = "a text question about one company: answered by the plain retrieval path"
@@ -635,13 +635,6 @@ async def execute_subquestions_node(state: Dict[str, Any]) -> Dict[str, Any]:
     state["_evidence_sq_ids"] = evidence_sq_ids
     state["tool_history"] = tool_history
 
-    # Weak evidence everywhere: the plain retrieve-and-answer path answers instead
-    scores = [state.get("confidence_scores", {}).get(sq.id, 0.0) for sq in sub_questions]
-    if settings.baseline_fallback and scores and max(scores) < threshold:
-        state["answer_path"] = "baseline_fallback"
-        state["fallback_reason"] = (f"no sub-question's evidence reached the confidence threshold "
-                                    f"(best {max(scores):.2f} < {threshold:.2f})")
-        emit(query_id, {"type": "answer_path", "path": "baseline_fallback", "reason": state["fallback_reason"]})
     state["escalation_events"] = escalation_events
     state["current_sub_question_id"] = None
 
@@ -699,6 +692,14 @@ async def synthesize_node(state: Dict[str, Any]) -> Dict[str, Any]:
         state["claims"] = synthesis_result.get("claims", [])
         state["evidence_registry"] = synthesis_result.get("evidence_registry", [])
         state["status"] = "done"
+        if settings.baseline_on_weak_evidence and sub_questions and not any(
+                c.get("verified") for c in state["claims"]):
+            # GRACE's evidence yielded no verifiable answer: the plain retrieve-and-answer path answers
+            state["answer_path"] = "baseline_fallback"
+            state["fallback_reason"] = "GRACE's evidence yielded no verified claim"
+            emit(state.get("query_id"), {"type": "answer_path", "path": "baseline_fallback",
+                                         "reason": state["fallback_reason"]})
+            return state
         for claim in state["claims"]:
             emit(state.get("query_id"), {"type": "claim", "claim": claim})
 
@@ -762,9 +763,9 @@ def _after_decompose(state: Dict[str, Any]) -> str:
     return "baseline" if state.get("answer_path") == "baseline" and state.get("status") != "error" else "execute"
 
 
-def _after_execute(state: Dict[str, Any]) -> str:
+def _after_synthesize(state: Dict[str, Any]) -> str:
     return "baseline" if state.get("answer_path") == "baseline_fallback" and state.get("status") != "error" \
-        else "synthesize"
+        else "end"
 
 
 # ── Build the LangGraph ──────────────────────────────────────────────────────
@@ -774,8 +775,8 @@ def build_orchestrator_graph() -> StateGraph:
 
     Graph structure:
         fetch_schema → decompose → execute → synthesize → END
-                          │           └─(weak evidence)─→ baseline_answer → END
-                          └─(single-company text question)─→ baseline_answer → END
+                          │                         └─(no verified claim)─→ baseline_answer → END
+                          └─(single-company text question, if enabled)─→ baseline_answer → END
     """
     graph = StateGraph(dict)
 
@@ -789,8 +790,8 @@ def build_orchestrator_graph() -> StateGraph:
     graph.set_entry_point("fetch_schema")
     graph.add_edge("fetch_schema", "decompose")
     graph.add_conditional_edges("decompose", _after_decompose, {"baseline": "baseline_answer", "execute": "execute"})
-    graph.add_conditional_edges("execute", _after_execute, {"baseline": "baseline_answer", "synthesize": "synthesize"})
-    graph.add_edge("synthesize", END)
+    graph.add_edge("execute", "synthesize")
+    graph.add_conditional_edges("synthesize", _after_synthesize, {"baseline": "baseline_answer", "end": END})
     graph.add_edge("baseline_answer", END)
 
     return graph

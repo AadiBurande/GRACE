@@ -119,8 +119,8 @@ def peaks(segments: List[Dict[str, Any]]) -> Dict[str, Any]:
     return out
 
 
-def report(runs: List[Dict[str, Any]]) -> str:
-    groups = probe_groups()
+def report(runs: List[Dict[str, Any]], by_category: bool = False) -> str:
+    groups = {} if by_category else probe_groups()
     modes = sorted({r["mode"] for run in runs for r in run["records"]})
     stats = {run["label"]: {m: mode_stats([r for r in run["records"] if r["mode"] == m], groups) for m in modes}
              for run in runs}
@@ -210,9 +210,11 @@ def main() -> None:
     parser.add_argument("runs", nargs="+", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--changes", metavar="MODE", help="List verdict changes between the first two runs")
+    parser.add_argument("--by-category", action="store_true",
+                        help="Group by each question's own category (default: probe groups for probe questions)")
     args = parser.parse_args()
     runs = [load_run(p) for p in args.runs]
-    text = report(runs)
+    text = report(runs, by_category=args.by_category)
     if args.changes and len(runs) >= 2:
         text += "\n" + changes(runs[0], runs[1], args.changes)
     if args.out:

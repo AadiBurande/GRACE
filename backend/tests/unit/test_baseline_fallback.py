@@ -52,6 +52,10 @@ def _baseline(answer="AMD's revenue was $34.6 billion.") -> BaselineResult:
 
 
 class TestRouting:
+    @pytest.fixture(autouse=True)
+    def plain_routing_on(self, monkeypatch):
+        monkeypatch.setattr(orchestrator.settings, "baseline_for_plain_text", True)
+
     async def test_plain_question_skips_decomposition(self, monkeypatch):
         async def no_decomposition(**kw):
             raise AssertionError("a plain text question must not be decomposed")
@@ -62,8 +66,9 @@ class TestRouting:
         assert state["answer_path"] == "baseline" and state["sub_questions"] == []
         assert orchestrator._after_decompose(state) == "baseline"
 
-    async def test_setting_off_keeps_grace(self, monkeypatch):
-        monkeypatch.setattr(orchestrator.settings, "baseline_fallback", False)
+    async def test_off_by_default_keeps_grace(self, monkeypatch):
+        """Measured on the Phase 3 "before" runs, GRACE beat the baseline on these questions (0.97 vs 0.87)."""
+        monkeypatch.setattr(orchestrator.settings, "baseline_for_plain_text", False)
 
         async def decompose(question, schema_text):
             return [SubQuestion(id="SQ-1", question=question, preferred_tool=ToolName.VECTOR_SEARCH)]
@@ -76,43 +81,45 @@ class TestRouting:
 
 
 class TestWeakEvidence:
-    @pytest.fixture
-    def tools(self, monkeypatch):
-        scores: Dict[str, float] = {}
-
-        async def route(sub_question, completed_results, schema_text=None, tool_override=None, expand_query=None):
-            tool = tool_override or sub_question.preferred_tool
-            return ToolResult(content="evidence", raw_confidence=0.6, tool_name=tool,
-                              source_refs=[SourceReference(source_type="text_chunk", document_id="DOC-1")])
-
-        async def score(sub_question, result):
-            return ConfidenceScore(score=scores[sub_question.id], justification="scored")
-
-        monkeypatch.setattr(orchestrator, "route_and_execute", route)
-        monkeypatch.setattr(orchestrator, "score_confidence", score)
-        monkeypatch.setattr(orchestrator, "graph_can_answer", lambda q, s: False)
-        monkeypatch.setattr(orchestrator, "is_chart_question", lambda q: False)
-        monkeypatch.setattr(orchestrator.settings, "skip_llm_confidence", False)
-        monkeypatch.setattr(orchestrator.settings, "confidence_threshold", 0.70)
-        return scores
+    """Falls back when synthesis verified no claim — not merely because a confidence score was low."""
 
     @staticmethod
-    def _state(*ids: str) -> Dict[str, Any]:
-        sqs = [SubQuestion(id=i, question=f"part {i}", preferred_tool=ToolName.VECTOR_SEARCH) for i in ids]
-        return {"status": "decomposing", "sub_questions": [s.model_dump() for s in sqs], "_schema_text": "",
-                "escalation_events": []}
+    def _state() -> Dict[str, Any]:
+        sq = SubQuestion(id="SQ-1", question="What does AMD say about chiplets?", preferred_tool=ToolName.VECTOR_SEARCH)
+        return {"user_question": sq.question, "status": "executing", "sub_questions": [sq.model_dump()],
+                "evidence": [], "confidence_scores": {"SQ-1": 0.45}}
 
-    async def test_all_weak_falls_back(self, tools):
-        tools.update({"SQ-1": 0.45, "SQ-2": 0.30})
-        state = await orchestrator.execute_subquestions_node(self._state("SQ-1", "SQ-2"))
-        assert state["answer_path"] == "baseline_fallback" and "0.45 < 0.70" in state["fallback_reason"]
-        assert orchestrator._after_execute(state) == "baseline"
+    @staticmethod
+    def _synthesis(monkeypatch, claims):
+        async def synthesize(**kw):
+            return {"final_answer": "answer", "claims": claims, "evidence_registry": []}
 
-    async def test_one_strong_part_keeps_grace(self, tools):
-        tools.update({"SQ-1": 0.90, "SQ-2": 0.30})
-        state = await orchestrator.execute_subquestions_node(self._state("SQ-1", "SQ-2"))
+        monkeypatch.setattr(orchestrator, "synthesize_answer", synthesize)
+
+    async def test_no_verified_claim_falls_back(self, monkeypatch):
+        self._synthesis(monkeypatch, [{"claim": "x", "verified": False}])
+        state = await orchestrator.synthesize_node(self._state())
+        assert state["answer_path"] == "baseline_fallback" and "no verified claim" in state["fallback_reason"]
+        assert orchestrator._after_synthesize(state) == "baseline"
+
+    async def test_a_verified_claim_keeps_grace_even_at_low_confidence(self, monkeypatch):
+        self._synthesis(monkeypatch, [{"claim": "x", "verified": True}])
+        state = await orchestrator.synthesize_node(self._state())       # confidence 0.45 < 0.70
         assert state.get("answer_path", "grace") == "grace"
-        assert orchestrator._after_execute(state) == "synthesize"
+        assert orchestrator._after_synthesize(state) == "end"
+
+    async def test_a_clarification_is_never_replaced(self, monkeypatch):
+        self._synthesis(monkeypatch, [])
+        state = self._state()
+        state.update(sub_questions=[], resolved_company={"ticker": None, "candidates": ["A", "B"], "kind": "ambiguous"})
+        state = await orchestrator.synthesize_node(state)
+        assert state.get("answer_path", "grace") == "grace" and "Which company do you mean?" in state["final_answer"]
+
+    async def test_switch_off_keeps_grace(self, monkeypatch):
+        monkeypatch.setattr(orchestrator.settings, "baseline_on_weak_evidence", False)
+        self._synthesis(monkeypatch, [])
+        state = await orchestrator.synthesize_node(self._state())
+        assert state.get("answer_path", "grace") == "grace"
 
 
 class TestBaselineAnswer:
@@ -147,6 +154,8 @@ class TestBaselineAnswer:
 
 class TestGraphWiring:
     async def test_compiled_graph_routes_a_plain_question_to_the_baseline(self, monkeypatch):
+        monkeypatch.setattr(orchestrator.settings, "baseline_for_plain_text", True)
+
         async def schema_node(state):
             state["_schema_text"] = SCHEMA
             return state

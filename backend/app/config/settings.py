@@ -116,11 +116,14 @@ class Settings(BaseSettings):
     # graphrag_chunks_v2 (nomic with prefixes; v2, held-out v1, Phase 2 LLM probe).
     chroma_collection_name: str = "graphrag_chunks_embgemma"
 
-    # --- Baseline fallback ---
-    # Answer with the plain retrieve-and-answer path (mode A's) when GRACE's structure adds nothing:
-    # a text question about one named company, or a question whose evidence never reached the
-    # confidence threshold. Logged as its own path (AgentState.answer_path).
-    baseline_fallback: bool = True
+    # --- Baseline fallback (Phase 3) ---
+    # The plain retrieve-rerank-answer path (mode A's) answers instead of GRACE, logged as its own
+    # path (AgentState.answer_path). Measured on the Phase 3 "before" runs (same models):
+    # - weak evidence = GRACE verified no claim at all: A 0.75 vs GRACE 0.25 on those 4 questions → on
+    #   (a confidence-only trigger, every sub-question < threshold, measured A 0.55 vs GRACE 0.64 → not used)
+    baseline_on_weak_evidence: bool = True
+    # - a text question about one named company: A 0.87 vs GRACE 0.97 on those 19 questions → off
+    baseline_for_plain_text: bool = False
 
     # --- Confidence Scoring ---
     confidence_threshold: float = 0.70
