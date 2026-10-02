@@ -116,6 +116,12 @@ class Settings(BaseSettings):
     # graphrag_chunks_v2 (nomic with prefixes; v2, held-out v1, Phase 2 LLM probe).
     chroma_collection_name: str = "graphrag_chunks_embgemma"
 
+    # --- Baseline fallback ---
+    # Answer with the plain retrieve-and-answer path (mode A's) when GRACE's structure adds nothing:
+    # a text question about one named company, or a question whose evidence never reached the
+    # confidence threshold. Logged as its own path (AgentState.answer_path).
+    baseline_fallback: bool = True
+
     # --- Confidence Scoring ---
     confidence_threshold: float = 0.70
     max_escalations_per_sq: int = 2

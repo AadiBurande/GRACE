@@ -73,6 +73,8 @@ async def run_one(item: EvalItem, mode: Mode, with_ragas: bool = True, with_judg
                 "escalations": state.escalation_events,
                 "claims": state.claims,
                 "confidence_scores": state.confidence_scores,
+                "answer_path": state.answer_path,
+                "fallback_reason": state.fallback_reason,
             })
     except Exception as e:
         logger.error("eval_run_failed", id=item.id, mode=mode.key, error=str(e))

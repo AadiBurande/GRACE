@@ -413,6 +413,8 @@ Verified findings, grouped by sub-question:
 {findings}
 
 Write a direct answer to the question in 1-2 sentences using ONLY these findings.
+- Start with the answer itself (the name, figure, year or reason asked for) — no preamble.
+- Answer only what was asked: no background, other years, other companies or other details.
 - If the question compares companies or topics, compare them explicitly.
 - If the question asks about overlap or what is shared, compare the listed names/items and state which
   appear in both lists (or that none do, based on the names listed).
@@ -745,9 +747,9 @@ async def synthesize_answer(
 
     if verified_count:
         summary = await _summarize(llm, question, groups)
-        # No sub-question's evidence reached the acceptance threshold: say the answer is partial
-        scores = [confidence_scores[g["id"]] for g in groups if g["id"] in confidence_scores]
-        if scores and max(scores) < settings.confidence_threshold:
+        # "Partial answer" only when part of the question is genuinely unanswered (a
+        # "Not found" line follows) — not merely because a confidence score was low
+        if gaps:
             summary = f"{PARTIAL_EVIDENCE_LEAD} {summary}"
     else:
         summary = INSUFFICIENT_EVIDENCE_LEAD

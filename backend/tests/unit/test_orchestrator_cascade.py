@@ -104,59 +104,36 @@ class TestEscalationCascade:
         await orchestrator.execute_subquestions_node(_state())
 
         tool_runs = [e["tool"] for e in events if e["type"] == "tool_call" and e["status"] == "running"]
-        # With vision unusable, the last escalation is a filing-language re-search
-        assert tool_runs == ["vector", "graph", "vector"]
-        assert script["expand"] == [None, None, True]
+        # With vision unusable the cascade ends after the graph: no text re-search
+        assert tool_runs == ["vector", "graph"]
+        assert script["expand"] == [None, None]
         assert all(e["to_tool"] != "vision" for e in events if e["type"] == "escalation")
 
-    async def test_text_only_question_re_searches_instead_of_graph_or_vision(self, harness):
+    async def test_weak_text_answer_is_not_re_searched(self, harness):
+        """The vector → vector re-search is gone (it recovered 0 of 8 in the held-out run)."""
         script, events, logged = harness
         script["graph_relevant"], script["vision_relevant"] = False, False
         script["scores"] = {"vector": 0.45}
 
-        await orchestrator.execute_subquestions_node(_state())
+        state = await orchestrator.execute_subquestions_node(_state())
 
         tool_runs = [e["tool"] for e in events if e["type"] == "tool_call" and e["status"] == "running"]
-        assert tool_runs == ["vector", "vector"]          # one re-search, no graph, no vision
-        assert script["expand"] == [None, True]
-        reasons = [e["reason"] for e in events if e["type"] == "escalation"]
-        assert len(reasons) == 1 and reasons[0].startswith("Re-searching")
+        assert tool_runs == ["vector"]
+        assert [e for e in events if e["type"] == "escalation"] == [] and logged == []
+        assert state["confidence_scores"]["SQ-1"] == 0.45
 
-    async def test_re_search_evidence_is_kept_only_if_it_scores_better(self, harness, monkeypatch):
+    async def test_weak_graph_answer_escalates_to_text(self, harness):
+        """Graph → text escalation stays: it recovered 4 of 4 in the held-out run."""
         script, events, logged = harness
-        script["graph_relevant"], script["vision_relevant"] = False, False
-        calls = []
+        script["vision_relevant"] = False
+        script["scores"] = {"graph": 0.30, "vector": 0.80}
 
-        async def route(sub_question, completed_results, schema_text=None, tool_override=None, expand_query=None):
-            calls.append(expand_query)
-            r = _result(ToolName.VECTOR_SEARCH)
-            r.content = "re-searched evidence" if expand_query else "first evidence"
-            return r
+        state = await orchestrator.execute_subquestions_node(_state(preferred=ToolName.GRAPH_QUERY))
 
-        scores = iter([0.45, 0.45])
-
-        async def score(sub_question, result):
-            return ConfidenceScore(score=next(scores), justification="partial")
-
-        monkeypatch.setattr(orchestrator, "route_and_execute", route)
-        monkeypatch.setattr(orchestrator, "score_confidence", score)
-        state = await orchestrator.execute_subquestions_node(_state())
-        assert calls == [None, True]
-        assert "re-searched evidence" not in state["evidence"][0]["content"]
-
-    async def test_no_re_search_when_the_first_search_already_expanded(self, harness, monkeypatch):
-        script, events, logged = harness
-        script["graph_relevant"], script["vision_relevant"] = False, False
-        script["scores"] = {"vector": 0.45}
-        expanded = _result(ToolName.VECTOR_SEARCH)
-        expanded.metadata["query_expanded"] = True
-
-        async def route(sub_question, completed_results, schema_text=None, tool_override=None, expand_query=None):
-            return expanded
-
-        monkeypatch.setattr(orchestrator, "route_and_execute", route)
-        await orchestrator.execute_subquestions_node(_state())
-        assert [e for e in events if e["type"] == "escalation"] == []
+        tool_runs = [e["tool"] for e in events if e["type"] == "tool_call" and e["status"] == "running"]
+        assert tool_runs == ["graph", "vector"]
+        assert [(e.from_tool, e.to_tool, e.new_confidence) for e in logged] == [("graph", "vector", 0.80)]
+        assert state["confidence_scores"]["SQ-1"] == 0.80
 
     async def test_scorer_suggestion_of_an_irrelevant_tool_is_ignored(self, harness):
         script, events, logged = harness

@@ -18,15 +18,17 @@ from typing import Any, Dict, List, Optional
 from langgraph.graph import END, StateGraph
 
 from app.agents.confidence import score_confidence
-from app.agents.decomposition import decompose_question, graph_can_answer
+from app.agents.decomposition import decompose_question, graph_can_answer, plain_text_question
 from app.agents.escalation import get_next_tool, log_escalation_event
 from app.agents.events import confidence_state, emit
 from app.agents.router import route_and_execute
-from app.agents.synthesis import synthesize_answer
+from app.agents.synthesis import EvidenceItem, synthesize_answer
 from app.config.settings import settings
+from app.evaluation.baseline import answer_baseline
 from app.models.retrieval import (
     AgentState,
     EscalationEvent,
+    SourceReference,
     SubQuestion,
     ToolName,
     ToolResult,
@@ -123,7 +125,7 @@ async def decompose_node(state: Dict[str, Any]) -> Dict[str, Any]:
         if resolution.triggered:
             state["resolved_company"] = {
                 "ticker": resolution.ticker, "name": resolution.name,
-                "candidates": resolution.candidates, "reason": resolution.reason,
+                "candidates": resolution.candidates, "reason": resolution.reason, "kind": resolution.kind,
             }
             emit(state.get("query_id"), {"type": "entity_resolution", **state["resolved_company"]})
             if not resolution.resolved:
@@ -132,6 +134,15 @@ async def decompose_node(state: Dict[str, Any]) -> Dict[str, Any]:
                 return state
             question = rewrite_question(question, resolution)
         state["working_question"] = question
+
+        if settings.baseline_fallback and plain_text_question(question, state.get("_schema_text", "")):
+            # One named company, text only: GRACE's structure adds nothing — plain retrieve-and-answer
+            state["answer_path"] = "baseline"
+            state["fallback_reason"] = "a text question about one company: answered by the plain retrieval path"
+            state["sub_questions"] = []
+            emit(state.get("query_id"), {"type": "answer_path", "path": "baseline",
+                                         "reason": state["fallback_reason"]})
+            return state
 
         schema_text = state.get("_schema_text", "")
         if not settings.schema_guided_decomposition:
@@ -228,10 +239,6 @@ async def execute_subquestions_node(state: Dict[str, Any]) -> Dict[str, Any]:
         # Which tools could answer this sub-question at all — escalation skips the rest
         graph_relevant = graph_can_answer(sq.question, schema_text)
         vision_relevant = is_chart_question(sq.question)
-        # Re-search: text search once more with a filing-language rewrite of the query
-        # (set when that is the escalation; offered only if the first search didn't expand)
-        expand_next: Optional[bool] = None
-        vector_expanded = False
         best_result: Optional[ToolResult] = None
         best_confidence: float = 0.0
         all_results: List[ToolResult] = []  # Track ALL results for merging on exhaustion
@@ -257,12 +264,7 @@ async def execute_subquestions_node(state: Dict[str, Any]) -> Dict[str, Any]:
                     completed_results=completed,
                     schema_text=schema_text,
                     tool_override=current_tool,
-                    expand_query=expand_next,
                 )
-                is_rewrite = expand_next is True
-                expand_next = None
-                if result.tool_name == ToolName.VECTOR_SEARCH and result.metadata.get("query_expanded"):
-                    vector_expanded = True
 
                 tried_tools.append(active_tool)
 
@@ -317,15 +319,12 @@ async def execute_subquestions_node(state: Dict[str, Any]) -> Dict[str, Any]:
                     pending_escalation = None
 
                 # Track best result across all attempts
-                previous_best = best_confidence
                 if conf.score > best_confidence:
                     best_confidence = conf.score
                     best_result = result
 
-                # Track the result for merging — except a re-search that did not beat the
-                # evidence already found (its extra passages only add noise to the answer)
-                improved = conf.score > previous_best
-                if result.raw_confidence > 0.0 and result.source_refs and (not is_rewrite or improved):
+                # Track the result for merging
+                if result.raw_confidence > 0.0 and result.source_refs:
                     all_results.append(result)
 
                 # Check against threshold
@@ -457,16 +456,9 @@ async def execute_subquestions_node(state: Dict[str, Any]) -> Dict[str, Any]:
                     if can_escalate
                     else None
                 )
-                rewrite = False
-                if (
-                    next_tool is None and can_escalate and settings.retrieval_query_expansion
-                    and ToolName.VECTOR_SEARCH in tried_tools and not vector_expanded
-                ):
-                    # Nothing else can answer it: search the text again, in filing language
-                    # (once — even if the rewrite itself fails)
-                    next_tool, rewrite, expand_next = ToolName.VECTOR_SEARCH, True, True
-                    vector_expanded = True
-
+                # No vector → vector re-search: it recovered nothing in the held-out
+                # evaluation (0 of 8) and only added passages; low evidence goes to the
+                # baseline fallback instead (baseline_answer_node)
                 if next_tool is None:
                     logger.info(
                         "escalation_exhausted",
@@ -481,8 +473,7 @@ async def execute_subquestions_node(state: Dict[str, Any]) -> Dict[str, Any]:
                     from_tool=active_tool.value,
                     to_tool=next_tool.value,
                     old_confidence=conf.score,
-                    reason=(f"Re-searching the filings with the question rewritten in filing language. "
-                            f"{conf.justification}" if rewrite else conf.justification),
+                    reason=conf.justification,
                     query_id=query_id or "",
                 )
                 emit(query_id, {"type": "escalation", **pending_escalation.model_dump()})
@@ -643,6 +634,14 @@ async def execute_subquestions_node(state: Dict[str, Any]) -> Dict[str, Any]:
     state["evidence"] = evidence_list
     state["_evidence_sq_ids"] = evidence_sq_ids
     state["tool_history"] = tool_history
+
+    # Weak evidence everywhere: the plain retrieve-and-answer path answers instead
+    scores = [state.get("confidence_scores", {}).get(sq.id, 0.0) for sq in sub_questions]
+    if settings.baseline_fallback and scores and max(scores) < threshold:
+        state["answer_path"] = "baseline_fallback"
+        state["fallback_reason"] = (f"no sub-question's evidence reached the confidence threshold "
+                                    f"(best {max(scores):.2f} < {threshold:.2f})")
+        emit(query_id, {"type": "answer_path", "path": "baseline_fallback", "reason": state["fallback_reason"]})
     state["escalation_events"] = escalation_events
     state["current_sub_question_id"] = None
 
@@ -673,7 +672,8 @@ async def synthesize_node(state: Dict[str, Any]) -> Dict[str, Any]:
         resolved = state.get("resolved_company")
         if resolved and not resolved.get("ticker"):
             state["final_answer"] = clarification_answer(Resolution(
-                triggered=True, candidates=resolved.get("candidates") or [], reason=resolved.get("reason", "")))
+                triggered=True, candidates=resolved.get("candidates") or [], reason=resolved.get("reason", ""),
+                kind=resolved.get("kind") or "ambiguous"))
             state["claims"] = []
             state["status"] = "done"
             return state
@@ -716,6 +716,57 @@ async def synthesize_node(state: Dict[str, Any]) -> Dict[str, Any]:
     return state
 
 
+async def baseline_answer_node(state: Dict[str, Any]) -> Dict[str, Any]:
+    """Node 4b: the baseline fallback — mode A's retrieve-rerank-answer path, logged as such."""
+    if state.get("status") == "error":
+        return state
+    question = state.get("working_question") or state["user_question"]
+    emit(state.get("query_id"), {"type": "status", "status": "synthesizing"})
+    try:
+        result = await answer_baseline(question)
+        answer = result.answer
+        resolved = state.get("resolved_company")
+        if resolved and resolved.get("ticker"):
+            why = f" — {resolved['reason'].rstrip('.')}" if resolved.get("reason") else ""
+            answer = f"Interpreting \"the company\" as {resolved['name']}{why}.\n\n{answer}"
+        state["final_answer"] = answer
+        state["claims"] = []
+        state["evidence_registry"] = [
+            EvidenceItem(evidence_id=f"E{i + 1}", document_id=m.get("document_id") or "",
+                         section=m.get("section") or "", text=text, tool="vector",
+                         sub_question_id="baseline").model_dump(exclude={"source_ref"})
+            for i, (text, m) in enumerate(zip(result.contexts, result.context_meta))
+        ]
+        state["provenance_records"] = [
+            SourceReference(source_type="text_chunk", document_id=m.get("document_id") or "").model_dump()
+            for m in result.context_meta
+        ]
+        state.setdefault("tool_history", []).append({
+            "sub_question_id": "SQ-baseline", "question": question, "tool": ToolName.VECTOR_SEARCH.value,
+            # a first choice only when it replaced decomposition; after GRACE ran it is a fallback
+            "attempt": 1 if state.get("answer_path") == "baseline" else "baseline_fallback",
+            "status": "completed", "path": state.get("answer_path"),
+            "source_refs_count": len(result.contexts), "latency_ms": result.latency_s * 1000,
+        })
+        state["status"] = "done"
+        logger.info("baseline_answer_complete", path=state.get("answer_path"), reason=state.get("fallback_reason"),
+                    contexts=len(result.contexts))
+    except Exception as e:
+        logger.error("baseline_answer_error", error=str(e))
+        state["error"] = f"Baseline answer failed: {e}"
+        state["status"] = "error"
+    return state
+
+
+def _after_decompose(state: Dict[str, Any]) -> str:
+    return "baseline" if state.get("answer_path") == "baseline" and state.get("status") != "error" else "execute"
+
+
+def _after_execute(state: Dict[str, Any]) -> str:
+    return "baseline" if state.get("answer_path") == "baseline_fallback" and state.get("status") != "error" \
+        else "synthesize"
+
+
 # ── Build the LangGraph ──────────────────────────────────────────────────────
 
 def build_orchestrator_graph() -> StateGraph:
@@ -723,6 +774,8 @@ def build_orchestrator_graph() -> StateGraph:
 
     Graph structure:
         fetch_schema → decompose → execute → synthesize → END
+                          │           └─(weak evidence)─→ baseline_answer → END
+                          └─(single-company text question)─→ baseline_answer → END
     """
     graph = StateGraph(dict)
 
@@ -731,13 +784,14 @@ def build_orchestrator_graph() -> StateGraph:
     graph.add_node("decompose", decompose_node)
     graph.add_node("execute", execute_subquestions_node)
     graph.add_node("synthesize", synthesize_node)
+    graph.add_node("baseline_answer", baseline_answer_node)
 
-    # Add edges (linear flow for Phase 4; conditional edges for Phase 5 escalation)
     graph.set_entry_point("fetch_schema")
     graph.add_edge("fetch_schema", "decompose")
-    graph.add_edge("decompose", "execute")
-    graph.add_edge("execute", "synthesize")
+    graph.add_conditional_edges("decompose", _after_decompose, {"baseline": "baseline_answer", "execute": "execute"})
+    graph.add_conditional_edges("execute", _after_execute, {"baseline": "baseline_answer", "synthesize": "synthesize"})
     graph.add_edge("synthesize", END)
+    graph.add_edge("baseline_answer", END)
 
     return graph
 

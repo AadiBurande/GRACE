@@ -34,50 +34,123 @@ class TestTrigger:
         assert not cr.needs_resolution("What risks does each of the companies disclose?")
 
 
-class TestResolution:
+COMPANIES = {
+    "NVDA": {"name": "NVIDIA Corporation", "hq_city": "Santa Clara", "hq_state": "California",
+             "hq_document_id": "DOC-NVDA-10-K-2026", "industry": "accelerated computing",
+             "products": ["GPUs", "CUDA"], "profile": "NVIDIA invented the GPU and pioneered accelerated computing.",
+             "profile_document_id": "DOC-NVDA-10-K-2026"},
+    "AMD": {"name": "Advanced Micro Devices", "hq_city": "Santa Clara", "hq_state": "California",
+            "hq_document_id": "DOC-AMD-10-K-2026", "industry": "semiconductors", "products": ["CPUs", "GPUs"],
+            "profile": "AMD makes CPUs and GPUs for data centers.", "profile_document_id": "DOC-AMD-10-K-2026"},
+    "INTC": {"name": "Intel Corporation", "hq_city": "Santa Clara", "hq_state": "California",
+             "hq_document_id": "DOC-INTC-10-K-2026", "industry": "semiconductors", "products": ["CPUs"],
+             "profile": "Intel makes CPUs and runs foundry services.", "profile_document_id": "DOC-INTC-10-K-2026"},
+    "KLAC": {"name": "KLA Corporation", "hq_city": "Milpitas", "hq_state": "California",
+             "hq_document_id": "DOC-KLAC-10-K-2026", "industry": "process control", "products": ["inspection"],
+             "profile": "KLA provides process control solutions.", "profile_document_id": "DOC-KLAC-10-K-2026"},
+    "MU": {"name": "Micron Technology", "hq_city": "Boise", "hq_state": "Idaho", "hq_document_id": "DOC-MU-10-K-2025",
+           "industry": "memory and storage", "products": ["DRAM", "NAND", "NOR"],
+           "profile": "Micron makes DRAM, NAND and NOR memory.", "profile_document_id": "DOC-MU-10-K-2025"},
+}
+
+
+async def keyword_scores(query, texts):
+    """Stand-in for the reranker: share of the description's words found in the text."""
+    words = [w for w in query.lower().replace("the company ", "").split() if len(w) > 2]
+    return [round(sum(w in t.lower() for w in words) / len(words), 2) if words else 0.0 for t in texts]
+
+
+class TestDataGroundedResolution:
     @pytest.fixture
     def scripted(self, monkeypatch):
-        state = {"vote": [("NVDA", 9.0), ("AMD", 4.0), ("INTC", 2.0), ("KLAC", 1.0)], "pick": "NVDA"}
+        state = {"constraints": cr._Constraints(), "passages": [], "extracted": 0}
 
-        async def vote(question):
-            return state["vote"]
+        async def extract(question):
+            state["extracted"] += 1
+            return state["constraints"]
 
-        async def pick(question):
-            return cr._Pick(ticker=state["pick"], reason="dominant data-center AI supplier")
+        async def attributes():
+            return COMPANIES
 
-        monkeypatch.setattr(cr, "corpus_vote", vote)
-        monkeypatch.setattr(cr, "_llm_pick", pick)
+        async def passages(description):
+            return state["passages"]
+
+        monkeypatch.setattr(cr, "extract_constraints", extract)
+        monkeypatch.setattr(cr, "company_attributes", attributes)
+        monkeypatch.setattr(cr, "_filing_passages", passages)
         return state
 
-    async def test_vote_and_model_agree(self, scripted):
-        res = await cr.resolve_implicit_company(AI_BOOM)
-        assert res.triggered and res.ticker == "NVDA" and res.name == "NVIDIA Corporation"
-        rewritten = cr.rewrite_question(AI_BOOM, res)
-        assert "allowed NVIDIA Corporation to anticipate" in rewritten
+    async def test_headquarters_alone_identifies_the_company(self, scripted):
+        scripted["constraints"] = cr._Constraints(hq_city="Milpitas", hq_state="California")
+        res = await cr.resolve_implicit_company("What does the company headquartered in Milpitas, California sell?",
+                                                score_fn=keyword_scores)
+        assert (res.ticker, res.kind) == ("KLAC", "resolved")
+        assert "DOC-KLAC-10-K-2026" in res.reason and "Milpitas" in res.reason
 
-    async def test_described_company_wins_even_when_others_use_the_words_more(self, scripted):
-        # The live failure: AMD's filings matched the wording best, NVIDIA ranked 5th
-        scripted["vote"] = [("AMD", 7.2), ("INTC", 6.5), ("AVGO", 2.1), ("KLAC", 1.5), ("NVDA", 1.4)]
-        res = await cr.resolve_implicit_company(AI_BOOM)
-        assert res.ticker == "NVDA"
+    async def test_a_shared_headquarters_asks_which_company(self, scripted):
+        scripted["constraints"] = cr._Constraints(hq_city="Santa Clara")
+        res = await cr.resolve_implicit_company("What does the company headquartered in Santa Clara make?",
+                                                score_fn=keyword_scores)
+        assert res.kind == "ambiguous" and not res.resolved
+        assert set(res.candidates) == {"NVIDIA Corporation", "Advanced Micro Devices", "Intel Corporation"}
+        assert "Which company do you mean?" in cr.clarification_answer(res)
 
-    async def test_pick_without_matching_filings_is_unclear_never_guessed(self, scripted):
-        scripted["pick"] = "TXN"
-        res = await cr.resolve_implicit_company(AI_BOOM)
-        assert res.triggered and not res.resolved
-        assert res.candidates == ["NVIDIA Corporation", "Advanced Micro Devices", "Intel Corporation"]
-        assert "NVIDIA Corporation" in cr.clarification_answer(res)
+    async def test_no_matching_company_is_said_plainly(self, scripted):
+        scripted["constraints"] = cr._Constraints(hq_city="Austin")
+        res = await cr.resolve_implicit_company("What does the company headquartered in Austin make?",
+                                                score_fn=keyword_scores)
+        assert res.kind == "none" and not res.candidates
+        assert "no indexed company is headquartered in Austin" in cr.clarification_answer(res)
 
-    async def test_model_says_unclear(self, scripted):
-        scripted["pick"] = "unclear"
-        assert not (await cr.resolve_implicit_company(AI_BOOM)).resolved
+    async def test_a_description_only_one_company_meets(self, scripted):
+        scripted["constraints"] = cr._Constraints(descriptors=["invented the GPU"])
+        res = await cr.resolve_implicit_company("In what year did the company that invented the GPU introduce CUDA?",
+                                                score_fn=keyword_scores)
+        assert (res.ticker, res.kind) == ("NVDA", "resolved")
+        assert "DOC-NVDA-10-K-2026" in res.reason
 
-    async def test_not_triggered_does_no_work(self, monkeypatch):
-        async def boom(*a):
-            raise AssertionError("no retrieval for a named company")
+    async def test_filing_passages_count_as_evidence(self, scripted):
+        scripted["constraints"] = cr._Constraints(descriptors=["ramping 300mm fabs"])
+        scripted["passages"] = [("DOC-INTC-10-K-2026", "Intel is ramping 300mm fabs in Arizona.")]
+        res = await cr.resolve_implicit_company("Where is the company ramping 300mm fabs?", score_fn=keyword_scores)
+        assert res.ticker == "INTC" and "DOC-INTC-10-K-2026" in res.reason
 
-        monkeypatch.setattr(cr, "corpus_vote", boom)
+    async def test_a_description_several_meet_equally_asks(self, scripted):
+        scripted["constraints"] = cr._Constraints(descriptors=["makes CPUs"])
+        res = await cr.resolve_implicit_company("What does the company that makes CPUs say about AI?",
+                                                score_fn=keyword_scores)
+        assert res.kind == "ambiguous"
+        assert {"Advanced Micro Devices", "Intel Corporation"} <= set(res.candidates)
+
+    async def test_a_clear_leader_among_several_matches_is_used(self, scripted):
+        scripted["constraints"] = cr._Constraints(descriptors=["makes DRAM NAND NOR memory"])
+        res = await cr.resolve_implicit_company("Which brands does the company that makes DRAM, NAND and NOR "
+                                                "memory use?", score_fn=keyword_scores)
+        assert res.ticker == "MU"
+
+    async def test_without_a_reranker_descriptions_never_decide(self, scripted, monkeypatch):
+        monkeypatch.setattr(cr, "reranker_enabled", lambda: False)
+        scripted["constraints"] = cr._Constraints(descriptors=["invented the GPU"])
+        res = await cr.resolve_implicit_company("In what year did the company that invented the GPU introduce CUDA?")
+        assert res.kind == "ambiguous" and not res.resolved
+
+    async def test_not_triggered_does_no_work(self, scripted):
         assert not (await cr.resolve_implicit_company("Who is NVIDIA's CEO?")).triggered
+        assert scripted["extracted"] == 0
+
+
+class TestConstraintCleaning:
+    def test_only_what_the_question_says_survives(self):
+        q = "In what year did the company that invented the GPU introduce CUDA?"
+        raw = cr._Constraints(hq_city="Santa Clara", person="Jensen Huang",
+                              descriptors=["invented the GPU", "NVIDIA", "the leading AI chipmaker"])
+        cleaned = cr.clean_constraints(q, raw)
+        assert cleaned.descriptors == ["invented the GPU"]          # no company name, nothing added
+        assert cleaned.hq_city == "" and cleaned.person == ""       # not in the question
+
+    def test_state_abbreviations_match(self):
+        assert cr._same_place("California", "CA") and cr._same_place("Dallas", "dallas")
+        assert not cr._same_place("Texas", "California")
 
 
 class _Collection:
@@ -165,28 +238,49 @@ class TestOneCompanyAnswers:
 
 
 class TestPartialAnswers:
-    async def test_low_confidence_answer_is_marked_partial(self, monkeypatch):
+    """Direct answers: "Partial answer" only when part of the question is genuinely unanswered."""
+
+    @staticmethod
+    def _llm(monkeypatch):
         import json
 
         class LLM:
             async def generate(self, prompt, **kw):
                 if "Verified findings" in prompt:
                     return json.dumps({"summary": "NVIDIA pioneered accelerated computing."})
+                if "suppliers" in prompt.split("Sub-question to answer now:")[1].split("\n")[0]:
+                    return json.dumps({"claims": [], "answerable": False, "gap": "no supplier list"})
                 return json.dumps({"claims": [{"claim": "NVIDIA pioneered accelerated computing.",
                                                "evidence_ids": ["E1"]}], "answerable": True, "gap": ""})
 
         monkeypatch.setattr(synthesis, "get_llm_provider", lambda: LLM())
-        sq = SubQuestion(id="SQ-1", question="What strategy did NVIDIA follow?", preferred_tool=ToolName.VECTOR_SEARCH)
-        ev = ToolResult(
+
+    @staticmethod
+    def _evidence() -> ToolResult:
+        return ToolResult(
             content=("Found 1 relevant chunk(s):\n\n  [1] (similarity=0.71) DOC-NVDA-10-K-2026 | Item 1 Business | "
                      "pages 3-5\n      NVIDIA pioneered accelerated computing."),
             source_refs=[SourceReference(source_type="text_chunk", document_id="DOC-NVDA-10-K-2026", chunk_id="c1")],
             raw_confidence=0.7, tool_name=ToolName.VECTOR_SEARCH,
         )
-        low = await synthesize_answer("What strategy did NVIDIA follow?", [sq], [ev], {"SQ-1": 0.45}, ["SQ-1"])
-        high = await synthesize_answer("What strategy did NVIDIA follow?", [sq], [ev], {"SQ-1": 0.78}, ["SQ-1"])
-        assert low["final_answer"].startswith(PARTIAL_EVIDENCE_LEAD)
-        assert not high["final_answer"].startswith(PARTIAL_EVIDENCE_LEAD)
+
+    async def test_low_confidence_alone_does_not_make_an_answer_partial(self, monkeypatch):
+        self._llm(monkeypatch)
+        sq = SubQuestion(id="SQ-1", question="What strategy did NVIDIA follow?", preferred_tool=ToolName.VECTOR_SEARCH)
+        out = await synthesize_answer("What strategy did NVIDIA follow?", [sq], [self._evidence()],
+                                      {"SQ-1": 0.45}, ["SQ-1"])
+        assert out["final_answer"].startswith("NVIDIA pioneered accelerated computing.")
+        assert PARTIAL_EVIDENCE_LEAD not in out["final_answer"] and "Not found" not in out["final_answer"]
+
+    async def test_a_genuinely_missing_part_is_marked_partial(self, monkeypatch):
+        self._llm(monkeypatch)
+        sqs = [SubQuestion(id="SQ-1", question="What strategy did NVIDIA follow?", preferred_tool=ToolName.VECTOR_SEARCH),
+               SubQuestion(id="SQ-2", question="Who are NVIDIA's suppliers?", preferred_tool=ToolName.VECTOR_SEARCH)]
+        out = await synthesize_answer("What strategy did NVIDIA follow, and who are its suppliers?", sqs,
+                                      [self._evidence(), self._evidence()], {"SQ-1": 0.9, "SQ-2": 0.3},
+                                      ["SQ-1", "SQ-2"])
+        assert out["final_answer"].startswith(PARTIAL_EVIDENCE_LEAD)
+        assert "Not found: no supplier list" in out["final_answer"]
 
 
 class TestNarrativeStaysWhole:

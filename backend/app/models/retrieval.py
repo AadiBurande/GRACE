@@ -140,5 +140,10 @@ class AgentState(BaseModel):
         default_factory=list,
         description="Citable evidence items (E1, E2, …) that claims' evidence_ids resolve to",
     )
+    # How the answer was produced: grace (decomposition → tools → synthesis), baseline (a single-company
+    # text question, answered by the plain retrieve-and-answer path) or baseline_fallback (GRACE ran,
+    # but no sub-question's evidence reached the confidence threshold)
+    answer_path: str = Field(default="grace")
+    fallback_reason: str = Field(default="")
     status: str = Field(default="pending", description="pending | decomposing | executing | synthesizing | done | error")
     error: Optional[str] = Field(default=None)

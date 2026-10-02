@@ -22,6 +22,7 @@ from typing import List, Optional
 
 from app.config.settings import settings
 from app.graph.entity_resolution import CompanyRef, load_companies
+from app.tools.role_wording import match_role
 from app.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -88,25 +89,21 @@ class LeadershipIntent:
     history: bool = False
     overlap: bool = False
     title_filter: str = ""         # e.g. "financial" for CFO questions
+    title_any: tuple = ()          # r.title contains one of these ("counsel", "legal" for General Counsel)
+    title_none: tuple = ()         # … and none of these ("committee": a committee chair is not the board chair)
     joined: bool = False           # "which directors joined / were appointed"
     left: bool = False             # "which director is no longer on the board"
     anchor_name: str = ""          # person the question identifies the company by
     company_only: bool = False     # anchored question asks only for the company ("which company does X lead")
 
 
-def _role(q: str) -> Optional[tuple[str, str]]:
-    """(relationship type, title filter) a lower-cased question asks about, or None."""
-    if re.search(r"\b(ceos?|chief executives?)\b", q) and not re.search(r"\bboard\b", q):
-        return "HAS_CEO", ""
-    if re.search(r"\b(board|directors?)\b", q):
-        return "BOARD_MEMBER", ""
-    if re.search(r"\b(cfo|chief financial)\b", q):
-        return "HAS_EXECUTIVE", "financial"
-    if re.search(r"\b(executive officers?|executives|leadership team|officers)\b", q):
-        return "HAS_EXECUTIVE", ""
-    if re.search(r"\b(leads?|led by|heads?|headed by|run by)\b", q):
-        return "HAS_CEO", ""
-    return None
+def _role_fields(question: str) -> Optional[dict]:
+    """Relationship type and title filters for the role a question asks about (app.tools.role_wording)."""
+    role = match_role(question)
+    if role is None:
+        return None
+    return {"rel_type": role.rel_type, "title_filter": role.title_any[0] if role.title_any else "",
+            "title_any": role.title_any, "title_none": role.title_none}
 
 
 def person_anchor(question: str) -> Optional[re.Match]:
@@ -127,31 +124,38 @@ def detect_intent(question: str) -> Optional[LeadershipIntent]:
             return None
         # The role asked for is outside the anchor clause ("the CEO of the company
         # where Colette Kress is CFO" asks for the CEO)
-        rest = (question[:anchor.start()] + " " + question[anchor.end():]).lower()
-        role = _role(rest)
+        rest = question[:anchor.start()] + " " + question[anchor.end():]
+        role = _role_fields(rest)
         return LeadershipIntent(
-            rel_type=role[0] if role else "HAS_CEO",
+            **(role or {"rel_type": "HAS_CEO"}),
             tickers=[],
-            title_filter=role[1] if role else "",
             anchor_name=anchor.group("name"),
             company_only=role is None,
         )
-    role = _role(q)
+    role = _role_fields(question)
     if role is None:
         return None
-    rel, title = role
-    overlap = rel == "BOARD_MEMBER" and len(tickers) >= 2 and bool(_OVERLAP_CUES.search(question))
+    overlap = role["rel_type"] == "BOARD_MEMBER" and len(tickers) >= 2 and bool(_OVERLAP_CUES.search(question))
     joined = not overlap and bool(_JOINED_CUES.search(question))
     left = not overlap and not joined and bool(_LEFT_CUES.search(question))
     return LeadershipIntent(
-        rel_type=rel,
+        **role,
         tickers=tickers,
         history=bool(_HISTORY_CUES.search(question)),
         overlap=overlap,
-        title_filter=title,
         joined=joined,
         left=left,
     )
+
+
+def _title_condition(intent: LeadershipIntent) -> str:
+    """Cypher condition on r.title (empty when the role needs none). Filter words are fixed strings."""
+    any_of = intent.title_any or ((intent.title_filter,) if intent.title_filter else ())
+    parts = []
+    if any_of:
+        parts.append("(" + " OR ".join(f"toLower(r.title) CONTAINS '{t}'" for t in any_of) + ")")
+    parts += [f"NOT toLower(r.title) CONTAINS '{t}'" for t in intent.title_none]
+    return " AND ".join(parts)
 
 
 def _ticker_list(tickers: List[str]) -> str:
@@ -175,7 +179,8 @@ def leadership_cypher(question: str) -> Optional[str]:
     def current(var: str) -> str:
         return f"{var}.valid_to IS NULL" if temporal else "true"
 
-    title = f" AND toLower(r.title) CONTAINS '{intent.title_filter}'" if intent.title_filter else ""
+    title_cond = _title_condition(intent)
+    title = f" AND {title_cond}" if title_cond else ""
 
     if intent.anchor_name:
         cypher = (
@@ -241,8 +246,8 @@ def leadership_cypher(question: str) -> Optional[str]:
     where = [companies]
     if not intent.history:
         where.append(current("r"))
-    if intent.title_filter:
-        where.append(f"toLower(r.title) CONTAINS '{intent.title_filter}'")
+    if title_cond:
+        where.append(title_cond)
     columns = ["c.name AS company", "p.name AS person", "r.title AS title"]
     if temporal:
         columns += [

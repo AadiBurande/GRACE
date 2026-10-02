@@ -255,12 +255,18 @@ _NARRATIVE = re.compile(r"\b(describe|discuss|disclose|explain|strategy|risk|ove
 
 
 def _needed_relationships(question: str) -> set[str]:
+    from app.tools.role_wording import match_role
+
     q = question.lower()
     needed: set[str] = set()
     for cues, rels in _GRAPH_TOPICS:
         # Cues match at a word start ("cto" must not match inside "directors")
         if any(re.search(rf"\b{cue}", q) for cue in cues):
             needed |= rels
+    # Leadership roles however they are worded ("who runs X's finances" = the CFO)
+    role = match_role(question)
+    if role is not None:
+        needed.add(role.rel_type)
     return needed
 
 
@@ -292,6 +298,21 @@ def graph_can_answer(question: str, schema_text: str) -> bool:
         question, _needed_relationships(question), rel_types, schema_relationship_coverage(schema_text)
     )
     return bool(usable)
+
+
+def plain_text_question(question: str, schema_text: str) -> bool:
+    """A question about one named company that only the filing text can answer.
+
+    No leadership role, nothing the live graph holds for it, no chart: GRACE's
+    decomposition, graph and escalation add nothing, so it goes to the plain
+    retrieve-and-answer path (the baseline fallback).
+    """
+    from app.tools.leadership_query import companies_in, detect_intent
+    from app.tools.vision_analysis_tool import is_chart_question
+
+    if len(companies_in(question)) != 1 or detect_intent(question) is not None or is_chart_question(question):
+        return False
+    return not graph_can_answer(question, schema_text)
 
 
 def ground_in_schema(sub_questions: List[SubQuestion], schema_text: str) -> List[SubQuestion]:

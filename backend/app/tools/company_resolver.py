@@ -1,27 +1,24 @@
 """
-Resolve "the company" in a question that never names one.
+Resolve "the company" in a question that never names one — from the data,
+never from the model's own guess.
 
 Questions from outside the eval set often describe a company instead of
-naming it ("…that allowed the company to anticipate the AI boom and become
-the dominant supplier for data centers?"). With no company named, retrieval
-ran over all 42 filings and the answer mixed equipment makers' text; the
-filing that answers it (NVIDIA's 10-K) never came back.
+naming it ("the company headquartered in Milpitas", "the company that
+invented the GPU"). Earlier the local model picked the company itself and was
+right 2 times in 5, differently from run to run. Now:
 
-Resolution combines two independent signals:
-  1. LLM pick — the local model identifies the company from its description
-     ("the dominant supplier for data centers"), given one-line profiles of the
-     indexed companies (data/metadata/company_profiles.json,
-     scripts/build_company_profiles.py). It is NOT shown the vote: in a first
-     version it was, and it followed the vote to the company whose filings use
-     the question's words most (AMD's 10-K says "AI boom"), not the company
-     described.
-  2. corpus check — whole-corpus vector search, similarity summed per ticker;
-     the pick is accepted only if that company's filings are among the hits,
-     so the answer can come from the filings.
-Identifying the company may use what the model knows; the answer itself is
-still built only from retrieved filing text. If the model can't decide, or
-its pick has no matching filing text, the question is reported as ambiguous
-with the top candidates by vote — never guessed.
+1. The model only EXTRACTS what the question states about the company: a
+   headquarters city or state, a person, and short descriptive phrases
+   (products, industry, history). Anything it returns that is not in the
+   question — including any company name — is discarded.
+2. Matching uses the companies' attributes in the knowledge graph, each with
+   its source (scripts/build_company_attributes.py): the headquarters on each
+   10-K cover page; people through the leadership graph; descriptive phrases
+   scored by the reranker against each company's business profile, industry
+   and products and against passages of its filings.
+3. One company left → it is used, and the answer says why, citing the filing.
+   None → the answer says no indexed company matches. Several → the answer
+   asks which one is meant and lists them.
 """
 
 from __future__ import annotations
@@ -29,23 +26,28 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
-from functools import lru_cache
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Awaitable, Callable, Dict, List, Optional, Tuple
 
 from pydantic import BaseModel, Field
 
 from app.config.settings import settings
 from app.llm.provider import get_embedder, get_llm_provider
-from app.tools.leadership_query import _companies, companies_in, person_anchor
+from app.tools.leadership_query import _name_conditions, companies_in, person_anchor
 from app.utils.logging import get_logger
 from app.vector.chroma_client import chroma_client
+from app.vector.reranker import rerank_scores, reranker_enabled
 
 logger = get_logger(__name__)
 
-_PROFILES = Path(__file__).resolve().parents[3] / "data" / "metadata" / "company_profiles.json"
-VOTE_TOP_K = 30
-CANDIDATES_SHOWN = 3
+_ATTRIBUTES = Path(__file__).resolve().parents[3] / "data" / "metadata" / "company_attributes.json"
+CANDIDATES_SHOWN = 4
+PASSAGES_PER_DESCRIPTION = 30
+# Reranker relevance (sigmoid of the cross-encoder logit): above 0.5 the model itself judges the text
+# relevant. A description must be met by some evidence of the company at that level.
+MIN_MATCH = 0.5
+# Several companies meet every description: the best one is used only if it is clearly better
+MIN_LEAD = 0.25
 
 # A singular company the question refers to without naming it
 _IMPLICIT = re.compile(
@@ -54,6 +56,10 @@ _IMPLICIT = re.compile(
 )
 # Questions across companies are open on purpose ("which companies…", "each of…")
 _PLURAL = re.compile(r"\b(companies|firms|which of|each of|all of|any of)\b", re.IGNORECASE)
+_STATES = {"ca": "california", "tx": "texas", "id": "idaho", "ny": "new york", "wa": "washington",
+           "or": "oregon", "az": "arizona", "ma": "massachusetts"}
+
+ScoreFn = Callable[[str, List[str]], Awaitable[List[float]]]
 
 
 @dataclass
@@ -63,15 +69,21 @@ class Resolution:
     name: str = ""
     candidates: List[str] = field(default_factory=list)   # company names, best first
     reason: str = ""
+    kind: str = ""                                         # resolved | ambiguous | none
 
     @property
     def resolved(self) -> bool:
         return self.ticker is not None
 
 
-class _Pick(BaseModel):
-    ticker: str = Field(..., description="Ticker of the company the question describes, or 'unclear'")
-    reason: str = Field("", description="One short sentence: which words in the question point to it")
+class _Constraints(BaseModel):
+    hq_city: str = Field("", description="City the question says the company is headquartered in, or empty")
+    hq_state: str = Field("", description="US state of the headquarters, if the question says it, or empty")
+    person: str = Field("", description="A person the question says works at the company, or empty")
+    descriptors: List[str] = Field(
+        default_factory=list,
+        description="Short phrases copied from the question that describe the company "
+                    "(its products, industry, history, market position)")
 
 
 def needs_resolution(question: str) -> bool:
@@ -88,76 +100,207 @@ def needs_resolution(question: str) -> bool:
     )
 
 
-@lru_cache(maxsize=1)
-def load_profiles() -> Dict[str, Dict[str, str]]:
-    try:
-        return json.loads(_PROFILES.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z ]+", " ", (text or "").lower()).strip()
 
 
-def _names() -> Dict[str, str]:
-    return {c.ticker: c.name for c in _companies()}
+def _same_place(a: str, b: str) -> bool:
+    a, b = _norm(a), _norm(b)
+    return bool(a and b) and _STATES.get(a, a) == _STATES.get(b, b)
 
 
-async def corpus_vote(question: str) -> List[tuple[str, float]]:
-    """Tickers ranked by summed similarity of their chunks among the corpus-wide top hits."""
-    if chroma_client._client is None:  # noqa: SLF001 — connect lazily outside the API lifespan
-        chroma_client.connect()
-    embedding = (await get_embedder().embed([settings.embed_query_prefix + question]))[0]
-    hits = chroma_client.get_or_create_collection().query(
-        query_embeddings=[embedding], n_results=VOTE_TOP_K, include=["metadatas", "distances"]
+def clean_constraints(question: str, c: _Constraints) -> _Constraints:
+    """Keep only what the question itself says; never a company name the model supplied."""
+    q = question.lower()
+
+    def in_question(text: str) -> bool:
+        words = re.findall(r"[a-z0-9]{3,}", text.lower())
+        return bool(words) and all(w in q for w in words)
+
+    descriptors = []
+    for d in c.descriptors[:4]:
+        d = d.strip().strip(".")
+        if d and not companies_in(d) and in_question(d) and len(d.split()) <= 14:
+            descriptors.append(d)
+    return _Constraints(
+        hq_city=c.hq_city.strip() if in_question(c.hq_city) else "",
+        hq_state=c.hq_state.strip() if in_question(c.hq_state) else "",
+        person=c.person.strip() if in_question(c.person) else "",
+        descriptors=descriptors,
     )
-    votes: Dict[str, float] = {}
-    for meta, dist in zip(hits["metadatas"][0], hits["distances"][0]):
-        m = re.match(r"DOC-([A-Z]+)-", meta.get("document_id", ""))
-        if m:
-            votes[m.group(1)] = votes.get(m.group(1), 0.0) + max(0.0, 1.0 - dist)
-    return sorted(votes.items(), key=lambda kv: kv[1], reverse=True)
 
 
-async def _llm_pick(question: str) -> _Pick:
-    names, profiles = _names(), load_profiles()
-    lines = [
-        f"- {t}: {names.get(t, t)} — {profiles.get(t, {}).get('profile', '')[:300]}"
-        for t in sorted(names)
-    ]
+async def extract_constraints(question: str) -> _Constraints:
     prompt = (
         f"Question: {question}\n\n"
-        f"The question refers to one company without naming it. The candidate companies are:\n"
-        + "\n".join(lines)
-        + "\n\nWhich company does the question describe? Match its description (market position, "
-        "products, history) to the company it best fits. Answer with the ticker, or 'unclear' if "
-        "the description fits several companies about equally."
+        "The question refers to a company without naming it. Extract ONLY what the question itself says "
+        "about that company. Do NOT name or guess the company.\n"
+        "- hq_city / hq_state: where the question says it is headquartered (empty if not said)\n"
+        "- person: a person the question says works there (empty if none)\n"
+        "- descriptors: up to 4 short phrases COPIED from the question that describe the company — what it "
+        "makes, its industry, its history, its market position. Do not include what the question asks you "
+        "to find out (in 'in what year did the company that invented the GPU introduce CUDA', the "
+        "description is 'invented the GPU'; 'introduce CUDA' is what is asked)."
     )
-    return await get_llm_provider().generate_structured(
-        prompt=prompt, output_model=_Pick, temperature=0.0, max_tokens=120
-    )
+    raw = await get_llm_provider().generate_structured(
+        prompt=prompt, output_model=_Constraints, temperature=0.0, max_tokens=200)
+    return clean_constraints(question, raw)
 
 
-async def resolve_implicit_company(question: str) -> Resolution:
-    """Which company an unnamed "the company" question is about (or why it is unclear)."""
+async def company_attributes() -> Dict[str, dict]:
+    """Ticker → attributes with provenance, from the graph (else the attribute file)."""
+    try:
+        from app.graph.neo4j_client import neo4j_client
+
+        rows = await neo4j_client.execute_read(
+            "MATCH (c:Company) WHERE c.ticker IS NOT NULL AND c.hq_city IS NOT NULL "
+            "RETURN c.ticker AS ticker, c.name AS name, c.hq_city AS hq_city, c.hq_state AS hq_state, "
+            "c.hq_quote AS hq_quote, c.hq_source_document_id AS hq_document_id, c.industry AS industry, "
+            "c.products AS products, c.markets AS markets, c.industry_source_document_id AS industry_document_id, "
+            "c.profile AS profile, c.profile_source_document_id AS profile_document_id")
+        if rows:
+            return {r["ticker"]: r for r in rows}
+    except Exception as e:  # graph down or not connected: use the file the graph was built from
+        logger.info("company_attributes_from_file", reason=str(e)[:80])
+    data = json.loads(_ATTRIBUTES.read_text(encoding="utf-8"))
+    out = {}
+    for ticker, a in data.items():
+        hq, biz, prof = a.get("hq") or {}, a.get("business") or {}, a.get("profile") or {}
+        out[ticker] = {
+            "ticker": ticker, "name": a.get("name", ticker), "hq_city": hq.get("city"), "hq_state": hq.get("state"),
+            "hq_quote": hq.get("quote"), "hq_document_id": hq.get("source_document_id"),
+            "industry": biz.get("industry"), "products": biz.get("products") or [], "markets": biz.get("markets") or [],
+            "industry_document_id": biz.get("source_document_id"), "profile": prof.get("profile"),
+            "profile_document_id": prof.get("document_id"),
+        }
+    return out
+
+
+async def person_companies(person: str) -> set[str]:
+    """Tickers where a person with this name currently holds a leadership role (graph)."""
+    from app.graph.neo4j_client import neo4j_client
+
+    rows = await neo4j_client.execute_read(
+        "MATCH (c:Company)-[r:HAS_CEO|HAS_EXECUTIVE|BOARD_MEMBER]->(p:Person) "
+        f"WHERE {_name_conditions('p', person)} AND r.valid_to IS NULL AND c.ticker IS NOT NULL "
+        "RETURN DISTINCT c.ticker AS ticker")
+    return {r["ticker"] for r in rows}
+
+
+def _attribute_text(a: dict) -> str:
+    parts = [a.get("name") or "", a.get("industry") or ""]
+    if a.get("products"):
+        parts.append("Products: " + ", ".join(a["products"]))
+    if a.get("markets"):
+        parts.append("Markets: " + ", ".join(a["markets"]))
+    parts.append(a.get("profile") or "")
+    return ". ".join(p for p in parts if p)
+
+
+async def _filing_passages(description: str) -> List[Tuple[str, str]]:
+    """(document_id, passage) — the whole-index top hits for a description."""
+    if chroma_client._client is None:  # noqa: SLF001 — connect lazily outside the API lifespan
+        chroma_client.connect()
+    embedding = (await get_embedder().embed([settings.embed_query_prefix + description]))[0]
+    hits = chroma_client.get_or_create_collection().query(
+        query_embeddings=[embedding], n_results=PASSAGES_PER_DESCRIPTION, include=["documents", "metadatas"])
+    return [(m.get("document_id", ""), d) for d, m in zip(hits["documents"][0], hits["metadatas"][0])]
+
+
+async def description_scores(
+    descriptors: List[str], companies: Dict[str, dict], score_fn: Optional[ScoreFn] = None,
+    passages_fn: Optional[Callable[[str], Awaitable[List[Tuple[str, str]]]]] = None,
+) -> Tuple[Dict[str, float], Dict[str, Tuple[str, str]]]:
+    """Per company: the weakest of its best evidence scores over all descriptions (all must hold),
+    and the evidence (document_id, text) behind its weakest description."""
+    score_fn = score_fn or rerank_scores
+    passages_fn = passages_fn or _filing_passages
+    tickers = list(companies)
+    per: Dict[str, List[Tuple[float, str, str]]] = {t: [] for t in tickers}
+    for description in descriptors:
+        query = f"The company {description}"
+        attr_texts = [_attribute_text(companies[t]) for t in tickers]
+        best = {t: (s, companies[t].get("profile_document_id") or "", attr_texts[i])
+                for i, (t, s) in enumerate(zip(tickers, await score_fn(query, attr_texts)))}
+        passages = await passages_fn(description)
+        if passages:
+            for (doc, text), s in zip(passages, await score_fn(query, [p for _, p in passages])):
+                m = re.match(r"DOC-([A-Z]+)-", doc)
+                t = m.group(1) if m else None
+                if t in best and s > best[t][0]:
+                    best[t] = (s, doc, text)
+        for t in tickers:
+            per[t].append(best[t])
+    scores = {t: min(v[0] for v in per[t]) if per[t] else 0.0 for t in tickers}
+    evidence = {t: (min(per[t])[1], min(per[t])[2]) for t in tickers if per[t]}
+    return scores, evidence
+
+
+def _quote(text: str, limit: int = 160) -> str:
+    text = re.sub(r"\s+", " ", text).strip()
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
+
+
+async def resolve_implicit_company(question: str, score_fn: Optional[ScoreFn] = None) -> Resolution:
+    """Which company an unnamed "the company" question is about — or why that can't be settled."""
     if not needs_resolution(question):
         return Resolution(triggered=False)
-    names = _names()
     try:
-        ranking = await corpus_vote(question)
-        pick = await _llm_pick(question)
-    except Exception as e:  # no index / model — leave the question as asked
+        constraints = await extract_constraints(question)
+        companies = await company_attributes()
+    except Exception as e:  # no model / no attributes — leave the question as asked
         logger.warning("company_resolution_failed", error=str(e))
         return Resolution(triggered=False)
 
-    in_corpus = {t for t, _ in ranking}
-    ticker = pick.ticker.strip().upper()
-    candidates = [names.get(t, t) for t, _ in ranking[:CANDIDATES_SHOWN]]
-    if ticker in names and ticker in in_corpus:
-        res = Resolution(True, ticker, names[ticker], candidates, pick.reason.strip())
+    names = {t: a.get("name") or t for t, a in companies.items()}
+    candidates = dict(companies)
+    stated: List[str] = []
+    if constraints.hq_city:
+        candidates = {t: a for t, a in candidates.items() if _same_place(a.get("hq_city"), constraints.hq_city)}
+        stated.append(f"headquartered in {constraints.hq_city}")
+    if constraints.hq_state:
+        candidates = {t: a for t, a in candidates.items() if _same_place(a.get("hq_state"), constraints.hq_state)}
+        stated.append(f"headquartered in {constraints.hq_state}")
+    if constraints.person:
+        try:
+            held = await person_companies(constraints.person)
+            candidates = {t: a for t, a in candidates.items() if t in held}
+            stated.append(f"where {constraints.person} works")
+        except Exception as e:
+            logger.warning("company_resolution_person_lookup_failed", error=str(e)[:120])
+
+    res: Resolution
+    if not candidates:
+        res = Resolution(True, kind="none", reason="no indexed company is " + " and ".join(stated))
+    elif constraints.descriptors and len(candidates) > 1 and (score_fn or reranker_enabled()):
+        scores, evidence = await description_scores(constraints.descriptors, candidates, score_fn)
+        ranked = sorted(candidates, key=lambda t: scores[t], reverse=True)
+        matched = [t for t in ranked if scores[t] >= MIN_MATCH]
+        clear = len(matched) == 1 or (len(matched) > 1 and scores[matched[0]] - scores[matched[1]] >= MIN_LEAD)
+        if matched and clear:
+            t = matched[0]
+            doc, text = evidence[t]
+            res = Resolution(True, t, names[t], [names[x] for x in matched[:CANDIDATES_SHOWN]],
+                             f"its filings match \"{'; '.join(constraints.descriptors)}\" — {doc}: \"{_quote(text)}\"",
+                             kind="resolved")
+        else:
+            shown = matched or ranked
+            res = Resolution(True, candidates=[names[x] for x in shown[:CANDIDATES_SHOWN]], kind="ambiguous",
+                             reason=f"{len(matched) or 'no'} indexed companies clearly match "
+                                    f"\"{'; '.join(constraints.descriptors)}\"")
+        logger.info("company_resolution_scores", scores={t: round(s, 3) for t, s in scores.items()})
+    elif len(candidates) == 1:
+        t, a = next(iter(candidates.items()))
+        where = (f"its 10-K gives its principal executive offices as {a.get('hq_city')}, {a.get('hq_state')} "
+                 f"({a.get('hq_document_id')})" if constraints.hq_city or constraints.hq_state
+                 else "it is the only indexed company " + " and ".join(stated))
+        res = Resolution(True, t, names[t], [names[t]], where, kind="resolved")
     else:
-        why = ("the description fits several companies" if ticker not in names
-               else f"no filing text matching the question was found for {names[ticker]}")
-        res = Resolution(True, None, "", candidates, why)
-    logger.info("company_resolution", question=question[:80], ticker=res.ticker, vote=ranking[:5],
-                pick=pick.ticker, reason=res.reason[:120])
+        res = Resolution(True, candidates=[names[t] for t in list(candidates)[:CANDIDATES_SHOWN]], kind="ambiguous",
+                         reason="the question doesn't say enough to tell the indexed companies apart"
+                         + (f" ({len(candidates)} are {' and '.join(stated)})" if stated else ""))
+    logger.info("company_resolution", question=question[:80], constraints=constraints.model_dump(),
+                ticker=res.ticker, kind=res.kind, candidates=res.candidates, reason=res.reason[:160])
     return res
 
 
@@ -170,9 +313,12 @@ def rewrite_question(question: str, res: Resolution) -> str:
 
 
 def clarification_answer(res: Resolution) -> str:
-    """Final answer when the company can't be determined."""
+    """Final answer when the company can't be determined from the data."""
+    if res.kind == "none":
+        return (f"This question doesn't name a company, and {res.reason} among the indexed filings. "
+                "Please check the description or ask again with the company's name.")
     options = ", ".join(res.candidates) if res.candidates else "any of the indexed companies"
     return (
-        "This question doesn't name a company, and the filings don't point clearly to one — "
-        f"it could be about {options}. Please ask again with the company's name."
+        "This question doesn't name a company, and more than one indexed company fits it — "
+        f"it could be about {options}. Which company do you mean?"
     )
