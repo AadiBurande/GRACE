@@ -1,0 +1,182 @@
+2026-10-03 02:14:27 [info     ] neo4j_connecting               uri=bolt://localhost:7687 user=neo4j
+2026-10-03 02:14:27 [info     ] neo4j_connected                uri=bolt://localhost:7687
+2026-10-03 02:14:27 [info     ] schema_fetched                 connection_patterns=22 node_labels=6 relationship_types=13
+2026-10-03 02:14:27 [info     ] neo4j_disconnected
+2026-10-03 02:14:29 [info     ] role_by_embedding              accepted=False best=- margin=0.091 question='Who leads Qualcomm, and which customers each made up 10% or more of its fiscal 2' similarity=0.423
+20261002T191215Z_evaluation_phase3-before {
+ "as_run": {
+  "n": 50,
+  "D": 0.8,
+  "A": 0.73,
+  "paths": {
+   "grace": 50,
+   "baseline": 0,
+   "baseline_fallback": 0
+  }
+ },
+ "plain": {
+  "questions": 11,
+  "grace_on_them": 0.955,
+  "baseline_on_them": 0.955,
+  "D_overall_with_variant": 0.8,
+  "baseline_better": [
+   "EV-22"
+  ],
+  "grace_better": [
+   "EV-24"
+  ]
+ },
+ "low_conf": {
+  "questions": 6,
+  "grace_on_them": 0.5,
+  "baseline_on_them": 0.5,
+  "D_overall_with_variant": 0.8,
+  "baseline_better": [
+   "EV-38"
+  ],
+  "grace_better": [
+   "EV-17",
+   "EV-24"
+  ]
+ },
+ "unverified": {
+  "questions": 2,
+  "grace_on_them": 0.0,
+  "baseline_on_them": 0.5,
+  "D_overall_with_variant": 0.82,
+  "baseline_better": [
+   "EV-38"
+  ],
+  "grace_better": []
+ }
+}
+2026-10-03 02:14:29 [info     ] role_by_embedding              accepted=True best=cfo margin=0.076 question="Who runs Qualcomm's finances?" similarity=0.544
+2026-10-03 02:14:30 [info     ] role_by_embedding              accepted=False best=ceo margin=0.008 question='Who ran Intel on an interim basis in early 2025?' similarity=0.327
+20261002T193355Z_heldout_phase3-before {
+ "as_run": {
+  "n": 25,
+  "D": 0.86,
+  "A": 0.76,
+  "paths": {
+   "grace": 25,
+   "baseline": 0,
+   "baseline_fallback": 0
+  }
+ },
+ "plain": {
+  "questions": 8,
+  "grace_on_them": 1.0,
+  "baseline_on_them": 0.75,
+  "D_overall_with_variant": 0.78,
+  "baseline_better": [],
+  "grace_better": [
+   "HO-08",
+   "HO-09",
+   "HO-10",
+   "HO-11"
+  ]
+ },
+ "low_conf": {
+  "questions": 5,
+  "grace_on_them": 0.8,
+  "baseline_on_them": 0.6,
+  "D_overall_with_variant": 0.82,
+  "baseline_better": [
+   "HO-03"
+  ],
+  "grace_better": [
+   "HO-01",
+   "HO-08",
+   "HO-18"
+  ]
+ },
+ "unverified": {
+  "questions": 1,
+  "grace_on_them": 0.0,
+  "baseline_on_them": 1.0,
+  "D_overall_with_variant": 0.9,
+  "baseline_better": [
+   "HO-03"
+  ],
+  "grace_better": []
+ }
+}
+20261002T200231Z_evaluation_phase3-after {
+ "as_run": {
+  "n": 50,
+  "D": 0.83,
+  "A": 0.76,
+  "paths": {
+   "grace": 46,
+   "baseline": 0,
+   "baseline_fallback": 4
+  }
+ },
+ "plain": {
+  "questions": 11,
+  "grace_on_them": 0.955,
+  "baseline_on_them": 0.909,
+  "D_overall_with_variant": 0.82,
+  "baseline_better": [],
+  "grace_better": [
+   "EV-22"
+  ]
+ },
+ "low_conf": {
+  "questions": 5,
+  "grace_on_them": 0.9,
+  "baseline_on_them": 0.7,
+  "D_overall_with_variant": 0.81,
+  "baseline_better": [],
+  "grace_better": [
+   "EV-17",
+   "EV-22"
+  ]
+ },
+ "unverified": {
+  "questions": 4,
+  "grace_on_them": 0.75,
+  "baseline_on_them": 0.75,
+  "D_overall_with_variant": 0.83,
+  "baseline_better": [],
+  "grace_better": []
+ }
+}
+20261002T202615Z_heldout_phase3-after {
+ "as_run": {
+  "n": 25,
+  "D": 0.92,
+  "A": 0.74,
+  "paths": {
+   "grace": 25,
+   "baseline": 0,
+   "baseline_fallback": 0
+  }
+ },
+ "plain": {
+  "questions": 8,
+  "grace_on_them": 1.0,
+  "baseline_on_them": 0.812,
+  "D_overall_with_variant": 0.86,
+  "baseline_better": [],
+  "grace_better": [
+   "HO-08",
+   "HO-09",
+   "HO-21"
+  ]
+ },
+ "low_conf": {
+  "questions": 3,
+  "grace_on_them": 1.0,
+  "baseline_on_them": 0.667,
+  "D_overall_with_variant": 0.88,
+  "baseline_better": [],
+  "grace_better": [
+   "HO-08",
+   "HO-09"
+  ]
+ },
+ "unverified": {
+  "questions": 0
+ }
+}

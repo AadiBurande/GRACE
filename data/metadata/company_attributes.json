@@ -1,0 +1,421 @@
+{
+ "AMAT": {
+  "name": "Applied Materials",
+  "hq": {
+   "city": "Santa Clara",
+   "state": "California",
+   "zip": "95052",
+   "quote": "S. Employer Identification No.) 3050 Bowers Avenue , P.O. Box 58039 , Santa Clara , California 95052-8039 (Address of principal executive offices)",
+   "source_document_id": "DOC-AMAT-10-K-2025",
+   "source_chunk_id": "CH-f09933ea"
+  },
+  "business": {
+   "products": [
+    "equipment used to fabricate semiconductor chips",
+    "materials engineering",
+    "process control",
+    "advanced packaging",
+    "patterning systems and technologies",
+    "transistor and interconnect products and technologies",
+    "process control systems",
+    "advanced packaging systems"
+   ],
+   "markets": [
+    "foundry, logic and other",
+    "dynamic random access memory (DRAM)",
+    "flash memory (NAND)"
+   ],
+   "source_document_id": "DOC-AMAT-10-K-2025",
+   "source_chunk_ids": [
+    "CH-c02c4a21",
+    "CH-c84495a8",
+    "CH-a4341b3c",
+    "CH-4f978d6a"
+   ],
+   "industry": "semiconductor industry",
+   "industry_quote": "We are exposed to various factors that impact the industries in which we operate, including factors specific to the semiconductor industry."
+  },
+  "profile": {
+   "name": "Applied Materials",
+   "document_id": "DOC-AMAT-10-K-2025",
+   "profile": "Applied Materials offers a range of products and technologies addressing key steps in semiconductor manufacturing, including patterning, transistor and interconnect fabrication, process control, and advanced packaging, to improve device power, performance, yield, and costs. These solutions are provided to customers in the foundry, logic, DRAM, and flash memory markets."
+  }
+ },
+ "AMD": {
+  "name": "Advanced Micro Devices",
+  "hq": {
+   "city": "Santa Clara",
+   "state": "California",
+   "zip": "95054",
+   "quote": "orporation or organization) (I.R.S. Employer Identification No.) 2485 Augustine Drive Santa Clara , California 95054 (Address of principal executive offices)",
+   "source_document_id": "DOC-AMD-10-K-2026",
+   "source_chunk_id": "CH-c910cdf0"
+  },
+  "business": {
+   "products": [
+    "Artificial Intelligence (AI) Accelerators",
+    "microprocessors (CPUs)",
+    "graphics processing units (GPUs)",
+    "accelerated processing units (APUs)",
+    "chipsets",
+    "data center and professional GPUs",
+    "embedded processors",
+    "semi-custom System-on-Chip (SoC) products",
+    "microprocessor and SoC development services and technology",
+    "data processing units (DPUs)",
+    "Field Programmable Gate Arrays (FPGAs)",
+    "System on Modules (SOMs)"
+   ],
+   "markets": [
+    "aerospace and defense",
+    "automotive",
+    "industrial",
+    "vision and healthcare",
+    "communications infrastructure",
+    "test and measurement",
+    "emulation and prototyping",
+    "audio, video and broadcasting"
+   ],
+   "source_document_id": "DOC-AMD-10-K-2026",
+   "source_chunk_ids": [
+    "CH-a4a9df8e",
+    "CH-ff24d1ca",
+    "CH-dbe4b09e",
+    "CH-b635755d",
+    "CH-5904f2b0"
+   ],
+   "industry": "global semiconductor company",
+   "industry_quote": "is a global semiconductor company."
+  },
+  "profile": {
+   "name": "Advanced Micro Devices",
+   "document_id": "DOC-AMD-10-K-2026",
+   "profile": "Advanced Micro Devices (AMD) develops high-performance and AI computing technologies, including AI-optimized CPUs, GPUs, and DPUs, and offers them through various product portfolios for data centers and embedded systems. These products serve markets such as cloud and AI infrastructure, embedded systems, AI PCs, gaming, aerospace and defense, automotive, industrial, and data center applications."
+  }
+ },
+ "AVGO": {
+  "name": "Broadcom Inc.",
+  "hq": {
+   "city": "Palo Alto",
+   "state": "California",
+   "zip": "94304",
+   "quote": "617337 (State or Other Jurisdiction of Incorporation or Organization) Palo Alto, CA 94304 (Address of principal executive offices)",
+   "source_document_id": "DOC-AVGO-10-K-2025",
+   "source_chunk_id": "CH-5d20e5d3"
+  },
+  "business": {
+   "products": [
+    "complex digital and mixed signal devices",
+    "network interface cards",
+    "switches",
+    "subsystems",
+    "racks",
+    "infrastructure software solutions"
+   ],
+   "markets": [
+    "servers",
+    "networking and connectivity equipment",
+    "storage systems",
+    "home connectivity devices",
+    "set-top boxes",
+    "broadband access",
+    "telecommunication equipment",
+    "wireless devices"
+   ],
+   "source_document_id": "DOC-AVGO-10-K-2025",
+   "source_chunk_ids": [
+    "CH-1ec1570b",
+    "CH-1c4de543",
+    "CH-9926bb8e",
+    "CH-67a3cd87",
+    "CH-ae03913d"
+   ],
+   "industry": "semiconductor and semiconductor-based solutions",
+   "industry_quote": "Our semiconductor and semiconductor-based solutions include a broad portfolio of complex digital and mixed signal devices based on silicon wafers with complementary metal oxide semiconductor transistors, III-V based devices, network interface cards and other modules, switches, subsystems and, in some cases, racks."
+  },
+  "profile": {
+   "name": "Broadcom Inc.",
+   "document_id": "DOC-AVGO-10-K-2025",
+   "profile": "Broadcom Inc. offers mission-critical fiber channel storage area networking products and related software, as well as a broad range of semiconductor and infrastructure software solutions, serving leading business and government customers through a comprehensive suite of innovative technology products."
+  }
+ },
+ "INTC": {
+  "name": "Intel Corporation",
+  "hq": {
+   "city": "Santa Clara",
+   "state": "California",
+   "zip": "95054",
+   "quote": "(I.R.S. Employer Identification No.) 2200 Mission College Boulevard, Santa Clara, California 95054-1549 (Address of principal executive offices)",
+   "source_document_id": "DOC-INTC-10-K-2026",
+   "source_chunk_id": "CH-8e325114"
+  },
+  "business": {
+   "products": [
+    "CPUs",
+    "platforms and processors"
+   ],
+   "markets": [
+    "commercial markets",
+    "retail",
+    "industrial robotics",
+    "AI ecosystems at the edge",
+    "education",
+    "healthcare",
+    "finance",
+    "government"
+   ],
+   "source_document_id": "DOC-INTC-10-K-2026",
+   "source_chunk_ids": [
+    "CH-98b820b6",
+    "CH-429a953a",
+    "CH-c8bcd96a",
+    "CH-49ac63f2",
+    "CH-ed8db003"
+   ],
+   "industry": "semiconductor solutions",
+   "industry_quote": "Customers We design, market, sell and service CPUs and other semiconductor solutions substantially through our Intel Products business that are manufactured by our Intel Foundry business and other suppliers and are incorporated in computing and related end products and services, and utilized globally by consumers, enterprises, governments and educational organizations."
+  },
+  "profile": {
+   "name": "Intel Corporation",
+   "document_id": "DOC-INTC-10-K-2026",
+   "profile": "Intel Corporation designs, develops, markets, sells, supports, and services CPUs and related products, including the Intel Core Ultra, Intel Core, and Intel Xeon processor families, primarily for the PC and edge device markets, serving both consumer and commercial enterprises across various industries."
+  }
+ },
+ "KLAC": {
+  "name": "KLA Corporation",
+  "hq": {
+   "city": "Milpitas",
+   "state": "California",
+   "zip": "95035",
+   "quote": "anization) (I.R.S. Employer Identification No.) One Technology Drive, Milpitas, California 95035 (Address of principal executive offices)",
+   "source_document_id": "DOC-KLAC-10-K-2026",
+   "source_chunk_id": "CH-cce4b08b"
+  },
+  "business": {
+   "products": [
+    "software products",
+    "etching process tools"
+   ],
+   "markets": [
+    "chemical/materials manufacturers",
+    "electronic device manufacturers"
+   ],
+   "source_document_id": "DOC-KLAC-10-K-2026",
+   "source_chunk_ids": [
+    "CH-4a013a4e",
+    "CH-005b8441",
+    "CH-0e2ce367",
+    "CH-f9ec590e",
+    "CH-a1f8bbe6"
+   ],
+   "industry": "semiconductor capital equipment industry",
+   "industry_quote": "KLA was formed as KLA-Tencor Corporation in April 1997 through the merger of KLA Instruments Corporation and Tencor Instruments, two long-time leaders in the semiconductor capital equipment industry that began operations in 1975 and 1976, respectively."
+  },
+  "profile": {
+   "name": "KLA Corporation",
+   "document_id": "DOC-KLAC-10-K-2026",
+   "profile": "KLA Corporation provides advanced products, including inspection, metrology, and software solutions, to help customers achieve high yields and reduce costs in semiconductor and related manufacturing processes. The company serves the semiconductor industry through its three reportable segments: Semiconductor Process Control, Specialty Semiconductor Process, and PCB and Component Inspection."
+  }
+ },
+ "LRCX": {
+  "name": "Lam Research",
+  "hq": {
+   "city": "Fremont",
+   "state": "California",
+   "zip": "94538",
+   "quote": "nization) (I.R.S. Employer Identification No.) 4650 Cushing Parkway , Fremont , California 94538 (Address of principal executive offices)",
+   "source_document_id": "DOC-LRCX-10-K-2026",
+   "source_chunk_id": "CH-0beeea42"
+  },
+  "business": {
+   "products": [
+    "wafer fabrication equipment",
+    "services"
+   ],
+   "markets": [
+    "semiconductor memory",
+    "foundry",
+    "integrated device manufacturers"
+   ],
+   "source_document_id": "DOC-LRCX-10-K-2026",
+   "source_chunk_ids": [
+    "CH-52410119",
+    "CH-64618c35",
+    "CH-d0d30d94",
+    "CH-00b85ba3",
+    "CH-7490d282"
+   ],
+   "industry": "semiconductor industry",
+   "industry_quote": "We are a global supplier of innovative wafer fabrication equipment and services to the semiconductor industry."
+  },
+  "profile": {
+   "name": "Lam Research",
+   "document_id": "DOC-LRCX-10-K-2026",
+   "profile": "Lam Research is a global supplier of innovative wafer fabrication equipment and services to the semiconductor industry, serving primary markets including memory, foundry, and logic/integrated device manufacturing. Its products and services enable the production of smaller and better-performing devices used in various electronic products."
+  }
+ },
+ "MU": {
+  "name": "Micron Technology",
+  "hq": {
+   "city": "Boise",
+   "state": "Idaho",
+   "zip": "83716",
+   "quote": "organization) (IRS Employer Identification No.) 8000 S. Federal Way , Boise , Idaho 83716 -9632 (Address of principal executive offices)",
+   "source_document_id": "DOC-MU-10-K-2025",
+   "source_chunk_id": "CH-8bb4cc01"
+  },
+  "business": {
+   "products": [
+    "high-performance DRAM",
+    "NAND",
+    "NOR memory and storage products"
+   ],
+   "markets": [
+    "data center",
+    "intelligent edge",
+    "client and mobile user experience"
+   ],
+   "source_document_id": "DOC-MU-10-K-2025",
+   "source_chunk_ids": [
+    "CH-e5176b7b",
+    "CH-5e92d81b",
+    "CH-ec6aab33",
+    "CH-1d9cf889",
+    "CH-a79cbbe1"
+   ],
+   "industry": "innovative memory and storage solutions",
+   "industry_quote": "Significant Accounting Policies Basis of Presentation We are an industry leader in innovative memory and storage solutions transforming how the world uses information to enrich life for all ."
+  },
+  "profile": {
+   "name": "Micron Technology",
+   "document_id": "DOC-MU-10-K-2025",
+   "profile": "Micron Technology produces and sells memory and storage products through its Micron® and Crucial® brands, serving the data center, intelligent edge, and client and mobile user experience markets. These products include advanced memory technologies with improved performance characteristics and increased density, developed through significant R&D investments and manufacturing innovations."
+  }
+ },
+ "NVDA": {
+  "name": "NVIDIA Corporation",
+  "hq": {
+   "city": "Santa Clara",
+   "state": "California",
+   "zip": "95051",
+   "quote": "tion or organization) Identification No.) 2788 San Tomas Expressway , Santa Clara , California 95051 (Address of principal executive offices)",
+   "source_document_id": "DOC-NVDA-10-K-2026",
+   "source_chunk_id": "CH-4965af12"
+  },
+  "business": {
+   "products": [
+    "AI solutions and software",
+    "Automotive platforms",
+    "autonomous and electric vehicle solutions",
+    "GeForce GPUs",
+    "Quadro/NVIDIA RTX GPUs"
+   ],
+   "markets": [
+    "Data Center",
+    "Gaming",
+    "Professional Visualization",
+    "Automotive"
+   ],
+   "source_document_id": "DOC-NVDA-10-K-2026",
+   "source_chunk_ids": [
+    "CH-09e1df73",
+    "CH-77d4e0b7",
+    "CH-d20593b5",
+    "CH-006d228d",
+    "CH-e87048d6"
+   ],
+   "industry": "data center scale AI infrastructure company",
+   "industry_quote": "NVIDIA is now a data center scale AI infrastructure company reshaping all industries."
+  },
+  "profile": {
+   "name": "NVIDIA Corporation",
+   "document_id": "DOC-NVDA-10-K-2026",
+   "profile": "NVIDIA Corporation develops and sells platforms for scientific computing, AI, data science, autonomous vehicles, robotics, and digital twins, as well as GPUs for gaming and enterprise workstations. These platforms serve the Data Center, Gaming, Professional Visualization, and Automotive markets, providing accelerated computing solutions for a variety of applications."
+  }
+ },
+ "QCOM": {
+  "name": "Qualcomm Incorporated",
+  "hq": {
+   "city": "San Diego",
+   "state": "California",
+   "zip": "92121",
+   "quote": "ganization) (I.R.S. Employer Identification No.) 5775 Morehouse Dr. , San Diego , California 92121-1714 (Address of principal executive offices)",
+   "source_document_id": "DOC-QCOM-10-K-2025",
+   "source_chunk_id": "CH-f98603ef"
+  },
+  "business": {
+   "products": [
+    "integrated circuit platforms",
+    "system software",
+    "advanced connectivity",
+    "high-performance, low-power computing technologies"
+   ],
+   "markets": [
+    "mobile devices",
+    "automotive systems",
+    "IoT including consumer electronic devices",
+    "industrial devices",
+    "edge networking products"
+   ],
+   "source_document_id": "DOC-QCOM-10-K-2025",
+   "source_chunk_ids": [
+    "CH-4bb19c5b",
+    "CH-42efa3c5",
+    "CH-2795f006",
+    "CH-36b6605c",
+    "CH-0f7adc8c"
+   ],
+   "industry": "mobile technology platform",
+   "industry_quote": "Industry Trends As the largest technology platform in the world, mobile has transformed the way we connect, compute and communicate."
+  },
+  "profile": {
+   "name": "Qualcomm Incorporated",
+   "document_id": "DOC-QCOM-10-K-2025",
+   "profile": "Qualcomm Incorporated primarily develops and supplies integrated circuit platforms and system software for mobile devices, automotive systems, and IoT devices through its QCT segment, while also licensing its intellectual property portfolio through QTL to support the manufacture and sale of wireless products. The company serves the mobile, automotive, and IoT markets, as well as makes strategic investments through its QSI segment."
+  }
+ },
+ "TXN": {
+  "name": "Texas Instruments",
+  "hq": {
+   "city": "Dallas",
+   "state": "Texas",
+   "zip": "75243",
+   "quote": "orporation) (I.R.S. Employer Identification No.) 12500 TI Boulevard , Dallas , Texas 75243 (Address of principal executive offices)",
+   "source_document_id": "DOC-TXN-10-K-2026",
+   "source_chunk_id": "CH-98bf72ff"
+  },
+  "business": {
+   "products": [
+    "Semiconductors",
+    "Analog semiconductors",
+    "Embedded processors",
+    "Transistors"
+   ],
+   "markets": [
+    "Industrial automation",
+    "Aerospace & defense",
+    "Energy infrastructure",
+    "Building automation",
+    "Medical & healthcare",
+    "Test & measurement",
+    "Other industrial equipment",
+    "Appliances"
+   ],
+   "source_document_id": "DOC-TXN-10-K-2026",
+   "source_chunk_ids": [
+    "CH-4359c561",
+    "CH-98cc1a76",
+    "CH-8e7a23a1",
+    "CH-a7297015",
+    "CH-c7183ad2"
+   ],
+   "industry": "Industrial automation",
+   "industry_quote": "Market Sector Industrial Industrial automation (33% of TI revenue) Aerospace & defense Energy infrastructure Building automation Medical & healthcare Test & measurement Other industrial equipment Appliances Power delivery Robotics Automotive Infotainment & cluster (33% of TI revenue) Advanced driver assistance systems (ADAS) Body electronics & lighting Hybrid, electric & powertrain systems Chassis"
+  },
+  "profile": {
+   "name": "Texas Instruments",
+   "document_id": "DOC-TXN-10-K-2026",
+   "profile": "Texas Instruments manufactures a wide range of analog and embedded processing semiconductors, serving diverse markets including industrial, automotive, consumer, and medical. Their main products include semiconductors and related technologies, which they develop and sell globally."
+  }
+ }
+}
