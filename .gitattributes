@@ -1,0 +1,2 @@
+# Frozen evaluation files: stored byte-for-byte (no line-ending conversion) so their SHA-256 stays stable
+backend/eval/heldout_v3.jsonl -text
