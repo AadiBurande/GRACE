@@ -13,7 +13,7 @@ from typing import Any
 
 from app.config.settings import settings
 from app.ingestion.chunker import Chunk
-from app.llm.provider import get_llm_provider
+from app.llm.provider import get_embedder
 from app.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -36,7 +36,7 @@ async def embed_chunks(
     Returns:
         List of (chunk, embedding) tuples
     """
-    llm = get_llm_provider()
+    llm = get_embedder()
     results: list[tuple[Chunk, list[float]]] = []
 
     logger.info(
@@ -51,7 +51,7 @@ async def embed_chunks(
 
     for batch_start in range(0, len(child_chunks), batch_size):
         batch = child_chunks[batch_start: batch_start + batch_size]
-        texts = [settings.embedding_document_prefix + c.text for c in batch]
+        texts = [settings.embed_document_prefix + c.text for c in batch]
 
         try:
             embeddings = await llm.embed(texts)

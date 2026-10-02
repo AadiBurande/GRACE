@@ -117,6 +117,7 @@ class TestQueryExpansion:
     def env(self, monkeypatch):
         coll, llm = _Collection(), _LLM()
         monkeypatch.setattr(vs, "get_llm_provider", lambda: llm)
+        monkeypatch.setattr(vs, "get_embedder", lambda: llm)
         monkeypatch.setattr(vs.chroma_client, "get_or_create_collection", lambda *a, **k: coll)
         monkeypatch.setattr(vs.settings, "retrieval_section_boost", False)
         monkeypatch.setattr(vs.settings, "retrieval_query_expansion", True)

@@ -1,0 +1,52 @@
+{
+ "llm": {
+  "provider": "ollama",
+  "model": "qwen3.5:9b",
+  "num_ctx": 8192,
+  "reason": "configured",
+  "family": "qwen35",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "capabilities": [
+   "completion",
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "think": false,
+  "options": "model defaults"
+ },
+ "vision": {
+  "provider": "ollama",
+  "model": "qwen2.5vl:3b",
+  "num_ctx": 8192,
+  "reason": "configured",
+  "family": "qwen25vl",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "capabilities": [
+   "completion",
+   "vision"
+  ]
+ },
+ "embed": {
+  "provider": "ollama",
+  "model": "nomic-embed-text",
+  "reason": "configured",
+  "family": "nomic-bert",
+  "parameter_size": "137M",
+  "quantization": "F16",
+  "format": "gguf",
+  "capabilities": [
+   "embedding"
+  ],
+  "collection": "graphrag_chunks_v2",
+  "query_prefix": "search_query: ",
+  "document_prefix": "search_document: "
+ },
+ "rerank": {
+  "provider": "none"
+ }
+}

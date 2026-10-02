@@ -13,8 +13,9 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List
 
 from app.config.settings import settings
-from app.llm.provider import get_llm_provider
+from app.llm.provider import get_embedder, get_llm_provider
 from app.vector.chroma_client import chroma_client
+from app.vector.reranker import rerank_scores, reranker_enabled
 
 TOP_K = 8
 CONTEXT_CHARS = 700  # per chunk; 8 × 700 chars fits the 4096-token window with room to answer
@@ -36,15 +37,21 @@ class BaselineResult:
 async def answer_baseline(question: str, top_k: int = TOP_K) -> BaselineResult:
     started = time.time()
     llm = get_llm_provider()
-    embedding = (await llm.embed([settings.embedding_query_prefix + question]))[0]
+    embedding = (await get_embedder().embed([settings.embed_query_prefix + question]))[0]
 
     if chroma_client._client is None:  # noqa: SLF001 — connect lazily outside the API lifespan
         chroma_client.connect()
     collection = chroma_client.get_or_create_collection()
-    res = collection.query(query_embeddings=[embedding], n_results=top_k,
+    # With a reranker, over-fetch and let the cross-encoder pick the top_k (same stack as GRACE)
+    n_results = settings.rerank_candidates if reranker_enabled() else top_k
+    res = collection.query(query_embeddings=[embedding], n_results=n_results,
                            include=["documents", "metadatas"])
     docs = res.get("documents", [[]])[0]
     metas = res.get("metadatas", [[]])[0]
+    if reranker_enabled() and docs:
+        scores = await rerank_scores(question, docs)
+        order = sorted(range(len(docs)), key=lambda i: scores[i], reverse=True)[:top_k]
+        docs, metas = [docs[i] for i in order], [metas[i] for i in order]
 
     context = "\n\n".join(
         f"[{i + 1}] {m.get('document_id', '')} | {m.get('section', '')}\n{d[:CONTEXT_CHARS]}"

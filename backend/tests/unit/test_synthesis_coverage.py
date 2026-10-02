@@ -121,7 +121,7 @@ class TestCoverage:
 
 class TestPromptBudget:
     def test_fit_to_context_keeps_highest_similarity_items(self, monkeypatch):
-        monkeypatch.setattr(synthesis.settings, "ollama_num_ctx", 1200)
+        monkeypatch.setattr(synthesis.settings, "llm_num_ctx", 1200)
         items = [
             EvidenceItem(evidence_id=f"E{i}", text="x" * 500, similarity=0.5 + i / 100) for i in range(1, 11)
         ]

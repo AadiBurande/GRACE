@@ -1,0 +1,23 @@
+{
+ "cpu_fp32": {
+  "seconds_per_query": 11.99,
+  "same_top8_as_cpu_fp32": "6/6"
+ },
+ "cpu_bf16": {
+  "seconds_per_query": 6.93,
+  "same_top8_as_cpu_fp32": "6/6"
+ },
+ "gpu_q8_llama_server": {
+  "seconds_per_query": 0.39,
+  "same_top8_as_cpu_fp32": "6/6",
+  "vram_mb": 725,
+  "model_file": "gpustack/bge-reranker-v2-m3-GGUF/bge-reranker-v2-m3-Q8_0.gguf"
+ },
+ "setup": {
+  "questions": 6,
+  "candidates": 20,
+  "index": "graphrag_chunks_v2",
+  "cpu": "8 torch threads",
+  "max_length_cpu": 512
+ }
+}

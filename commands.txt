@@ -98,7 +98,7 @@ poetry run python ../scripts/run_query.py --debug "Who is AMD's CEO?"   # print 
 6. TESTS
 --------
 cd backend
-poetry run pytest tests/unit -q                 # ~320 unit tests, a few seconds
+poetry run pytest tests/unit -q                 # ~380 unit tests, a few seconds
 poetry run pytest tests/integration -q          # needs Neo4j running (skips if down)
 poetry run pytest -q                            # everything
 
@@ -118,6 +118,19 @@ poetry run python ../scripts/run_evaluation.py --modes D --categories temporal m
 poetry run python ../scripts/run_evaluation.py --modes D --no-ragas             # skip RAGAS (faster)
 poetry run python ../scripts/run_evaluation.py --resume eval/results/<run>_evaluation   # continue a stopped run
 poetry run python ../scripts/run_evaluation.py --set heldout --modes A D        # 25 held-out questions (~30 min)
+
+# Model comparison (Phase 2): answer with each model, then grade all runs with ONE fixed judge
+$env:LLM_MODEL = "qwen3.5:4b"
+poetry run python ../scripts/run_evaluation.py --set probe --modes A D --no-judge --no-ragas --label qwen3.5-4b
+poetry run python ../scripts/run_evaluation.py --judge-only eval/results/<run> --judge-model qwen2.5:7b --set probe --no-ragas
+poetry run python ../scripts/compare_runs.py eval/results/<run_a> eval/results/<run_b>   # side-by-side tables
+poetry run python ../scripts/eval_vision.py --models qwen2.5vl:3b qwen3.5:4b      # chart readings vs filing tables
+poetry run python ../scripts/eval_retrieval.py                                    # embeddings x reranker hit rate
+poetry run python ../scripts/eval_retrieval.py --resume eval/results/<run>_retrieval   # continue it
+poetry run python ../scripts/bench_reranker.py --out eval/results/<run>_retrieval/reranker_speed.json  # CPU vs GPU reranker
+# Index for another embedding model (old indexes are kept):
+poetry run python ../scripts/reembed_collection.py --source graphrag_chunks_v2 --target graphrag_chunks_embgemma --model embeddinggemma --document-prefix "title: none | text: "
+# Phase 2 report: backend/eval/PHASE2_REPORT.md
 
 # Modes: A vector-only baseline | B no escalation | C no vision | D full system
 #        E no temporal graph    | F no schema-guided decomposition

@@ -13,7 +13,7 @@ import csv
 import json
 import time
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 from typing import Any, Dict, Iterable, List, Optional
 
 from app.agents.orchestrator import run_agent
@@ -29,17 +29,27 @@ from app.evaluation.metrics import (
     tool_selection_accuracy,
 )
 from app.evaluation.ragas_eval import ragas_scores
+from app.llm import stats as llm_stats
 from app.utils.logging import get_logger
 
 logger = get_logger(__name__)
 
 
-async def run_one(item: EvalItem, mode: Mode, with_ragas: bool = True) -> Dict[str, Any]:
-    """Run one question in one mode and score it."""
+PENDING = {"verdict": "pending", "score": None, "reason": "not judged yet"}
+
+
+async def run_one(item: EvalItem, mode: Mode, with_ragas: bool = True, with_judge: bool = True) -> Dict[str, Any]:
+    """Run one question in one mode and score it.
+
+    llm_stats (model calls, tokens, timings, JSON validity) cover answering
+    only — they are taken before the judge runs. with_judge=False leaves
+    grading to a later judge_records() pass (one judge model loaded once).
+    """
     record: Dict[str, Any] = {
         "id": item.id, "mode": mode.key, "mode_name": mode.name, "category": item.category,
         "difficulty": item.difficulty, "question": item.question,
     }
+    before = llm_stats.snapshot()
     started = time.time()
     try:
         if mode.baseline:
@@ -69,18 +79,39 @@ async def run_one(item: EvalItem, mode: Mode, with_ragas: bool = True) -> Dict[s
         answer, contexts, weak = "", [], {"weak_first_tool": 0, "recovered": 0, "sub_questions": 0}
         record.update({"status": "error", "error": str(e), "tools": []})
     record["latency_s"] = round(time.time() - started, 1)
+    record["llm_stats"] = llm_stats.diff(before, llm_stats.snapshot())
     record["answer"] = answer
     record["n_contexts"] = len(contexts)
+    record["contexts"] = [c[:1500] for c in contexts[:8]]
 
     record["key_term_recall"] = key_term_recall(answer, item.key_terms)
     record["tool_selection_accuracy"] = (
         None if mode.baseline else tool_selection_accuracy(record.get("tools", []), item.ideal_path)
     )
     record["escalation"] = weak
-    record["correctness"] = await answer_correctness(item.question, item.expected_answer, answer)
-    if with_ragas:
-        record["ragas"] = await ragas_scores(item.question, answer, contexts, item.expected_answer)
+    if with_judge:
+        record["correctness"] = await answer_correctness(item.question, item.expected_answer, answer)
+        if with_ragas:
+            record["ragas"] = await ragas_scores(item.question, answer, contexts, item.expected_answer)
+    else:
+        record["correctness"] = dict(PENDING)
     return record
+
+
+async def judge_records(records: List[Dict[str, Any]], items: Dict[str, EvalItem],
+                        with_ragas: bool = False, only_pending: bool = True) -> List[Dict[str, Any]]:
+    """Grade stored answers with the judge (separate pass, so one judge model serves every system)."""
+    for r in records:
+        if only_pending and (r.get("correctness") or {}).get("verdict") not in ("pending", None):
+            continue
+        item = items.get(r["id"])
+        if item is None:
+            continue
+        r["correctness"] = await answer_correctness(item.question, item.expected_answer, r.get("answer", ""))
+        if with_ragas:
+            r["ragas"] = await ragas_scores(item.question, r.get("answer", ""), r.get("contexts") or [],
+                                            item.expected_answer)
+    return records
 
 
 def load_records(path: Path) -> List[Dict[str, Any]]:
@@ -117,6 +148,8 @@ def summarize(records: List[Dict[str, Any]]) -> Dict[str, Any]:
             "escalation_catch_rate": rate(recovered, weak),
             "weak_first_tool_subquestions": weak,
             "avg_latency_s": _avg(r["latency_s"] for r in rows),
+            "median_latency_s": round(median(r["latency_s"] for r in rows), 1),
+            **_llm_summary(rows),
             "correctness_by_category": {
                 c: _avg(r["correctness"].get("score") for r in rows if r["category"] == c) for c in categories
             },
@@ -124,16 +157,34 @@ def summarize(records: List[Dict[str, Any]]) -> Dict[str, Any]:
     return summary
 
 
-def export(records: List[Dict[str, Any]], out_dir: Path) -> Dict[str, Any]:
+def _llm_summary(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Model-call totals over a mode's questions: valid-JSON rates, tokens/sec, calls per question."""
+    totals: Dict[str, float] = {}
+    for r in rows:
+        for k, v in (r.get("llm_stats") or {}).items():
+            totals[k] = totals.get(k, 0) + v
+    if not totals:
+        return {}
+    out = llm_stats.summarize(totals)
+    out["llm_calls_per_question"] = round(totals.get("generate_calls", 0) / len(rows), 1)
+    out["json_calls"] = totals.get("json_calls", 0)
+    out["json_failed"] = totals.get("json_failed", 0)
+    return out
+
+
+def export(records: List[Dict[str, Any]], out_dir: Path, model_config: Optional[Dict[str, Any]] = None,
+           resources: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Write evaluation_results.json/.csv plus the trace, escalation and provenance logs."""
     summary = summarize(records)
     (out_dir / "evaluation_results.json").write_text(
-        json.dumps({"summary": summary, "records": records}, indent=1, ensure_ascii=False, default=str),
+        json.dumps({"model_config": model_config, "resources": resources, "summary": summary,
+                    "records": records}, indent=1, ensure_ascii=False, default=str),
         encoding="utf-8",
     )
     columns = ["mode", "questions", "errors", "answer_correctness", "key_term_recall", "faithfulness",
                "answer_relevancy", "context_precision", "tool_selection_accuracy",
-               "escalation_catch_rate", "avg_latency_s"]
+               "escalation_catch_rate", "avg_latency_s", "median_latency_s", "json_valid_first_try_rate",
+               "json_valid_eventually_rate", "output_tokens_per_s", "llm_calls_per_question"]
     with (out_dir / "evaluation_results.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["key", *columns])
@@ -160,7 +211,8 @@ def export(records: List[Dict[str, Any]], out_dir: Path) -> Dict[str, Any]:
 def format_table(summary: Dict[str, Any]) -> str:
     cols = [("correct", "answer_correctness"), ("terms", "key_term_recall"), ("faith", "faithfulness"),
             ("relev", "answer_relevancy"), ("ctxP", "context_precision"), ("toolAcc", "tool_selection_accuracy"),
-            ("escCatch", "escalation_catch_rate"), ("lat_s", "avg_latency_s")]
+            ("escCatch", "escalation_catch_rate"), ("lat_s", "avg_latency_s"),
+            ("json1st", "json_valid_first_try_rate"), ("tok/s", "output_tokens_per_s")]
     head = f"{'mode':<48}" + "".join(f"{c:>9}" for c, _ in cols)
     lines = [head, "-" * len(head)]
     for key, s in summary.items():

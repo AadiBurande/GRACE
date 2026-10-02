@@ -71,6 +71,18 @@ ollama pull nomic-embed-text
 ollama pull qwen2.5vl:3b        # vision model for charts
 ```
 
+### Models (configurable per role)
+Every model GRACE uses is a role set in `.env` (see `.env.example`):
+
+| Role | Setting | Used for |
+|---|---|---|
+| LLM | `LLM_PROVIDER`, `LLM_MODEL`, `LLM_NUM_CTX` (8192), `LLM_THINK` | planning, routing, confidence scoring, Cypher, answers |
+| Vision | `VISION_PROVIDER`, `VISION_MODEL` | reading charts |
+| Embeddings | `EMBED_MODEL`, `EMBED_NUM_CTX` (2048), `EMBED_QUERY_PREFIX`, `EMBED_DOCUMENT_PREFIX` + `CHROMA_COLLECTION_NAME` | the vector index (change together, then `scripts/reembed_collection.py`) |
+| Reranker | `RERANK_PROVIDER` (`none`/`local`/`llamacpp`), `RERANK_MODEL` | reordering retrieval candidates (baseline and GRACE alike) |
+
+Providers: `ollama`, `llamacpp` (any OpenAI-compatible server, `*_BASE_URL`), `api` (`API_VENDOR` + `API_MODEL`, needs a key) and `auto` (default for LLM and vision): the API model if an API key is set and the API answers a health check, otherwise local Ollama — decided once per process so a run never mixes models. Embeddings never switch automatically (the index is tied to its model). Every evaluation run writes the exact models (name, quantisation, provider, context size) to `model_config.json` and refuses to resume with different ones. The model comparison behind the current choice is in `backend/eval/PHASE2_REPORT.md`.
+
 ### 3. Start Neo4j
 ```bash
 docker compose up -d neo4j     # browser: http://localhost:7474  (neo4j / graphrag_dev_2024)

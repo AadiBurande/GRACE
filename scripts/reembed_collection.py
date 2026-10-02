@@ -9,9 +9,16 @@ metadata — into a new collection (default: settings.chroma_collection_name,
 `graphrag_chunks_v2`) embedded as "search_document: <text>". The old
 collection is left untouched for comparison or rollback.
 
+Any embedding model: --model and --document-prefix build an index for a
+different embedding model (Phase 2 retrieval comparison). The target
+collection records the model and prefix in its metadata, so an index can't be
+queried with the wrong embedding model unnoticed.
+
 Resumable: ids already in the target are skipped. Usage (from backend/):
     poetry run python ../scripts/reembed_collection.py
     poetry run python ../scripts/reembed_collection.py --source graphrag_chunks --target graphrag_chunks_v2
+    poetry run python ../scripts/reembed_collection.py --source graphrag_chunks_v2 \
+        --target graphrag_chunks_qwen3emb --model qwen3-embedding:0.6b --document-prefix ""
 """
 
 from __future__ import annotations
@@ -26,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 
 from app.config.settings import settings  # noqa: E402
-from app.llm.provider import get_llm_provider  # noqa: E402
+from app.llm.ollama_provider import OllamaProvider  # noqa: E402
 from app.utils.logging import setup_logging  # noqa: E402
 from app.vector.chroma_client import chroma_client  # noqa: E402
 
@@ -37,6 +44,9 @@ async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", default="graphrag_chunks")
     parser.add_argument("--target", default=settings.chroma_collection_name)
+    parser.add_argument("--model", default=settings.embed_model, help="Ollama embedding model")
+    parser.add_argument("--document-prefix", default=settings.embed_document_prefix,
+                        help='Prefix for each chunk ("" for models without task prefixes)')
     args = parser.parse_args()
     if args.source == args.target:
         sys.exit("source and target must differ")
@@ -44,13 +54,16 @@ async def main() -> None:
 
     chroma_client.connect()
     source = chroma_client.get_or_create_collection(name=args.source)
-    target = chroma_client.get_or_create_collection(name=args.target)
+    target = chroma_client.get_or_create_collection(
+        name=args.target,
+        metadata={"hnsw:space": "cosine", "embed_model": args.model, "document_prefix": args.document_prefix},
+    )
     total = source.count()
     done = set(target.get(include=[])["ids"]) if target.count() else set()
     print(f"{args.source}: {total} chunks; {args.target}: {len(done)} already embedded", flush=True)
 
-    llm = get_llm_provider()
-    prefix = settings.embedding_document_prefix
+    llm = OllamaProvider(embed_model=args.model)
+    prefix = args.document_prefix
     started, added = time.time(), 0
     for offset in range(0, total, PAGE):
         page = source.get(limit=PAGE, offset=offset, include=["documents", "metadatas"])

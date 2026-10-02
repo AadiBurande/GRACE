@@ -1,0 +1,5178 @@
+[
+ {
+  "embed_model": "nomic-embed-text",
+  "rerank": false,
+  "questions": 70,
+  "summary": {
+   "baseline": {
+    "hit_rate": 0.743,
+    "term_recall": 0.817,
+    "seconds_per_query": 0.61
+   },
+   "grace": {
+    "hit_rate": 0.814,
+    "term_recall": 0.874,
+    "seconds_per_query": 0.71
+   },
+   "peak_python_rss_gb": 1.02,
+   "lowest_free_ram_gb": 3.95
+  },
+  "rows": [
+   {
+    "id": "EV-01",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-02",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-03",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-04",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-05",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-06",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-07",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-08",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-09",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-10",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-11",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-12",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-16",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.667
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-17",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-18",
+    "category": "cross_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-19",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-20",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-21",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-22",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-23",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "EV-24",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-25",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-26",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-27",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-28",
+    "category": "temporal",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-29",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-30",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-31",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-32",
+    "category": "temporal",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-33",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-34",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-35",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-36",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-37",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-38",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-39",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.333
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.333
+    }
+   },
+   {
+    "id": "EV-40",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-41",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-42",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.667
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-43",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-44",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-45",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-46",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-47",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-48",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-49",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-50",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "HO-01",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "HO-02",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-03",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-04",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-05",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-07",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-08",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "HO-09",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-10",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-11",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-12",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-13",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-14",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-15",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-16",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-17",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "HO-18",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "HO-19",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "HO-21",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-22",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-23",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-24",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-25",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   }
+  ]
+ },
+ {
+  "embed_model": "nomic-embed-text",
+  "rerank": true,
+  "questions": 70,
+  "summary": {
+   "baseline": {
+    "hit_rate": 0.843,
+    "term_recall": 0.902,
+    "seconds_per_query": 18.93
+   },
+   "grace": {
+    "hit_rate": 0.886,
+    "term_recall": 0.94,
+    "seconds_per_query": 21.01
+   },
+   "peak_python_rss_gb": 2.59,
+   "lowest_free_ram_gb": 1.79
+  },
+  "rows": [
+   {
+    "id": "EV-01",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "EV-02",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-03",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-04",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-05",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-06",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-07",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-08",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-09",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-10",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-11",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-12",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-16",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.667
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-17",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-18",
+    "category": "cross_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-19",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-20",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-21",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-22",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-23",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-24",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-25",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-26",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-27",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-28",
+    "category": "temporal",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-29",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-30",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-31",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-32",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-33",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-34",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-35",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-36",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-37",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-38",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-39",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.333
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.333
+    }
+   },
+   {
+    "id": "EV-40",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-41",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-42",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.667
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-43",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-44",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-45",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-46",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-47",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-48",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-49",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-50",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "HO-01",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "HO-02",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-03",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-04",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-05",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-07",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-08",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-09",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-10",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-11",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-12",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-13",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-14",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-15",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-16",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-17",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-18",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-19",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-21",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-22",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-23",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-24",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-25",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   }
+  ]
+ },
+ {
+  "embed_model": "qwen3-embedding:0.6b",
+  "rerank": false,
+  "questions": 70,
+  "summary": {
+   "baseline": {
+    "hit_rate": 0.743,
+    "term_recall": 0.832,
+    "seconds_per_query": 0.63
+   },
+   "grace": {
+    "hit_rate": 0.729,
+    "term_recall": 0.827,
+    "seconds_per_query": 0.76
+   },
+   "peak_python_rss_gb": 1.04,
+   "lowest_free_ram_gb": 3.41
+  },
+  "rows": [
+   {
+    "id": "EV-01",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-02",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-03",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-04",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-05",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-06",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-07",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-08",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-09",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-10",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-11",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-12",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-16",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.667
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-17",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-18",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-19",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-20",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-21",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-22",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "EV-23",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-24",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "EV-25",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-26",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-27",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-28",
+    "category": "temporal",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "EV-29",
+    "category": "temporal",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "EV-30",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-31",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-32",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-33",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-34",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-35",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-36",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-37",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-38",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-39",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.333
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.333
+    }
+   },
+   {
+    "id": "EV-40",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.333
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.333
+    }
+   },
+   {
+    "id": "EV-41",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.75
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.75
+    }
+   },
+   {
+    "id": "EV-42",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.667
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-43",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-44",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-45",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-46",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-47",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-48",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-49",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-50",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "HO-01",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "HO-02",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-03",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-04",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-05",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "HO-07",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-08",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "HO-09",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-10",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-11",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-12",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-13",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-14",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-15",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-16",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-17",
+    "category": "cross_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-18",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-19",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "HO-21",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-22",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-23",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-24",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-25",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   }
+  ]
+ },
+ {
+  "embed_model": "qwen3-embedding:0.6b",
+  "rerank": true,
+  "questions": 70,
+  "summary": {
+   "baseline": {
+    "hit_rate": 0.8,
+    "term_recall": 0.874,
+    "seconds_per_query": 20.67
+   },
+   "grace": {
+    "hit_rate": 0.829,
+    "term_recall": 0.899,
+    "seconds_per_query": 6.88
+   },
+   "peak_python_rss_gb": 2.59,
+   "lowest_free_ram_gb": 1.99,
+   "rerank": {
+    "rerank_pairs_scored": 1812,
+    "rerank_cache_hits": 1130,
+    "seconds_per_scored_pair": 1.008
+   }
+  },
+  "rows": [
+   {
+    "id": "EV-01",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-02",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-03",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-04",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-05",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-06",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-07",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-08",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-09",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-10",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-11",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-12",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-16",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.667
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-17",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-18",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-19",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-20",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-21",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-22",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-23",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-24",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-25",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-26",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-27",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-28",
+    "category": "temporal",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "EV-29",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-30",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-31",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-32",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-33",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-34",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-35",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-36",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-37",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-38",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-39",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.333
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.333
+    }
+   },
+   {
+    "id": "EV-40",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.333
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.333
+    }
+   },
+   {
+    "id": "EV-41",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.75
+    }
+   },
+   {
+    "id": "EV-42",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.667
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-43",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-44",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-45",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-46",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-47",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-48",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.667
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-49",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-50",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "HO-01",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-02",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-03",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-04",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-05",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "HO-07",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-08",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "HO-09",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-10",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-11",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-12",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-13",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-14",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-15",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-16",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-17",
+    "category": "cross_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-18",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-19",
+    "category": "cross_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-21",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-22",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-23",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-24",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-25",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   }
+  ]
+ },
+ {
+  "embed_model": "embeddinggemma",
+  "rerank": false,
+  "questions": 70,
+  "summary": {
+   "baseline": {
+    "hit_rate": 0.771,
+    "term_recall": 0.854,
+    "seconds_per_query": 0.64
+   },
+   "grace": {
+    "hit_rate": 0.814,
+    "term_recall": 0.883,
+    "seconds_per_query": 0.72
+   },
+   "peak_python_rss_gb": 2.1,
+   "lowest_free_ram_gb": 2.02
+  },
+  "rows": [
+   {
+    "id": "EV-01",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-02",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-03",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "EV-04",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-05",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-06",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-07",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-08",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-09",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-10",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-11",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-12",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-16",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.667
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-17",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-18",
+    "category": "cross_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-19",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-20",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-21",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-22",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-23",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "EV-24",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-25",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-26",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-27",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-28",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-29",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-30",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-31",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-32",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-33",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-34",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-35",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-36",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-37",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-38",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-39",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.333
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.333
+    }
+   },
+   {
+    "id": "EV-40",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-41",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.75
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-42",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.333
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.333
+    }
+   },
+   {
+    "id": "EV-43",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-44",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-45",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-46",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-47",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-48",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.667
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-49",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-50",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "HO-01",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "HO-02",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-03",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-04",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-05",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-07",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-08",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-09",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-10",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-11",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-12",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-13",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-14",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-15",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-16",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "HO-17",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-18",
+    "category": "cross_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-19",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "HO-21",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-22",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-23",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-24",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-25",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   }
+  ]
+ },
+ {
+  "embed_model": "embeddinggemma",
+  "rerank": true,
+  "questions": 70,
+  "summary": {
+   "baseline": {
+    "hit_rate": 0.886,
+    "term_recall": 0.926,
+    "seconds_per_query": 9.5
+   },
+   "grace": {
+    "hit_rate": 0.914,
+    "term_recall": 0.95,
+    "seconds_per_query": 3.64
+   },
+   "peak_python_rss_gb": 2.29,
+   "lowest_free_ram_gb": 1.89,
+   "rerank": {
+    "rerank_pairs_scored": 905,
+    "rerank_cache_hits": 2037,
+    "seconds_per_scored_pair": 0.914
+   }
+  },
+  "rows": [
+   {
+    "id": "EV-01",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-02",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-03",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-04",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-05",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-06",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-07",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-08",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-09",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-10",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-11",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-12",
+    "category": "multi_hop_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-16",
+    "category": "cross_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.667
+    }
+   },
+   {
+    "id": "EV-17",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-18",
+    "category": "cross_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-19",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-20",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-21",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-22",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-23",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-24",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-25",
+    "category": "financial_metric",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-26",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-27",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-28",
+    "category": "temporal",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.0
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.0
+    }
+   },
+   {
+    "id": "EV-29",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-30",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-31",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-32",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-33",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-34",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-35",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-36",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-37",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-38",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-39",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.333
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.333
+    }
+   },
+   {
+    "id": "EV-40",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-41",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-42",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-43",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "EV-44",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-45",
+    "category": "mixed_text_graph",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-46",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-47",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-48",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-49",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "EV-50",
+    "category": "mixed_text_visual",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": false,
+     "term_recall": 0.5
+    }
+   },
+   {
+    "id": "HO-01",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-02",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-03",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-04",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-05",
+    "category": "implicit_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-07",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-08",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-09",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-10",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-11",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-12",
+    "category": "strategy_narrative",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-13",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-14",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-15",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-16",
+    "category": "direct_factual",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-17",
+    "category": "cross_company",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-18",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-19",
+    "category": "cross_company",
+    "baseline": {
+     "hit": false,
+     "term_recall": 0.5
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-21",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-22",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-23",
+    "category": "temporal",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-24",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   },
+   {
+    "id": "HO-25",
+    "category": "chart_interpretation",
+    "baseline": {
+     "hit": true,
+     "term_recall": 1.0
+    },
+    "grace": {
+     "hit": true,
+     "term_recall": 1.0
+    }
+   }
+  ]
+ }
+]

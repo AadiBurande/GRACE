@@ -11,44 +11,91 @@ from __future__ import annotations
 import json
 from enum import Enum
 from pathlib import Path
-from typing import List
+from typing import Any, Dict, List
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_BACKEND_DIR = Path(__file__).resolve().parents[2]
+_REPO_ROOT = _BACKEND_DIR.parent
 
 
 class LLMProviderType(str, Enum):
-    """Supported LLM provider backends."""
+    """Providers a model role can use."""
+    AUTO = "auto"            # the API model if an API key is set and the API answers, else Ollama
+    API = "api"              # hosted model (api_vendor / api_model)
     OLLAMA = "ollama"
-    OPENAI = "openai"
-    ANTHROPIC = "anthropic"
+    LLAMACPP = "llamacpp"    # any OpenAI-compatible server (llama.cpp, vLLM, LM Studio …)
 
 
 class Settings(BaseSettings):
-    """Application settings — all values read from environment / .env file."""
+    """Application settings — all values read from environment / .env file.
+
+    .env is read from the repository root and then backend/ (later wins), by
+    absolute path: the backend runs from backend/, and a relative ".env" used
+    to miss the root file entirely.
+    """
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(str(_REPO_ROOT / ".env"), str(_BACKEND_DIR / ".env")),
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
     )
 
-    # --- LLM Provider ---
-    llm_provider: LLMProviderType = LLMProviderType.OLLAMA
+    # ── Model roles ────────────────────────────────────────────────────────────
+    # Each role: provider + model (+ base_url for llamacpp, + context size).
+    # LLM role: planning (decomposition), routing, confidence scoring, Cypher, answers.
+    llm_provider: LLMProviderType = LLMProviderType.AUTO
+    llm_model: str = "qwen2.5:7b"            # local model: Ollama tag, or the llama.cpp server's model
+    llm_base_url: str = ""                   # llamacpp: e.g. http://localhost:8080/v1
+    llm_num_ctx: int = 8192
+    llm_think: bool = False                  # reasoning mode, for models that have one (qwen3.5)
+    # Extra Ollama sampling options for the LLM role, JSON in .env, e.g. {"presence_penalty": 0}
+    # (empty = the model's own defaults; logged in every result file)
+    llm_options: Dict[str, Any] = {}
+
+    # Vision role: chart reading. Same provider rule as the LLM role.
+    vision_provider: LLMProviderType = LLMProviderType.AUTO
+    vision_model: str = "qwen2.5vl:3b"
+    vision_base_url: str = ""
+    vision_num_ctx: int = 8192
+
+    # Embedding role. It is tied to the vector index (a different model needs a
+    # re-embed: scripts/reembed_collection.py), so it never switches automatically.
+    embed_provider: LLMProviderType = LLMProviderType.OLLAMA   # ollama | llamacpp | api (OpenAI)
+    embed_model: str = "nomic-embed-text"
+    embed_base_url: str = ""
+    # Input window of the embedding model. Set explicitly: Ollama otherwise loads
+    # some embedding models with their full window (qwen3-embedding: 32768 → 6 GB,
+    # partly on the CPU). Chunks are far shorter; longer inputs are truncated.
+    embed_num_ctx: int = 2048
+    # nomic-embed-text is trained with task prefixes; without them relevant and
+    # irrelevant chunks score almost alike. "\n" in a value means a newline.
+    embed_query_prefix: str = "search_query: "
+    embed_document_prefix: str = "search_document: "
+
+    # Reranker role: cross-encoder over the top retrieval candidates (applied to
+    # baseline and GRACE alike). none | local (sentence-transformers, CPU) | llamacpp (/v1/rerank)
+    rerank_provider: str = "none"
+    rerank_model: str = "BAAI/bge-reranker-v2-m3"
+    rerank_base_url: str = ""
+    rerank_candidates: int = 20
+    rerank_top_n: int = 8
+
+    # Hosted API used when a role resolves to "api"
+    api_vendor: str = "anthropic"            # anthropic | openai
+    api_model: str = "claude-opus-5-5"
+    # SecretStr: keys never appear in reprs, logs or test output
+    openai_api_key: SecretStr = SecretStr("")
+    openai_base_url: str = "https://api.openai.com/v1"
+    anthropic_api_key: SecretStr = SecretStr("")
+
+    # Evaluation judge — not part of GRACE; held fixed across the systems being compared
+    eval_judge_model: str = ""               # empty = the LLM role's model
 
     # --- Ollama ---
     ollama_base_url: str = "http://localhost:11434"
-    ollama_model: str = "qwen2.5:7b"
-    ollama_embedding_model: str = "nomic-embed-text"
-
-    # --- OpenAI ---
-    openai_api_key: str = ""
-    openai_model: str = "gpt-4o"
-
-    # --- Anthropic ---
-    anthropic_api_key: str = ""
-    anthropic_model: str = "claude-3-5-sonnet-20241022"
 
     # --- Neo4j ---
     neo4j_uri: str = "bolt://localhost:7687"
@@ -58,12 +105,8 @@ class Settings(BaseSettings):
     # --- ChromaDB ---
     chroma_persist_dir: str = "./data/chroma"
     # v2: chunks embedded with nomic-embed-text's task prefixes (scripts/reembed_collection.py);
-    # "graphrag_chunks" is the original, prefix-less index
+    # "graphrag_chunks" is the original, prefix-less index. Must match embed_model.
     chroma_collection_name: str = "graphrag_chunks_v2"
-    # nomic-embed-text is trained with task prefixes; without them relevant and
-    # irrelevant chunks score almost alike. Set both to "" for models without prefixes.
-    embedding_query_prefix: str = "search_query: "
-    embedding_document_prefix: str = "search_document: "
 
     # --- Confidence Scoring ---
     confidence_threshold: float = 0.70
@@ -77,17 +120,11 @@ class Settings(BaseSettings):
     retrieval_risk_section: str = "Item 1A Risk Factors"
     # Number of additional results fetched before reranking (overcollect ratio)
     retrieval_overcollect_k: int = 20
-    # Enable CPU cross-encoder reranker (requires sentence-transformers)
-    retrieval_reranker_enabled: bool = False
-    # Model for cross-encoder reranking (runs on CPU, small footprint)
-    retrieval_reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     # "Why / how / strategy" questions are phrased unlike filings: also search with a
     # short passage written the way a 10-K would say it (one extra LLM call)
     retrieval_query_expansion: bool = True
 
-    # --- Phase 5: LLM Token Budget ---
-    # Context window size — 4096 is safe for qwen2.5:7b at 6 GB VRAM
-    ollama_num_ctx: int = 4096
+    # --- Phase 5: LLM Token Budget (context size: llm_num_ctx) ---
     # Max tokens for synthesis output
     ollama_synthesis_max_tokens: int = 2048
     # Max tokens for decomposition
@@ -108,8 +145,6 @@ class Settings(BaseSettings):
     temporal_graph: bool = True
     # Vision tool available to routing and escalation
     vision_enabled: bool = True
-    # Local vision-language model for chart reading (Ollama)
-    vision_model: str = "qwen2.5vl:3b"
 
     api_host: str = "0.0.0.0"
     api_port: int = 8000
@@ -124,6 +159,12 @@ class Settings(BaseSettings):
 
     # --- SEC EDGAR ---
     sec_user_agent: str = "YourName your.email@example.com"
+
+    @field_validator("embed_query_prefix", "embed_document_prefix", mode="after")
+    @classmethod
+    def _unescape_newlines(cls, v: str) -> str:
+        """Instruction-style prefixes (qwen3-embedding) need a newline; .env can't hold one."""
+        return v.replace("\\n", "\n")
 
     @field_validator("cors_origins", mode="before")
     @classmethod

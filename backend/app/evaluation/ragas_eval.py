@@ -22,7 +22,9 @@ from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-from app.llm.provider import get_llm_provider
+from app.llm.provider import get_judge_provider
+
+RAGAS_EMBED_MODEL = "nomic-embed-text"
 
 MAX_CONTEXTS = 8
 CONTEXT_CHARS = 500
@@ -48,7 +50,7 @@ def _contexts_block(contexts: List[str]) -> str:
 async def faithfulness(answer: str, contexts: List[str]) -> Optional[float]:
     if not answer.strip() or not contexts:
         return None
-    llm = get_llm_provider()
+    llm = get_judge_provider()
     stmts = await llm.generate_structured(
         prompt=(
             f"Answer:\n{answer[:2000]}\n\nBreak the answer into at most 8 short, self-contained factual "
@@ -83,7 +85,7 @@ def _cosine(a: List[float], b: List[float]) -> float:
 async def answer_relevancy(question: str, answer: str, n: int = 3) -> Optional[float]:
     if not answer.strip():
         return None
-    llm = get_llm_provider()
+    llm = get_judge_provider()
     gen = await llm.generate_structured(
         prompt=(
             f"Answer:\n{answer[:2000]}\n\nWrite {n} different questions that this answer would answer. "
@@ -94,7 +96,10 @@ async def answer_relevancy(question: str, answer: str, n: int = 3) -> Optional[f
     questions = [q for q in gen.questions if q.strip() and "<" not in q][:n]
     if not questions:
         return None
-    vectors = await llm.embed([question, *questions])
+    # Fixed embedder (nomic-embed-text, no prefix — as in the v1/v2 runs) so the score
+    # doesn't change with the retrieval embedding model being compared
+    from app.llm.ollama_provider import OllamaProvider
+    vectors = await OllamaProvider(embed_model=RAGAS_EMBED_MODEL).embed([question, *questions])
     return round(sum(_cosine(vectors[0], v) for v in vectors[1:]) / len(questions), 3)
 
 
@@ -102,7 +107,7 @@ async def context_precision(question: str, reference: str, contexts: List[str]) 
     ctx = contexts[:MAX_CONTEXTS]
     if not ctx:
         return None
-    verdicts = await get_llm_provider().generate_structured(
+    verdicts = await get_judge_provider().generate_structured(
         prompt=(
             f"Question: {question}\nReference answer: {reference}\n\nContexts:\n{_contexts_block(ctx)}\n\n"
             f"For each of the {len(ctx)} contexts, in order, answer \"yes\" if it contains information "

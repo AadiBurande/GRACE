@@ -1,0 +1,1203 @@
+{
+ "summary": {
+  "qwen2.5vl:3b": {
+   "stock": {
+    "charts": 8,
+    "valid_json_rate": 1.0,
+    "values_scored": 27,
+    "values_found": 27,
+    "within_5pct": 0.74,
+    "within_15pct": 0.89,
+    "median_abs_pct_error": 2.1,
+    "seconds_per_chart": 3.4
+   },
+   "pvp": {
+    "charts": 3,
+    "valid_json_rate": 1.0,
+    "values_scored": 8,
+    "values_found": 8,
+    "within_5pct": 0.25,
+    "within_15pct": 0.5,
+    "median_abs_pct_error": 29.0,
+    "seconds_per_chart": 2.1
+   },
+   "all": {
+    "charts": 11,
+    "valid_json_rate": 1.0,
+    "values_scored": 35,
+    "values_found": 35,
+    "within_5pct": 0.63,
+    "within_15pct": 0.8,
+    "median_abs_pct_error": 2.9,
+    "seconds_per_chart": 3.0
+   },
+   "resources": {
+    "before_run": {
+     "gpu_used_mb": 707.0,
+     "ram_used_gb": 10.51,
+     "ram_available_gb": 5.9,
+     "ollama_rss_gb": 0.05,
+     "python_rss_gb": 0.16
+    },
+    "peak": {
+     "gpu_used_mb": 5009.0,
+     "ram_used_gb": 11.95,
+     "ram_available_gb": 4.47,
+     "ollama_rss_gb": 1.46,
+     "python_rss_gb": 0.17,
+     "min_ram_available_gb": 4.47
+    },
+    "peak_gpu_above_baseline_mb": 4302,
+    "samples": 15,
+    "ollama_models": {
+     "qwen2.5vl:3b": {
+      "size_gb": 3.05,
+      "gpu_share": 1.0,
+      "context_length": 8192
+     }
+    }
+   },
+   "tokens": {
+    "json_valid_first_try_rate": null,
+    "json_valid_eventually_rate": null,
+    "output_tokens_per_s": 77.7,
+    "prompt_tokens_per_s": 1047.7,
+    "llm_calls": 11
+   }
+  },
+  "qwen3.5:4b": {
+   "stock": {
+    "charts": 8,
+    "valid_json_rate": 1.0,
+    "values_scored": 27,
+    "values_found": 27,
+    "within_5pct": 0.96,
+    "within_15pct": 1.0,
+    "median_abs_pct_error": 1.1,
+    "seconds_per_chart": 3.8
+   },
+   "pvp": {
+    "charts": 3,
+    "valid_json_rate": 1.0,
+    "values_scored": 8,
+    "values_found": 8,
+    "within_5pct": 0.62,
+    "within_15pct": 0.62,
+    "median_abs_pct_error": 2.3,
+    "seconds_per_chart": 1.9
+   },
+   "all": {
+    "charts": 11,
+    "valid_json_rate": 1.0,
+    "values_scored": 35,
+    "values_found": 35,
+    "within_5pct": 0.89,
+    "within_15pct": 0.91,
+    "median_abs_pct_error": 1.2,
+    "seconds_per_chart": 3.3
+   },
+   "resources": {
+    "before_run": {
+     "gpu_used_mb": 707.0,
+     "ram_used_gb": 10.49,
+     "ram_available_gb": 5.92,
+     "ollama_rss_gb": 0.05,
+     "python_rss_gb": 0.17
+    },
+    "peak": {
+     "gpu_used_mb": 4723.0,
+     "ram_used_gb": 12.94,
+     "ram_available_gb": 3.48,
+     "ollama_rss_gb": 2.51,
+     "python_rss_gb": 0.22,
+     "min_ram_available_gb": 3.48
+    },
+    "peak_gpu_above_baseline_mb": 4016,
+    "samples": 16,
+    "ollama_models": {
+     "qwen3.5:4b": {
+      "size_gb": 3.27,
+      "gpu_share": 1.0,
+      "context_length": 8192
+     }
+    }
+   },
+   "tokens": {
+    "json_valid_first_try_rate": null,
+    "json_valid_eventually_rate": null,
+    "output_tokens_per_s": 53.2,
+    "prompt_tokens_per_s": 1239.5,
+    "llm_calls": 11
+   }
+  },
+  "qwen3.5:9b": {
+   "stock": {
+    "charts": 8,
+    "valid_json_rate": 1.0,
+    "values_scored": 27,
+    "values_found": 27,
+    "within_5pct": 1.0,
+    "within_15pct": 1.0,
+    "median_abs_pct_error": 0.5,
+    "seconds_per_chart": 13.2
+   },
+   "pvp": {
+    "charts": 3,
+    "valid_json_rate": 1.0,
+    "values_scored": 8,
+    "values_found": 8,
+    "within_5pct": 0.62,
+    "within_15pct": 0.62,
+    "median_abs_pct_error": 2.4,
+    "seconds_per_chart": 6.5
+   },
+   "all": {
+    "charts": 11,
+    "valid_json_rate": 1.0,
+    "values_scored": 35,
+    "values_found": 35,
+    "within_5pct": 0.91,
+    "within_15pct": 0.91,
+    "median_abs_pct_error": 0.5,
+    "seconds_per_chart": 11.4
+   },
+   "resources": {
+    "before_run": {
+     "gpu_used_mb": 698.0,
+     "ram_used_gb": 10.37,
+     "ram_available_gb": 6.05,
+     "ollama_rss_gb": 0.05,
+     "python_rss_gb": 0.17
+    },
+    "peak": {
+     "gpu_used_mb": 5150.0,
+     "ram_used_gb": 14.7,
+     "ram_available_gb": 1.72,
+     "ollama_rss_gb": 4.72,
+     "python_rss_gb": 0.19,
+     "min_ram_available_gb": 1.72
+    },
+    "peak_gpu_above_baseline_mb": 4452,
+    "samples": 43,
+    "ollama_models": {
+     "qwen3.5:9b": {
+      "size_gb": 6.28,
+      "gpu_share": 0.55,
+      "context_length": 8192
+     }
+    }
+   },
+   "tokens": {
+    "json_valid_first_try_rate": null,
+    "json_valid_eventually_rate": null,
+    "output_tokens_per_s": 12.7,
+    "prompt_tokens_per_s": 353.0,
+    "llm_calls": 11
+   }
+  }
+ },
+ "readings": [
+  {
+   "model": "qwen2.5vl:3b",
+   "asset": "DOC-KLAC-10-K-2025/IMG-KLAC-klac-20250630_g1",
+   "kind": "stock",
+   "seconds": 7.9,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"KLA Corporation\",\n      \"last_value\": 490\n    },\n    {\n      \"name\": \"S&P 500\",\n      \"last_value\": 200\n    },\n    {\n      \"name\": \"PHLX Semiconductor\",\n      \"last_value\": 290\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "PHLX Semiconductor",
+     "truth": 295.18,
+     "read": 290.0,
+     "ape": 0.018
+    },
+    {
+     "series": "S&P 500",
+     "truth": 215.89,
+     "read": 200.0,
+     "ape": 0.074
+    },
+    {
+     "series": "KLA",
+     "truth": 487.89,
+     "read": 490.0,
+     "ape": 0.004
+    }
+   ]
+  },
+  {
+   "model": "qwen2.5vl:3b",
+   "asset": "DOC-KLAC-10-K-2026/IMG-KLAC-klac-20260630_g1",
+   "kind": "stock",
+   "seconds": 2.9,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"KLA Corporation\",\n      \"last_value\": 980\n    },\n    {\n      \"name\": \"S&P 500\",\n      \"last_value\": 190\n    },\n    {\n      \"name\": \"PHLX Semiconductor\",\n      \"last_value\": 430\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "PHLX Semiconductor",
+     "truth": 449.45,
+     "read": 430.0,
+     "ape": 0.043
+    },
+    {
+     "series": "S&P 500",
+     "truth": 187.57,
+     "read": 190.0,
+     "ape": 0.013
+    },
+    {
+     "series": "KLA",
+     "truth": 978.58,
+     "read": 980.0,
+     "ape": 0.001
+    }
+   ]
+  },
+  {
+   "model": "qwen2.5vl:3b",
+   "asset": "DOC-NVDA-10-K-2025/IMG-NVDA-nvda-20250126_g2",
+   "kind": "stock",
+   "seconds": 2.4,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\"series\": [{\"name\": \"NVIDIA Corporation\", \"last_value\": 2300.0}, {\"name\": \"S&P 500\", \"last_value\": 200.0}, {\"name\": \"Nasdaq 100\", \"last_value\": 250.0}]}",
+   "values": [
+    {
+     "series": "NVIDIA",
+     "truth": 2287.06,
+     "read": 2300.0,
+     "ape": 0.006
+    },
+    {
+     "series": "Nasdaq 100",
+     "truth": 248.12,
+     "read": 250.0,
+     "ape": 0.008
+    },
+    {
+     "series": "S&P 500",
+     "truth": 200.32,
+     "read": 200.0,
+     "ape": 0.002
+    }
+   ]
+  },
+  {
+   "model": "qwen2.5vl:3b",
+   "asset": "DOC-INTC-10-K-2025/IMG-INTC-intc-20241228_g22",
+   "kind": "stock",
+   "seconds": 3.3,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"Intel Corporation\",\n      \"last_value\": 50\n    },\n    {\n      \"name\": \"S&P 100 Index\",\n      \"last_value\": 210\n    },\n    {\n      \"name\": \"S&P 500 Index\",\n      \"last_value\": 130\n    },\n    {\n      \"name\": \"S&P 500 IT Index\",\n      \"last_value\": 230\n    },\n    {\n      \"name\": \"SOX Index\",\n      \"last_value\": 300\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "S&P 500",
+     "truth": 199,
+     "read": 130.0,
+     "ape": 0.347
+    },
+    {
+     "series": "SOX",
+     "truth": 294,
+     "read": 300.0,
+     "ape": 0.02
+    },
+    {
+     "series": "S&P 100",
+     "truth": 219,
+     "read": 210.0,
+     "ape": 0.041
+    },
+    {
+     "series": "S&P 500 IT",
+     "truth": 306,
+     "read": 230.0,
+     "ape": 0.248
+    },
+    {
+     "series": "Intel",
+     "truth": 50,
+     "read": 50.0,
+     "ape": 0.0
+    }
+   ]
+  },
+  {
+   "model": "qwen2.5vl:3b",
+   "asset": "DOC-MU-10-K-2024/IMG-MU-mu-20240829_g15",
+   "kind": "stock",
+   "seconds": 2.6,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"Micron Technology, Inc\",\n      \"last_value\": 210\n    },\n    {\n      \"name\": \"S&P 500 Composite Index\",\n      \"last_value\": 210\n    },\n    {\n      \"name\": \"Philadelphia Semiconductor Index (SOX)\",\n      \"last_value\": 350\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "SOX",
+     "truth": 367,
+     "read": 350.0,
+     "ape": 0.046
+    },
+    {
+     "series": "Micron",
+     "truth": 217,
+     "read": 210.0,
+     "ape": 0.032
+    },
+    {
+     "series": "S&P 500",
+     "truth": 209,
+     "read": 210.0,
+     "ape": 0.005
+    }
+   ]
+  },
+  {
+   "model": "qwen2.5vl:3b",
+   "asset": "DOC-LRCX-10-K-2025/IMG-LRCX-lrcx-20250629_g1",
+   "kind": "stock",
+   "seconds": 2.9,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\"series\": [{\"name\": \"S&P 500 (TR) Index\", \"last_value\": 225.0}, {\"name\": \"Nasdaq Composite Total Return Index\", \"last_value\": 170.0}, {\"name\": \"Philadelphia Semiconductor Sector Total Return Index\", \"last_value\": 300.0}, {\"name\": \"Lam Research Corporation\", \"last_value\": 350.0}]}",
+   "values": [
+    {
+     "series": "PHLX Semiconductor TR",
+     "truth": 306.52,
+     "read": 300.0,
+     "ape": 0.021
+    },
+    {
+     "series": "Nasdaq Composite TR",
+     "truth": 215.81,
+     "read": 170.0,
+     "ape": 0.212
+    },
+    {
+     "series": "Lam Research",
+     "truth": 340.09,
+     "read": 350.0,
+     "ape": 0.029
+    },
+    {
+     "series": "S&P 500 TR",
+     "truth": 221.32,
+     "read": 225.0,
+     "ape": 0.017
+    }
+   ]
+  },
+  {
+   "model": "qwen2.5vl:3b",
+   "asset": "DOC-AVGO-10-K-2024/IMG-AVGO-avgo-20241103_g1",
+   "kind": "stock",
+   "seconds": 2.3,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\"series\": [{\"name\": \"Broadcom Inc.\", \"last_value\": 650.0}, {\"name\": \"S&P 500 Index\", \"last_value\": 200.0}, {\"name\": \"NASDAQ 100 Index\", \"last_value\": 250.0}]}",
+   "values": [
+    {
+     "series": "Broadcom",
+     "truth": 661.0,
+     "read": 650.0,
+     "ape": 0.017
+    },
+    {
+     "series": "NASDAQ 100",
+     "truth": 255.89,
+     "read": 250.0,
+     "ape": 0.023
+    },
+    {
+     "series": "S&P 500",
+     "truth": 202.39,
+     "read": 200.0,
+     "ape": 0.012
+    }
+   ]
+  },
+  {
+   "model": "qwen2.5vl:3b",
+   "asset": "DOC-AMD-10-K-2025/IMG-AMD-amd-20241228_g2",
+   "kind": "stock",
+   "seconds": 2.7,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"Advanced Micro Devices, Inc.\",\n      \"last_value\": 250\n    },\n    {\n      \"name\": \"S&P 500 Index\",\n      \"last_value\": 180\n    },\n    {\n      \"name\": \"S&P 500 Semiconductors Index\",\n      \"last_value\": 500\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "AMD",
+     "truth": 271,
+     "read": 250.0,
+     "ape": 0.077
+    },
+    {
+     "series": "S&P 500 Semiconductors",
+     "truth": 537,
+     "read": 500.0,
+     "ape": 0.069
+    },
+    {
+     "series": "S&P 500",
+     "truth": 199,
+     "read": 180.0,
+     "ape": 0.095
+    }
+   ]
+  },
+  {
+   "model": "qwen2.5vl:3b",
+   "asset": "DOC-NVDA-DEF14A-2025/IMG-NVDA-nvda-20250512_g24",
+   "kind": "pvp",
+   "seconds": 2.4,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\"year\": \"Fiscal 2025\", \"ceo_cap_millions\": 344.2, \"company_tsr\": 2287.07, \"peer_tsr\": 125.6}",
+   "values": [
+    {
+     "series": "ceo_cap_millions",
+     "truth": 344.2,
+     "read": 344.2,
+     "ape": 0.0
+    },
+    {
+     "series": "company_tsr",
+     "truth": 2287.07,
+     "read": 2287.07,
+     "ape": 0.0
+    },
+    {
+     "series": "peer_tsr",
+     "truth": 238.19,
+     "read": 125.6,
+     "ape": 0.473
+    }
+   ],
+   "year": "Fiscal 2025"
+  },
+  {
+   "model": "qwen2.5vl:3b",
+   "asset": "DOC-INTC-DEF14A-2025/IMG-INTC-intc-20250327_g133",
+   "kind": "pvp",
+   "seconds": 2.0,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\"year\": \"FY2024\", \"ceo_cap_millions\": -82.2, \"company_tsr\": -2.8, \"peer_tsr\": -14.3}",
+   "values": [
+    {
+     "series": "company_tsr",
+     "truth": 38.3,
+     "read": -2.8,
+     "ape": 1.073
+    },
+    {
+     "series": "peer_tsr",
+     "truth": 305.54,
+     "read": -14.3,
+     "ape": 1.047
+    }
+   ],
+   "year": "FY2024"
+  },
+  {
+   "model": "qwen2.5vl:3b",
+   "asset": "DOC-AMD-DEF14A-2025/IMG-AMD-g869673g01p30",
+   "kind": "pvp",
+   "seconds": 2.0,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\"year\": \"FY 2024\", \"ceo_cap_millions\": -200000, \"company_tsr\": 300, \"peer_tsr\": 500}",
+   "values": [
+    {
+     "series": "ceo_cap_millions",
+     "truth": -18.65,
+     "read": -200000.0,
+     "ape": 10722.861
+    },
+    {
+     "series": "company_tsr",
+     "truth": 271,
+     "read": 300.0,
+     "ape": 0.107
+    },
+    {
+     "series": "peer_tsr",
+     "truth": 537,
+     "read": 500.0,
+     "ape": 0.069
+    }
+   ],
+   "year": "FY 2024"
+  },
+  {
+   "model": "qwen3.5:4b",
+   "asset": "DOC-KLAC-10-K-2025/IMG-KLAC-klac-20250630_g1",
+   "kind": "stock",
+   "seconds": 8.5,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"KLA Corporation\",\n      \"last_value\": 490\n    },\n    {\n      \"name\": \"S&P 500\",\n      \"last_value\": 215\n    },\n    {\n      \"name\": \"PHLX Semiconductor\",\n      \"last_value\": 300\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "PHLX Semiconductor",
+     "truth": 295.18,
+     "read": 300.0,
+     "ape": 0.016
+    },
+    {
+     "series": "S&P 500",
+     "truth": 215.89,
+     "read": 215.0,
+     "ape": 0.004
+    },
+    {
+     "series": "KLA",
+     "truth": 487.89,
+     "read": 490.0,
+     "ape": 0.004
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:4b",
+   "asset": "DOC-KLAC-10-K-2026/IMG-KLAC-klac-20260630_g1",
+   "kind": "stock",
+   "seconds": 3.0,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"KLA Corporation\",\n      \"last_value\": 980\n    },\n    {\n      \"name\": \"S&P 500\",\n      \"last_value\": 200\n    },\n    {\n      \"name\": \"PHLX Semiconductor\",\n      \"last_value\": 450\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "PHLX Semiconductor",
+     "truth": 449.45,
+     "read": 450.0,
+     "ape": 0.001
+    },
+    {
+     "series": "S&P 500",
+     "truth": 187.57,
+     "read": 200.0,
+     "ape": 0.066
+    },
+    {
+     "series": "KLA",
+     "truth": 978.58,
+     "read": 980.0,
+     "ape": 0.001
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:4b",
+   "asset": "DOC-NVDA-10-K-2025/IMG-NVDA-nvda-20250126_g2",
+   "kind": "stock",
+   "seconds": 3.2,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"NVIDIA Corporation\",\n      \"last_value\": 2300\n    },\n    {\n      \"name\": \"S&P 500\",\n      \"last_value\": 200\n    },\n    {\n      \"name\": \"Nasdaq 100\",\n      \"last_value\": 250\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "NVIDIA",
+     "truth": 2287.06,
+     "read": 2300.0,
+     "ape": 0.006
+    },
+    {
+     "series": "Nasdaq 100",
+     "truth": 248.12,
+     "read": 250.0,
+     "ape": 0.008
+    },
+    {
+     "series": "S&P 500",
+     "truth": 200.32,
+     "read": 200.0,
+     "ape": 0.002
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:4b",
+   "asset": "DOC-INTC-10-K-2025/IMG-INTC-intc-20241228_g22",
+   "kind": "stock",
+   "seconds": 3.7,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"Intel Corporation\",\n      \"last_value\": 50\n    },\n    {\n      \"name\": \"S&P 100 Index\",\n      \"last_value\": 220\n    },\n    {\n      \"name\": \"S&P 500 Index\",\n      \"last_value\": 200\n    },\n    {\n      \"name\": \"S&P 500 IT Index\",\n      \"last_value\": 310\n    },\n    {\n      \"name\": \"SOX Index\",\n      \"last_value\": 300\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "S&P 500",
+     "truth": 199,
+     "read": 200.0,
+     "ape": 0.005
+    },
+    {
+     "series": "SOX",
+     "truth": 294,
+     "read": 300.0,
+     "ape": 0.02
+    },
+    {
+     "series": "S&P 100",
+     "truth": 219,
+     "read": 220.0,
+     "ape": 0.005
+    },
+    {
+     "series": "S&P 500 IT",
+     "truth": 306,
+     "read": 310.0,
+     "ape": 0.013
+    },
+    {
+     "series": "Intel",
+     "truth": 50,
+     "read": 50.0,
+     "ape": 0.0
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:4b",
+   "asset": "DOC-MU-10-K-2024/IMG-MU-mu-20240829_g15",
+   "kind": "stock",
+   "seconds": 2.7,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"Micron Technology, Inc\",\n      \"last_value\": 215\n    },\n    {\n      \"name\": \"S&P 500 Composite Index\",\n      \"last_value\": 210\n    },\n    {\n      \"name\": \"Philadelphia Semiconductor Index (SOX)\",\n      \"last_value\": 370\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "SOX",
+     "truth": 367,
+     "read": 370.0,
+     "ape": 0.008
+    },
+    {
+     "series": "Micron",
+     "truth": 217,
+     "read": 215.0,
+     "ape": 0.009
+    },
+    {
+     "series": "S&P 500",
+     "truth": 209,
+     "read": 210.0,
+     "ape": 0.005
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:4b",
+   "asset": "DOC-LRCX-10-K-2025/IMG-LRCX-lrcx-20250629_g1",
+   "kind": "stock",
+   "seconds": 3.7,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"S&P 500 (TR) Index\",\n      \"last_value\": 225\n    },\n    {\n      \"name\": \"Nasdaq Composite Total Return Index\",\n      \"last_value\": 220\n    },\n    {\n      \"name\": \"Philadelphia Semiconductor Sector Total Return Index\",\n      \"last_value\": 310\n    },\n    {\n      \"name\": \"Lam Research Corporation\",\n      \"last_value\": 345\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "PHLX Semiconductor TR",
+     "truth": 306.52,
+     "read": 310.0,
+     "ape": 0.011
+    },
+    {
+     "series": "Nasdaq Composite TR",
+     "truth": 215.81,
+     "read": 220.0,
+     "ape": 0.019
+    },
+    {
+     "series": "Lam Research",
+     "truth": 340.09,
+     "read": 345.0,
+     "ape": 0.014
+    },
+    {
+     "series": "S&P 500 TR",
+     "truth": 221.32,
+     "read": 225.0,
+     "ape": 0.017
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:4b",
+   "asset": "DOC-AVGO-10-K-2024/IMG-AVGO-avgo-20241103_g1",
+   "kind": "stock",
+   "seconds": 2.7,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"Broadcom Inc.\",\n      \"last_value\": 670\n    },\n    {\n      \"name\": \"S&P 500 Index\",\n      \"last_value\": 200\n    },\n    {\n      \"name\": \"NASDAQ 100 Index\",\n      \"last_value\": 250\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "Broadcom",
+     "truth": 661.0,
+     "read": 670.0,
+     "ape": 0.014
+    },
+    {
+     "series": "NASDAQ 100",
+     "truth": 255.89,
+     "read": 250.0,
+     "ape": 0.023
+    },
+    {
+     "series": "S&P 500",
+     "truth": 202.39,
+     "read": 200.0,
+     "ape": 0.012
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:4b",
+   "asset": "DOC-AMD-10-K-2025/IMG-AMD-amd-20241228_g2",
+   "kind": "stock",
+   "seconds": 2.8,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"Advanced Micro Devices, Inc.\",\n      \"last_value\": 275\n    },\n    {\n      \"name\": \"S&P 500 Index\",\n      \"last_value\": 205\n    },\n    {\n      \"name\": \"S&P 500 Semiconductors Index\",\n      \"last_value\": 530\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "AMD",
+     "truth": 271,
+     "read": 275.0,
+     "ape": 0.015
+    },
+    {
+     "series": "S&P 500 Semiconductors",
+     "truth": 537,
+     "read": 530.0,
+     "ape": 0.013
+    },
+    {
+     "series": "S&P 500",
+     "truth": 199,
+     "read": 205.0,
+     "ape": 0.03
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:4b",
+   "asset": "DOC-NVDA-DEF14A-2025/IMG-NVDA-nvda-20250512_g24",
+   "kind": "pvp",
+   "seconds": 2.1,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\"year\": \"Fiscal 2025\", \"ceo_cap_millions\": 344.2, \"company_tsr\": 2287.07, \"peer_tsr\": 238.19}",
+   "values": [
+    {
+     "series": "ceo_cap_millions",
+     "truth": 344.2,
+     "read": 344.2,
+     "ape": 0.0
+    },
+    {
+     "series": "company_tsr",
+     "truth": 2287.07,
+     "read": 2287.07,
+     "ape": 0.0
+    },
+    {
+     "series": "peer_tsr",
+     "truth": 238.19,
+     "read": 238.19,
+     "ape": 0.0
+    }
+   ],
+   "year": "Fiscal 2025"
+  },
+  {
+   "model": "qwen3.5:4b",
+   "asset": "DOC-INTC-DEF14A-2025/IMG-INTC-intc-20250327_g133",
+   "kind": "pvp",
+   "seconds": 1.7,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\"year\": \"FY2024\", \"ceo_cap_millions\": -82.2, \"company_tsr\": 305.5, \"peer_tsr\": 38.3}",
+   "values": [
+    {
+     "series": "company_tsr",
+     "truth": 38.3,
+     "read": 305.5,
+     "ape": 6.977
+    },
+    {
+     "series": "peer_tsr",
+     "truth": 305.54,
+     "read": 38.3,
+     "ape": 0.875
+    }
+   ],
+   "year": "FY2024"
+  },
+  {
+   "model": "qwen3.5:4b",
+   "asset": "DOC-AMD-DEF14A-2025/IMG-AMD-g869673g01p30",
+   "kind": "pvp",
+   "seconds": 1.8,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\"year\": \"FY 2024\", \"ceo_cap_millions\": -15.6, \"company_tsr\": 280, \"peer_tsr\": 530}",
+   "values": [
+    {
+     "series": "ceo_cap_millions",
+     "truth": -18.65,
+     "read": -15.6,
+     "ape": 0.164
+    },
+    {
+     "series": "company_tsr",
+     "truth": 271,
+     "read": 280.0,
+     "ape": 0.033
+    },
+    {
+     "series": "peer_tsr",
+     "truth": 537,
+     "read": 530.0,
+     "ape": 0.013
+    }
+   ],
+   "year": "FY 2024"
+  },
+  {
+   "model": "qwen3.5:9b",
+   "asset": "DOC-KLAC-10-K-2025/IMG-KLAC-klac-20250630_g1",
+   "kind": "stock",
+   "seconds": 25.7,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"KLA Corporation\",\n      \"last_value\": 490.0\n    },\n    {\n      \"name\": \"S&P 500\",\n      \"last_value\": 218.0\n    },\n    {\n      \"name\": \"PHLX Semiconductor\",\n      \"last_value\": 296.0\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "PHLX Semiconductor",
+     "truth": 295.18,
+     "read": 296.0,
+     "ape": 0.003
+    },
+    {
+     "series": "S&P 500",
+     "truth": 215.89,
+     "read": 218.0,
+     "ape": 0.01
+    },
+    {
+     "series": "KLA",
+     "truth": 487.89,
+     "read": 490.0,
+     "ape": 0.004
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:9b",
+   "asset": "DOC-KLAC-10-K-2026/IMG-KLAC-klac-20260630_g1",
+   "kind": "stock",
+   "seconds": 10.2,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"KLA Corporation\",\n      \"last_value\": 980\n    },\n    {\n      \"name\": \"S&P 500\",\n      \"last_value\": 190\n    },\n    {\n      \"name\": \"PHLX Semiconductor\",\n      \"last_value\": 450\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "PHLX Semiconductor",
+     "truth": 449.45,
+     "read": 450.0,
+     "ape": 0.001
+    },
+    {
+     "series": "S&P 500",
+     "truth": 187.57,
+     "read": 190.0,
+     "ape": 0.013
+    },
+    {
+     "series": "KLA",
+     "truth": 978.58,
+     "read": 980.0,
+     "ape": 0.001
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:9b",
+   "asset": "DOC-NVDA-10-K-2025/IMG-NVDA-nvda-20250126_g2",
+   "kind": "stock",
+   "seconds": 9.9,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"NVIDIA Corporation\",\n      \"last_value\": 2300\n    },\n    {\n      \"name\": \"S&P 500\",\n      \"last_value\": 210\n    },\n    {\n      \"name\": \"Nasdaq 100\",\n      \"last_value\": 260\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "NVIDIA",
+     "truth": 2287.06,
+     "read": 2300.0,
+     "ape": 0.006
+    },
+    {
+     "series": "Nasdaq 100",
+     "truth": 248.12,
+     "read": 260.0,
+     "ape": 0.048
+    },
+    {
+     "series": "S&P 500",
+     "truth": 200.32,
+     "read": 210.0,
+     "ape": 0.048
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:9b",
+   "asset": "DOC-INTC-10-K-2025/IMG-INTC-intc-20241228_g22",
+   "kind": "stock",
+   "seconds": 15.3,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"Intel Corporation\",\n      \"last_value\": 52.0\n    },\n    {\n      \"name\": \"S&P 100 Index\",\n      \"last_value\": 220.0\n    },\n    {\n      \"name\": \"S&P 500 Index\",\n      \"last_value\": 200.0\n    },\n    {\n      \"name\": \"S&P 500 IT Index\",\n      \"last_value\": 310.0\n    },\n    {\n      \"name\": \"SOX Index\",\n      \"last_value\": 295.0\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "S&P 500",
+     "truth": 199,
+     "read": 200.0,
+     "ape": 0.005
+    },
+    {
+     "series": "SOX",
+     "truth": 294,
+     "read": 295.0,
+     "ape": 0.003
+    },
+    {
+     "series": "S&P 100",
+     "truth": 219,
+     "read": 220.0,
+     "ape": 0.005
+    },
+    {
+     "series": "S&P 500 IT",
+     "truth": 306,
+     "read": 310.0,
+     "ape": 0.013
+    },
+    {
+     "series": "Intel",
+     "truth": 50,
+     "read": 52.0,
+     "ape": 0.04
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:9b",
+   "asset": "DOC-MU-10-K-2024/IMG-MU-mu-20240829_g15",
+   "kind": "stock",
+   "seconds": 10.5,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"Micron Technology, Inc\",\n      \"last_value\": 215.0\n    },\n    {\n      \"name\": \"S&P 500 Composite Index\",\n      \"last_value\": 210.0\n    },\n    {\n      \"name\": \"Philadelphia Semiconductor Index (SOX)\",\n      \"last_value\": 368.0\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "SOX",
+     "truth": 367,
+     "read": 368.0,
+     "ape": 0.003
+    },
+    {
+     "series": "Micron",
+     "truth": 217,
+     "read": 215.0,
+     "ape": 0.009
+    },
+    {
+     "series": "S&P 500",
+     "truth": 209,
+     "read": 210.0,
+     "ape": 0.005
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:9b",
+   "asset": "DOC-LRCX-10-K-2025/IMG-LRCX-lrcx-20250629_g1",
+   "kind": "stock",
+   "seconds": 14.4,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"S&P 500 (TR) Index\",\n      \"last_value\": 223.48\n    },\n    {\n      \"name\": \"Nasdaq Composite Total Return Index\",\n      \"last_value\": 221.96\n    },\n    {\n      \"name\": \"Philadelphia Semiconductor Sector Total Return Index\",\n      \"last_value\": 307.58\n    },\n    {\n      \"name\": \"Lam Research Corporation\",\n      \"last_value\": 341.25\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "PHLX Semiconductor TR",
+     "truth": 306.52,
+     "read": 307.58,
+     "ape": 0.003
+    },
+    {
+     "series": "Nasdaq Composite TR",
+     "truth": 215.81,
+     "read": 221.96,
+     "ape": 0.028
+    },
+    {
+     "series": "Lam Research",
+     "truth": 340.09,
+     "read": 341.25,
+     "ape": 0.003
+    },
+    {
+     "series": "S&P 500 TR",
+     "truth": 221.32,
+     "read": 223.48,
+     "ape": 0.01
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:9b",
+   "asset": "DOC-AVGO-10-K-2024/IMG-AVGO-avgo-20241103_g1",
+   "kind": "stock",
+   "seconds": 10.0,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"Broadcom Inc.\",\n      \"last_value\": 660.0\n    },\n    {\n      \"name\": \"S&P 500 Index\",\n      \"last_value\": 200.0\n    },\n    {\n      \"name\": \"NASDAQ 100 Index\",\n      \"last_value\": 250.0\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "Broadcom",
+     "truth": 661.0,
+     "read": 660.0,
+     "ape": 0.002
+    },
+    {
+     "series": "NASDAQ 100",
+     "truth": 255.89,
+     "read": 250.0,
+     "ape": 0.023
+    },
+    {
+     "series": "S&P 500",
+     "truth": 202.39,
+     "read": 200.0,
+     "ape": 0.012
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:9b",
+   "asset": "DOC-AMD-10-K-2025/IMG-AMD-amd-20241228_g2",
+   "kind": "stock",
+   "seconds": 10.0,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"series\": [\n    {\n      \"name\": \"Advanced Micro Devices, Inc.\",\n      \"last_value\": 270\n    },\n    {\n      \"name\": \"S&P 500 Index\",\n      \"last_value\": 200\n    },\n    {\n      \"name\": \"S&P 500 Semiconductors Index\",\n      \"last_value\": 530\n    }\n  ]\n}",
+   "values": [
+    {
+     "series": "AMD",
+     "truth": 271,
+     "read": 270.0,
+     "ape": 0.004
+    },
+    {
+     "series": "S&P 500 Semiconductors",
+     "truth": 537,
+     "read": 530.0,
+     "ape": 0.013
+    },
+    {
+     "series": "S&P 500",
+     "truth": 199,
+     "read": 200.0,
+     "ape": 0.005
+    }
+   ]
+  },
+  {
+   "model": "qwen3.5:9b",
+   "asset": "DOC-NVDA-DEF14A-2025/IMG-NVDA-nvda-20250512_g24",
+   "kind": "pvp",
+   "seconds": 7.1,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"year\": \"Fiscal 2025\",\n  \"ceo_cap_millions\": 344.2,\n  \"company_tsr\": 2287.07,\n  \"peer_tsr\": 238.19\n}",
+   "values": [
+    {
+     "series": "ceo_cap_millions",
+     "truth": 344.2,
+     "read": 344.2,
+     "ape": 0.0
+    },
+    {
+     "series": "company_tsr",
+     "truth": 2287.07,
+     "read": 2287.07,
+     "ape": 0.0
+    },
+    {
+     "series": "peer_tsr",
+     "truth": 238.19,
+     "read": 238.19,
+     "ape": 0.0
+    }
+   ],
+   "year": "Fiscal 2025"
+  },
+  {
+   "model": "qwen3.5:9b",
+   "asset": "DOC-INTC-DEF14A-2025/IMG-INTC-intc-20250327_g133",
+   "kind": "pvp",
+   "seconds": 6.0,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"year\": \"FY2024\",\n  \"ceo_cap_millions\": -82.2,\n  \"company_tsr\": 305.5,\n  \"peer_tsr\": 38.3\n}",
+   "values": [
+    {
+     "series": "company_tsr",
+     "truth": 38.3,
+     "read": 305.5,
+     "ape": 6.977
+    },
+    {
+     "series": "peer_tsr",
+     "truth": 305.54,
+     "read": 38.3,
+     "ape": 0.875
+    }
+   ],
+   "year": "FY2024"
+  },
+  {
+   "model": "qwen3.5:9b",
+   "asset": "DOC-AMD-DEF14A-2025/IMG-AMD-g869673g01p30",
+   "kind": "pvp",
+   "seconds": 6.4,
+   "valid_json": true,
+   "error": null,
+   "raw": "{\n  \"year\": \"FY 2024\",\n  \"ceo_cap_millions\": -15000,\n  \"company_tsr\": 270,\n  \"peer_tsr\": 560\n}",
+   "values": [
+    {
+     "series": "ceo_cap_millions",
+     "truth": -18.65,
+     "read": -15000.0,
+     "ape": 803.29
+    },
+    {
+     "series": "company_tsr",
+     "truth": 271,
+     "read": 270.0,
+     "ape": 0.004
+    },
+    {
+     "series": "peer_tsr",
+     "truth": 537,
+     "read": 560.0,
+     "ape": 0.043
+    }
+   ],
+   "year": "FY 2024"
+  }
+ ]
+}

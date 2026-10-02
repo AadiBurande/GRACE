@@ -36,7 +36,7 @@ from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 
 from app.config.settings import settings
-from app.llm.provider import get_llm_provider
+from app.llm.provider import get_embedder, get_llm_provider
 from app.tools.leadership_query import _companies, companies_in, person_anchor
 from app.utils.logging import get_logger
 from app.vector.chroma_client import chroma_client
@@ -104,7 +104,7 @@ async def corpus_vote(question: str) -> List[tuple[str, float]]:
     """Tickers ranked by summed similarity of their chunks among the corpus-wide top hits."""
     if chroma_client._client is None:  # noqa: SLF001 — connect lazily outside the API lifespan
         chroma_client.connect()
-    embedding = (await get_llm_provider().embed([settings.embedding_query_prefix + question]))[0]
+    embedding = (await get_embedder().embed([settings.embed_query_prefix + question]))[0]
     hits = chroma_client.get_or_create_collection().query(
         query_embeddings=[embedding], n_results=VOTE_TOP_K, include=["metadatas", "distances"]
     )

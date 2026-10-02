@@ -16,7 +16,8 @@ from typing import List, Optional
 from pydantic import BaseModel, Field
 
 from app.config.settings import settings
-from app.llm.provider import get_llm_provider
+from app.llm import stats as llm_stats
+from app.llm.provider import get_llm_provider, parse_json_object
 from app.models.retrieval import SubQuestion, ToolName
 from app.utils.logging import get_logger
 
@@ -519,30 +520,10 @@ async def decompose_question(
                 format="json",
             )
 
-            # Parse JSON from LLM response
-            json_str = raw_response.strip()
-            if json_str.startswith("```"):
-                lines = json_str.split("\n")
-                json_lines = []
-                in_block = False
-                for line in lines:
-                    if line.strip().startswith("```"):
-                        in_block = not in_block
-                        continue
-                    if in_block:
-                        json_lines.append(line)
-                json_str = "\n".join(json_lines)
-
-            # Extract JSON object
-            start_idx = json_str.find("{")
-            end_idx = json_str.rfind("}")
-            if start_idx != -1 and end_idx > start_idx:
-                json_str = json_str[start_idx:end_idx + 1]
-
-            parsed = json.loads(json_str)
-
-            # Validate with Pydantic
+            # Parse (fences / chatter stripped, damaged JSON repaired) and validate
+            parsed, how = parse_json_object(raw_response)
             plan = DecompositionPlan.model_validate(parsed)
+            llm_stats.record_json("retried_ok" if attempt else ("ok" if how == "ok" else "repaired"))
 
             # Convert to SubQuestion models
             sub_questions: List[SubQuestion] = []
@@ -594,6 +575,7 @@ async def decompose_question(
             if attempt == 0:
                 continue
             # Final attempt failed — return a single sub-question as fallback
+            llm_stats.record_json("failed")
             logger.warning("decomposition_fallback", question=question[:80])
             return [
                 SubQuestion(

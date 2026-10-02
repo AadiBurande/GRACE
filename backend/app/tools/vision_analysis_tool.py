@@ -240,20 +240,18 @@ def _confidence(answer: str, asset: Dict[str, Any], question: str) -> float:
     return max(0.0, min(conf, 0.9))
 
 
-async def _ask_vlm(prompt: str, image_b64: str) -> str:
-    from app.llm.provider import get_llm_provider
+def _vision_model_name() -> str:
+    from app.llm.provider import resolve_role
 
-    llm = get_llm_provider()
-    if llm.provider_name != "ollama":
-        raise RuntimeError(f"vision is wired for Ollama; provider is {llm.provider_name}")
-    return await llm.generate(
-        prompt=prompt,
-        temperature=0.0,
-        max_tokens=350,
-        model=settings.vision_model,
-        images=[image_b64],
-        keep_alive="2m",
-    )
+    return resolve_role("vision").model
+
+
+async def _ask_vlm(prompt: str, image_b64: str) -> str:
+    from app.llm.provider import get_vision_provider
+
+    vlm = get_vision_provider()
+    # keep_alive (Ollama) unloads the vision model soon after, freeing VRAM for the text model
+    return await vlm.generate(prompt=prompt, temperature=0.0, max_tokens=350, images=[image_b64], keep_alive="2m")
 
 
 async def run_vision_analysis(
@@ -327,11 +325,11 @@ async def run_vision_analysis(
         header = (
             f"Chart {a_id} ({a_type.replace('_', ' ')}) from {asset.get('company', doc_id)} "
             f"{asset.get('filing_type', '')} filed {asset.get('filing_date', '')}, page {page} "
-            f"(values read from the chart image by {settings.vision_model}; approximate)"
+            f"(values read from the chart image by {_vision_model_name()}; approximate)"
         )
         meta: Dict[str, Any] = {
             "asset_id": a_id, "asset_type": a_type, "document_id": doc_id, "page": page,
-            "has_caption": bool(a_caption), "vision_model": settings.vision_model,
+            "has_caption": bool(a_caption), "vision_model": _vision_model_name(),
         }
 
         # 2. Read it with the vision model
@@ -344,7 +342,7 @@ async def run_vision_analysis(
             answer = (await _ask_vlm(_vision_prompt(question, {**asset, "caption": a_caption}, context),
                                      _encode_image(img))).strip()
         except Exception as e:  # model not pulled, Ollama down, non-Ollama provider
-            logger.warning("vision_model_unavailable", model=settings.vision_model, error=str(e))
+            logger.warning("vision_model_unavailable", model=_vision_model_name(), error=str(e))
             meta["vlm_error"] = str(e)
             return _result(
                 f"{header}. The vision model could not read the image; caption from the filing: {a_caption}",

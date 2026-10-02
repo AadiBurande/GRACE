@@ -1,0 +1,133 @@
+{
+ "reranker": {
+  "model": "BAAI/bge-reranker-v2-m3",
+  "load_seconds": 14.0,
+  "ram_gb": 0.74
+ },
+ "configs": [
+  {
+   "embed_model": "nomic-embed-text",
+   "rerank": false,
+   "questions": 70,
+   "summary": {
+    "baseline": {
+     "hit_rate": 0.743,
+     "term_recall": 0.817,
+     "seconds_per_query": 0.61
+    },
+    "grace": {
+     "hit_rate": 0.814,
+     "term_recall": 0.874,
+     "seconds_per_query": 0.71
+    },
+    "peak_python_rss_gb": 1.02,
+    "lowest_free_ram_gb": 3.95
+   }
+  },
+  {
+   "embed_model": "nomic-embed-text",
+   "rerank": true,
+   "questions": 70,
+   "summary": {
+    "baseline": {
+     "hit_rate": 0.843,
+     "term_recall": 0.902,
+     "seconds_per_query": 18.93
+    },
+    "grace": {
+     "hit_rate": 0.886,
+     "term_recall": 0.94,
+     "seconds_per_query": 21.01
+    },
+    "peak_python_rss_gb": 2.59,
+    "lowest_free_ram_gb": 1.79
+   }
+  },
+  {
+   "embed_model": "qwen3-embedding:0.6b",
+   "rerank": false,
+   "questions": 70,
+   "summary": {
+    "baseline": {
+     "hit_rate": 0.743,
+     "term_recall": 0.832,
+     "seconds_per_query": 0.63
+    },
+    "grace": {
+     "hit_rate": 0.729,
+     "term_recall": 0.827,
+     "seconds_per_query": 0.76
+    },
+    "peak_python_rss_gb": 1.04,
+    "lowest_free_ram_gb": 3.41
+   }
+  },
+  {
+   "embed_model": "qwen3-embedding:0.6b",
+   "rerank": true,
+   "questions": 70,
+   "summary": {
+    "baseline": {
+     "hit_rate": 0.8,
+     "term_recall": 0.874,
+     "seconds_per_query": 20.67
+    },
+    "grace": {
+     "hit_rate": 0.829,
+     "term_recall": 0.899,
+     "seconds_per_query": 6.88
+    },
+    "peak_python_rss_gb": 2.59,
+    "lowest_free_ram_gb": 1.99,
+    "rerank": {
+     "rerank_pairs_scored": 1812,
+     "rerank_cache_hits": 1130,
+     "seconds_per_scored_pair": 1.008
+    }
+   }
+  },
+  {
+   "embed_model": "embeddinggemma",
+   "rerank": false,
+   "questions": 70,
+   "summary": {
+    "baseline": {
+     "hit_rate": 0.771,
+     "term_recall": 0.854,
+     "seconds_per_query": 0.64
+    },
+    "grace": {
+     "hit_rate": 0.814,
+     "term_recall": 0.883,
+     "seconds_per_query": 0.72
+    },
+    "peak_python_rss_gb": 2.1,
+    "lowest_free_ram_gb": 2.02
+   }
+  },
+  {
+   "embed_model": "embeddinggemma",
+   "rerank": true,
+   "questions": 70,
+   "summary": {
+    "baseline": {
+     "hit_rate": 0.886,
+     "term_recall": 0.926,
+     "seconds_per_query": 9.5
+    },
+    "grace": {
+     "hit_rate": 0.914,
+     "term_recall": 0.95,
+     "seconds_per_query": 3.64
+    },
+    "peak_python_rss_gb": 2.29,
+    "lowest_free_ram_gb": 1.89,
+    "rerank": {
+     "rerank_pairs_scored": 905,
+     "rerank_cache_hits": 2037,
+     "seconds_per_scored_pair": 0.914
+    }
+   }
+  }
+ ]
+}

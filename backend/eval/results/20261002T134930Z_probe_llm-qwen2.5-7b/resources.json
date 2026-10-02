@@ -1,0 +1,21 @@
+[
+ {
+  "before_run": {
+   "gpu_used_mb": 1127.0,
+   "ram_used_gb": 13.93,
+   "ram_available_gb": 2.49,
+   "ollama_rss_gb": 0.69,
+   "python_rss_gb": 0.19
+  },
+  "peak": {
+   "gpu_used_mb": 5410.0,
+   "ram_used_gb": 16.29,
+   "ram_available_gb": 0.13,
+   "ollama_rss_gb": 5.08,
+   "python_rss_gb": 0.29,
+   "min_ram_available_gb": 0.13
+  },
+  "peak_gpu_above_baseline_mb": 4283,
+  "samples": 374
+ }
+]

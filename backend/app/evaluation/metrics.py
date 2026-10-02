@@ -20,7 +20,7 @@ from typing import Any, Dict, Iterable, List, Literal, Optional
 from pydantic import BaseModel, Field
 
 from app.config.settings import settings
-from app.llm.provider import get_llm_provider
+from app.llm.provider import get_judge_provider
 
 # "no" as a key term means the answer must say there is none ("no overlap", "do not share")
 _NEGATIVE = re.compile(r"\b(no|none|not|neither|nor)\b", re.IGNORECASE)
@@ -115,7 +115,7 @@ async def answer_correctness(question: str, expected: str, answer: str) -> Dict[
         'Return JSON: {"verdict": "<correct | partial | incorrect>", "reason": "<one short sentence>"}'
     )
     try:
-        result = await get_llm_provider().generate_structured(
+        result = await get_judge_provider().generate_structured(
             prompt=prompt, output_model=_Verdict, system_prompt=_JUDGE_SYSTEM,
             temperature=0.0, max_tokens=150,
         )

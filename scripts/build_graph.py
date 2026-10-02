@@ -286,7 +286,7 @@ if __name__ == "__main__":
 
     if args.model:
         from app.config.settings import settings
-        settings.ollama_model = args.model
+        settings.llm_model = args.model
         print(f"🤖 Using model: {args.model}")
 
     results = asyncio.run(run_graph_pipeline(force=args.force, single_doc=args.doc))

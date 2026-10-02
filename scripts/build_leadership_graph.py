@@ -59,7 +59,7 @@ async def _release_ollama_memory() -> None:
         async with httpx.AsyncClient(timeout=30) as client:
             await client.post(
                 f"{settings.ollama_base_url.rstrip('/')}/api/generate",
-                json={"model": settings.ollama_model, "keep_alive": 0},
+                json={"model": settings.llm_model, "keep_alive": 0},
             )
     except httpx.HTTPError:
         pass  # best effort: the build still works, just with more memory in use

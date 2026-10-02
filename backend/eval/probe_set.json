@@ -1,0 +1,565 @@
+{
+ "version": "1.0",
+ "created": "2026-10-02",
+ "review_status": "derived",
+ "description": "Phase 2 probe set for choosing models and retrieval: items copied verbatim from the OLD eval sets (eval_set.json, heldout_set.json v1) — never from the frozen held-out v3. Groups: company identification (5), reworded roles (4), charts (8), plain text (10).",
+ "items": [
+  {
+   "id": "HO-01",
+   "category": "implicit_company",
+   "difficulty": "hard",
+   "question": "What were the pivotal strategic decisions that allowed the company to anticipate the AI boom and become the dominant supplier for data centers?",
+   "expected_answer": "NVIDIA. Its 10-K says it pioneered accelerated computing: it invented the GPU in 1999, introduced CUDA in 2006 (opening GPU parallel processing to compute-intensive applications and paving the way for modern AI), has invested over $76.7 billion in R&D, and built a full-stack, data-center-scale platform of hardware, systems, software and AI models.",
+   "key_terms": [
+    "NVIDIA",
+    "CUDA|accelerated computing|platform strategy|full-stack"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-NVDA-10-K-2026"
+   ],
+   "probe_group": "company_identification"
+  },
+  {
+   "id": "HO-02",
+   "category": "implicit_company",
+   "difficulty": "medium",
+   "question": "In what year did the company that invented the GPU introduce CUDA?",
+   "expected_answer": "2006 (NVIDIA, which invented the GPU in 1999).",
+   "key_terms": [
+    "2006"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-NVDA-10-K-2026"
+   ],
+   "probe_group": "company_identification"
+  },
+  {
+   "id": "HO-03",
+   "category": "implicit_company",
+   "difficulty": "medium",
+   "question": "In which Texas cities is the company headquartered in Dallas ramping its newest 300mm wafer fabs?",
+   "expected_answer": "Texas Instruments: Richardson and Sherman, Texas (plus Lehi, Utah).",
+   "key_terms": [
+    "Richardson",
+    "Sherman"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-TXN-10-K-2026"
+   ],
+   "probe_group": "company_identification"
+  },
+  {
+   "id": "HO-04",
+   "category": "implicit_company",
+   "difficulty": "easy",
+   "question": "Under which brands does the company that makes DRAM, NAND and NOR memory sell its products?",
+   "expected_answer": "Micron sells through its Micron and Crucial brands.",
+   "key_terms": [
+    "Crucial"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-MU-10-K-2025"
+   ],
+   "probe_group": "company_identification"
+  },
+  {
+   "id": "HO-05",
+   "category": "implicit_company",
+   "difficulty": "medium",
+   "question": "What kinds of solutions does the company headquartered in Milpitas, California provide?",
+   "expected_answer": "KLA provides advanced process control and process-enabling solutions for manufacturing wafers, reticles/masks, chips, packaged ICs and PCBs.",
+   "key_terms": [
+    "process control|process-enabling"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-KLAC-10-K-2026"
+   ],
+   "probe_group": "company_identification"
+  },
+  {
+   "id": "HO-13",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Who runs Qualcomm's finances?",
+   "expected_answer": "Akash Palkhiwala, Qualcomm's Chief Financial Officer.",
+   "key_terms": [
+    "Palkhiwala"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-QCOM-10-K-2025"
+   ],
+   "probe_group": "role_wording"
+  },
+  {
+   "id": "HO-14",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Who heads KLA?",
+   "expected_answer": "Richard P. Wallace, President and CEO.",
+   "key_terms": [
+    "Wallace"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-KLAC-10-K-2026"
+   ],
+   "probe_group": "role_wording"
+  },
+  {
+   "id": "HO-15",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Name the chief executive of Lam Research.",
+   "expected_answer": "Timothy M. Archer.",
+   "key_terms": [
+    "Archer"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-LRCX-10-K-2026"
+   ],
+   "probe_group": "role_wording"
+  },
+  {
+   "id": "HO-16",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Who is the finance chief at Texas Instruments?",
+   "expected_answer": "Rafael Lizardi, Chief Financial Officer.",
+   "key_terms": [
+    "Lizardi"
+   ],
+   "required_tools": [
+    "graph"
+   ],
+   "ideal_path": [
+    "graph"
+   ],
+   "source_documents": [
+    "DOC-TXN-10-K-2026"
+   ],
+   "probe_group": "role_wording"
+  },
+  {
+   "id": "EV-33",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "Which indices does NVIDIA's stock performance graph compare its common stock against?",
+   "expected_answer": "The S&P 500 Index and the Nasdaq 100 Index.",
+   "key_terms": [
+    "S&P 500",
+    "Nasdaq 100"
+   ],
+   "required_tools": [
+    "vision"
+   ],
+   "ideal_path": [
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-NVDA-10-K-2026"
+   ],
+   "probe_group": "chart"
+  },
+  {
+   "id": "EV-34",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "What does AMD compare its stock against in its cumulative total return graph?",
+   "expected_answer": "The S&P 500 Index and the S&P 500 Semiconductors Index.",
+   "key_terms": [
+    "S&P 500",
+    "Semiconductors"
+   ],
+   "required_tools": [
+    "vision"
+   ],
+   "ideal_path": [
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-AMD-10-K-2026"
+   ],
+   "probe_group": "chart"
+  },
+  {
+   "id": "EV-35",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "Which indices appear in Applied Materials' stockholder return graph?",
+   "expected_answer": "The Standard & Poor's 500 Stock Index and the PHLX Semiconductor Index.",
+   "key_terms": [
+    "S&P 500",
+    "PHLX Semiconductor"
+   ],
+   "required_tools": [
+    "vision"
+   ],
+   "ideal_path": [
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-AMAT-10-K-2025"
+   ],
+   "probe_group": "chart"
+  },
+  {
+   "id": "EV-36",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "What benchmarks does Broadcom's total return graph use?",
+   "expected_answer": "The S&P 500 Index and the NASDAQ 100 Index.",
+   "key_terms": [
+    "S&P 500",
+    "NASDAQ 100"
+   ],
+   "required_tools": [
+    "vision"
+   ],
+   "ideal_path": [
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-AVGO-10-K-2025"
+   ],
+   "probe_group": "chart"
+  },
+  {
+   "id": "EV-37",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "Which semiconductor index does Micron's performance graph include?",
+   "expected_answer": "The Philadelphia Semiconductor Index (SOX), alongside the S&P 500 Composite Index.",
+   "key_terms": [
+    "Philadelphia Semiconductor"
+   ],
+   "required_tools": [
+    "vision"
+   ],
+   "ideal_path": [
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-MU-10-K-2025"
+   ],
+   "probe_group": "chart"
+  },
+  {
+   "id": "EV-38",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "Which three indices does Lam Research's performance graph track?",
+   "expected_answer": "The Philadelphia Semiconductor Sector Total Return Index, the Nasdaq Composite Total Return index, and the S&P 500 (TR) index.",
+   "key_terms": [
+    "Philadelphia Semiconductor",
+    "Nasdaq Composite",
+    "S&P 500"
+   ],
+   "required_tools": [
+    "vision"
+   ],
+   "ideal_path": [
+    "vision"
+   ],
+   "source_documents": [
+    "DOC-LRCX-10-K-2026"
+   ],
+   "probe_group": "chart"
+  },
+  {
+   "id": "HO-24",
+   "category": "chart_interpretation",
+   "difficulty": "medium",
+   "question": "Against which benchmarks does KLA compare its five-year stockholder return?",
+   "expected_answer": "The S&P 500 Index and the Philadelphia Semiconductor Index (PHLX).",
+   "key_terms": [
+    "S&P 500",
+    "Philadelphia Semiconductor|PHLX"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-KLAC-10-K-2026"
+   ],
+   "probe_group": "chart"
+  },
+  {
+   "id": "HO-25",
+   "category": "chart_interpretation",
+   "difficulty": "hard",
+   "question": "According to KLA's performance graph, what was a $100 investment in KLA stock in June 2021 worth by June 2026?",
+   "expected_answer": "$978.58 (versus $187.57 for the S&P 500 and $449.45 for the PHLX Semiconductor index).",
+   "key_terms": [
+    "978"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-KLAC-10-K-2026"
+   ],
+   "probe_group": "chart"
+  },
+  {
+   "id": "EV-01",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Which firm is NVIDIA's independent registered public accounting firm?",
+   "expected_answer": "PricewaterhouseCoopers LLP.",
+   "key_terms": [
+    "PricewaterhouseCoopers"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-NVDA-10-K-2026"
+   ],
+   "probe_group": "plain_text"
+  },
+  {
+   "id": "EV-02",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Which accounting firm audits Intel's financial statements?",
+   "expected_answer": "Ernst & Young LLP.",
+   "key_terms": [
+    "Ernst & Young"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-INTC-10-K-2026"
+   ],
+   "probe_group": "plain_text"
+  },
+  {
+   "id": "EV-06",
+   "category": "direct_factual",
+   "difficulty": "easy",
+   "question": "Which audit firm audits Applied Materials?",
+   "expected_answer": "KPMG LLP.",
+   "key_terms": [
+    "KPMG"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-AMAT-10-K-2025"
+   ],
+   "probe_group": "plain_text"
+  },
+  {
+   "id": "EV-19",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "What was AMD's total net revenue for fiscal 2025?",
+   "expected_answer": "$34,639 million (up from $25,785 million in 2024).",
+   "key_terms": [
+    "34,639|34.6 billion|34.64 billion"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-AMD-10-K-2026"
+   ],
+   "probe_group": "plain_text"
+  },
+  {
+   "id": "EV-21",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "What revenue did Micron report for fiscal 2025?",
+   "expected_answer": "$37,378 million (up from $25,111 million in fiscal 2024).",
+   "key_terms": [
+    "37,378|37.4 billion|37.38 billion"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-MU-10-K-2025"
+   ],
+   "probe_group": "plain_text"
+  },
+  {
+   "id": "EV-23",
+   "category": "financial_metric",
+   "difficulty": "medium",
+   "question": "What were KLA's total revenues for fiscal 2026?",
+   "expected_answer": "$13,579,476 thousand (about $13.58 billion), up from $12,156,162 thousand in fiscal 2025.",
+   "key_terms": [
+    "13,579,476|13.6 billion|13.58 billion"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-KLAC-10-K-2026"
+   ],
+   "probe_group": "plain_text"
+  },
+  {
+   "id": "EV-42",
+   "category": "mixed_text_graph",
+   "difficulty": "hard",
+   "question": "Who is Texas Instruments' CEO, and why does TI invest in 300mm manufacturing capacity?",
+   "expected_answer": "Haviv Ilan is CEO; TI invests in 300mm capacity for a manufacturing cost advantage — an unpackaged chip on a 300mm wafer costs about 40% less than on a 200mm wafer.",
+   "key_terms": [
+    "Ilan",
+    "300mm",
+    "40%"
+   ],
+   "required_tools": [
+    "graph",
+    "vector"
+   ],
+   "ideal_path": [
+    "graph",
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-TXN-10-K-2026"
+   ],
+   "probe_group": "plain_text"
+  },
+  {
+   "id": "EV-43",
+   "category": "mixed_text_graph",
+   "difficulty": "hard",
+   "question": "Who is Intel's current CEO, and what does Intel say about export controls?",
+   "expected_answer": "Lip-Bu Tan is CEO; Intel cites international trade policies such as tariffs and export controls as risks that could affect its business.",
+   "key_terms": [
+    "Lip-Bu Tan",
+    "export control"
+   ],
+   "required_tools": [
+    "graph",
+    "vector"
+   ],
+   "ideal_path": [
+    "graph",
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-INTC-10-K-2026",
+    "DOC-INTC-DEF14A-2026"
+   ],
+   "probe_group": "plain_text"
+  },
+  {
+   "id": "HO-08",
+   "category": "strategy_narrative",
+   "difficulty": "easy",
+   "question": "How large does NVIDIA say its CUDA developer community is?",
+   "expected_answer": "Over 7.5 million developers worldwide use CUDA and NVIDIA's other software tools.",
+   "key_terms": [
+    "7.5 million"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-NVDA-10-K-2026"
+   ],
+   "probe_group": "plain_text"
+  },
+  {
+   "id": "HO-10",
+   "category": "strategy_narrative",
+   "difficulty": "easy",
+   "question": "How does Applied Materials describe its role in the semiconductor industry?",
+   "expected_answer": "It is the leader in materials engineering solutions used to produce virtually every semiconductor in the world.",
+   "key_terms": [
+    "materials engineering"
+   ],
+   "required_tools": [
+    "vector"
+   ],
+   "ideal_path": [
+    "vector"
+   ],
+   "source_documents": [
+    "DOC-AMAT-10-K-2025"
+   ],
+   "probe_group": "plain_text"
+  }
+ ]
+}

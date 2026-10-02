@@ -1,0 +1,33 @@
+[
+ {
+  "before_run": {
+   "gpu_used_mb": 726.0,
+   "ram_used_gb": 11.48,
+   "ram_available_gb": 4.93,
+   "ollama_rss_gb": 0.07,
+   "python_rss_gb": 0.19
+  },
+  "peak": {
+   "gpu_used_mb": 5409.0,
+   "ram_used_gb": 16.13,
+   "ram_available_gb": 0.28,
+   "ollama_rss_gb": 5.48,
+   "python_rss_gb": 0.29,
+   "min_ram_available_gb": 0.28
+  },
+  "peak_gpu_above_baseline_mb": 4683,
+  "samples": 266,
+  "ollama_models": {
+   "nomic-embed-text:latest": {
+    "size_gb": 0.32,
+    "gpu_share": 1.0,
+    "context_length": 2048
+   },
+   "qwen3.5:4b": {
+    "size_gb": 3.27,
+    "gpu_share": 1.0,
+    "context_length": 8192
+   }
+  }
+ }
+]

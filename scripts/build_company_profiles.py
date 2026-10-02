@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 
 from app.config.settings import settings  # noqa: E402
-from app.llm.provider import get_llm_provider  # noqa: E402
+from app.llm.provider import get_embedder, get_llm_provider  # noqa: E402
 from app.tools.vector_search_tool import _parent_texts, expand_to_sentences  # noqa: E402
 from app.vector.chroma_client import chroma_client  # noqa: E402
 
@@ -48,9 +48,9 @@ async def main() -> None:
     llm = get_llm_provider()
     profiles = {}
     for ticker, rec in sorted(latest.items()):
-        query = (f"{settings.embedding_query_prefix}{rec['company']} business overview: what the company does, "
+        query = (f"{settings.embed_query_prefix}{rec['company']} business overview: what the company does, "
                  f"its products, platforms and the markets it serves")
-        embedding = (await llm.embed([query]))[0]
+        embedding = (await get_embedder().embed([query]))[0]
         hits = collection.query(query_embeddings=[embedding], n_results=12,
                                 where={"document_id": rec["document_id"]},
                                 include=["documents", "metadatas"])

@@ -20,7 +20,8 @@ from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 
 from app.config.settings import settings
-from app.llm.provider import get_llm_provider
+from app.llm import stats as llm_stats
+from app.llm.provider import get_llm_provider, parse_json_object
 from app.models.provenance import Claim
 from app.models.retrieval import SourceReference, SubQuestion, ToolResult
 from app.provenance.validator import validate_claims
@@ -305,7 +306,7 @@ _MAP_ITEM_CHARS = 900
 
 def _prompt_char_budget(max_output_tokens: int) -> int:
     """Characters a prompt may use so prompt + output fit in the context window."""
-    available_tokens = settings.ollama_num_ctx - max_output_tokens - 64  # margin for chat template
+    available_tokens = settings.llm_num_ctx - max_output_tokens - 64  # margin for chat template
     return int(available_tokens * _CHARS_PER_TOKEN)
 
 
@@ -436,6 +437,11 @@ def _build_retry_prompt(
     )
 
 
+def _parse_json_counted(raw_response: str) -> tuple[Dict[str, Any], str]:
+    """(object, "ok" | "repaired") via the shared parser; raises ValueError if unrecoverable."""
+    return parse_json_object(raw_response)
+
+
 def _parse_json_response(raw_response: str) -> Dict[str, Any]:
     """Extract the JSON object from a model response (tolerates ``` fences and chatter)."""
     json_str = raw_response.strip()
@@ -523,6 +529,7 @@ async def _synthesize_sub_question(
     prompt = _build_map_prompt(question, sq_text, _format_evidence(items), [it.evidence_id for it in items])
 
     invalid_ids: set = set()
+    json_counted = False   # one JSON outcome per map request (a citation retry is not a JSON failure)
     for attempt in range(2):
         try:
             raw = await llm.generate(
@@ -532,9 +539,16 @@ async def _synthesize_sub_question(
                 max_tokens=_MAP_MAX_TOKENS,
                 format="json",
             )
-            parsed = SubQuestionSynthesis.model_validate(_parse_json_response(raw))
+            obj, how = _parse_json_counted(raw)
+            parsed = SubQuestionSynthesis.model_validate(obj)
+            if not json_counted:
+                llm_stats.record_json("retried_ok" if attempt else ("ok" if how == "ok" else "repaired"))
+                json_counted = True
         except Exception as e:  # malformed JSON / validation: retry once, then give up on this SQ
             logger.warning("synthesis_map_failed", sq_id=sq_id, attempt=attempt + 1, error=str(e))
+            if attempt == 1 and not json_counted:
+                llm_stats.record_json("failed")
+                json_counted = True
             continue
 
         invalid_ids = set()
@@ -584,9 +598,12 @@ async def _summarize(llm: Any, question: str, groups: List[Dict[str, Any]]) -> s
             max_tokens=_SUMMARY_MAX_TOKENS,
             format="json",
         )
-        summary = SynthesisSummary.model_validate(_parse_json_response(raw)).summary.strip()
+        obj, how = _parse_json_counted(raw)
+        summary = SynthesisSummary.model_validate(obj).summary.strip()
+        llm_stats.record_json("ok" if how == "ok" else "repaired")
         return "" if _is_template_echo(summary) else summary
     except Exception as e:
+        llm_stats.record_json("failed")
         logger.warning("synthesis_summary_failed", error=str(e))
         return ""
 

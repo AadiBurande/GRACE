@@ -88,6 +88,7 @@ class TestRetrieval:
     async def test_comparison_queries_each_company(self, monkeypatch):
         coll = _Collection()
         monkeypatch.setattr(vs, "get_llm_provider", lambda: _LLM())
+        monkeypatch.setattr(vs, "get_embedder", lambda: _LLM())
         monkeypatch.setattr(vs.chroma_client, "get_or_create_collection", lambda *a, **k: coll)
         monkeypatch.setattr(vs.settings, "retrieval_section_boost", False)
 
@@ -102,6 +103,7 @@ class TestRetrieval:
     async def test_company_from_prior_findings_when_question_names_none(self, monkeypatch):
         coll = _Collection()
         monkeypatch.setattr(vs, "get_llm_provider", lambda: _LLM())
+        monkeypatch.setattr(vs, "get_embedder", lambda: _LLM())
         monkeypatch.setattr(vs.chroma_client, "get_or_create_collection", lambda *a, **k: coll)
 
         r = await vs.run_vector_search("Which foundries does it use?", context="[Prior finding]: Intel's CEO is Lip-Bu Tan")

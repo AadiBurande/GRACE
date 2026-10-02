@@ -20,10 +20,11 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from app.config.settings import settings
-from app.llm.provider import get_llm_provider
+from app.llm.provider import get_embedder, get_llm_provider
 from app.models.retrieval import SourceReference, ToolName, ToolResult
 from app.tools.leadership_query import companies_in
 from app.utils.logging import get_logger
+from app.vector.reranker import rerank_scores, reranker_enabled
 from app.vector.chroma_client import chroma_client
 
 logger = get_logger(__name__)
@@ -289,6 +290,39 @@ def _query(collection: Any, embedding: List[float], where: Optional[Dict[str, An
     return {k: list((r.get(k) or [[]])[0]) for k in ("documents", "metadatas", "distances", "ids")}
 
 
+async def _rerank_hits(
+    question: str,
+    documents: List[str],
+    metadatas: List[Dict[str, Any]],
+    distances: List[float],
+    ids: List[str],
+    tickers: List[str],
+) -> tuple[List[str], List[Dict[str, Any]], List[float], List[str]]:
+    """Keep the RERANK_TOP_N chunks the cross-encoder scores highest.
+
+    With several companies, each keeps its share (as in retrieval), so a
+    comparison never loses one side. Distances become 1 - rerank score, so
+    downstream ordering (synthesis keeps the most "similar" items) follows
+    the reranker.
+    """
+    scores = await rerank_scores(question, documents)
+    groups: Dict[str, List[int]] = {}
+    for i, meta in enumerate(metadatas):
+        key = "all"
+        if len(tickers) > 1:
+            parts = (meta.get("document_id") or "").split("-")
+            key = parts[1] if len(parts) > 2 else "other"
+        groups.setdefault(key, []).append(i)
+    n = settings.rerank_top_n
+    per_group = n if len(groups) == 1 else max(MIN_PER_COMPANY_K, n // len(groups))
+    keep: List[int] = []
+    for members in groups.values():
+        keep += sorted(members, key=lambda i: scores[i], reverse=True)[:per_group]
+    keep.sort(key=lambda i: scores[i], reverse=True)
+    return ([documents[i] for i in keep], [metadatas[i] for i in keep],
+            [round(1.0 - scores[i], 4) for i in keep], [ids[i] for i in keep])
+
+
 async def run_vector_search(
     question: str,
     top_k: int = DEFAULT_TOP_K,
@@ -359,13 +393,13 @@ async def run_vector_search(
             query_text = f"{context}\n\n{question}"
 
         # 1. Generate embedding for the query (plus a filing-language passage when expanding)
-        llm = get_llm_provider()
+        llm = get_embedder()
         if expand_query is None:
             expand_query = settings.retrieval_query_expansion and bool(_NARRATIVE_Q.search(question))
         passage = await filing_language_passage(question) if expand_query else ""
-        texts = [settings.embedding_query_prefix + query_text]
+        texts = [settings.embed_query_prefix + query_text]
         if passage:
-            texts.append(settings.embedding_document_prefix + passage)
+            texts.append(settings.embed_document_prefix + passage)
         embeddings = await llm.embed(texts)
         query_embedding = embeddings[0]
 
@@ -381,6 +415,9 @@ async def run_vector_search(
                 [d for d in matched_doc_ids if d.startswith(f"DOC-{t}-")] or None for t in tickers
             ]
         per_group_k = top_k if len(groups) == 1 else max(MIN_PER_COMPANY_K, top_k // len(groups))
+        if reranker_enabled():
+            # Over-fetch: the cross-encoder picks the final chunks from these candidates
+            per_group_k = max(per_group_k, settings.rerank_candidates)
 
         best: Dict[str, tuple] = {}         # chunk id → (doc, meta, distance, id)
         question_best_distance = 1.0        # tool confidence uses the question's own match
@@ -466,6 +503,11 @@ async def run_vector_search(
                     )
             except Exception as boost_err:
                 logger.warning("section_boost_error", error=str(boost_err))
+
+        # 3b. Rerank with the cross-encoder (the same reranker the baseline uses)
+        if reranker_enabled() and documents:
+            documents, metadatas, distances, ids = await _rerank_hits(
+                question, documents, metadatas, distances, ids, tickers)
 
         # 4. Parent expansion — widen each hit to whole sentences from its parent chunk
         if expand_parents and documents:

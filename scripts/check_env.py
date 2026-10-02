@@ -136,8 +136,8 @@ def check_pipeline_config() -> dict:
     try:
         from app.config.settings import settings
         return {
-            "ollama_model": settings.ollama_model,
-            "ollama_embedding_model": settings.ollama_embedding_model,
+            "llm_model": settings.llm_model,
+            "embed_model": settings.embed_model,
             "ollama_base_url": settings.ollama_base_url,
             "confidence_threshold": settings.confidence_threshold,
             "max_escalations_per_sq": settings.max_escalations_per_sq,

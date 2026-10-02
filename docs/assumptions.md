@@ -20,9 +20,10 @@ This document records assumptions and decisions made under ambiguity that affect
 
 ## Models and hardware
 
-1. **Hardware.** RTX 4050 (6 GB VRAM), ~16 GB RAM. The context window is kept at 4096 tokens; prompts are fitted to it explicitly (Ollama silently truncates the start of an oversized prompt).
-2. **LLM.** Everything — agent, synthesis, confidence scoring, evaluation judge — runs on `qwen2.5:7b` via Ollama; embeddings use `nomic-embed-text`. The OpenAI/Anthropic providers exist behind the same interface but are not used for the reported results.
-3. **Memory.** The Ollama runner's memory grows over long batch runs; batch scripts unload the model between filings. Python processes set `OPENBLAS_NUM_THREADS=1` (OpenBLAS thread start-up otherwise fails on this machine when memory is tight).
+1. **Hardware.** RTX 4050 (6 GB VRAM, ~1.1 GB of it taken by the desktop), ~16 GB RAM. The context window is set explicitly (`LLM_NUM_CTX`, 8192 tokens since Phase 2; 4096 before); prompts are fitted to it (Ollama silently truncates the start of an oversized prompt). At 8192 tokens `qwen2.5:7b` needs 5.4 GB and runs 24% on the CPU.
+2. **Models are roles.** LLM (planning, routing, scoring, answers), vision, embeddings and reranker are each configured in `.env` with a provider (`ollama`, `llamacpp` = any OpenAI-compatible server, `api`, or `auto`). `auto` uses the API model only when a key is set **and** the API answers a health check, decided once per process; otherwise local Ollama. Embeddings never switch automatically: the index is tied to its embedding model, and runs refuse an index built with another one. Results up to v2 and held-out v1 used `qwen2.5:7b`, `qwen2.5vl:3b` and `nomic-embed-text` for everything, including the judge.
+3. **Fixed judge for model comparisons.** Answers are generated first (`--no-judge`), then every run is graded by the same judge model (`--judge-only --judge-model`), so the judge never changes with the model under test. Each run records its exact models in `model_config.json` and cannot be resumed with different ones.
+4. **Memory.** The Ollama runner's memory grows over long batch runs; batch scripts unload the model between filings. Python processes set `OPENBLAS_NUM_THREADS=1` (OpenBLAS thread start-up otherwise fails on this machine when memory is tight).
 
 ## Evaluation
 
@@ -30,7 +31,9 @@ This document records assumptions and decisions made under ambiguity that affect
 2. **Ablation F.** The spec lists modes D and F both as "full system". F is used instead to ablate schema-guided decomposition, so each research contribution has its own ablation: B (no escalation, #2), E (no temporal graph, #3), F (no schema guidance, #1).
 3. **RAGAS.** Faithfulness, answer relevancy and context precision are implemented in `app/evaluation/ragas_eval.py` following the RAGAS definitions, not through the `ragas` package: ragas 0.3.1 fails to import against the installed langchain-community 0.4, and downgrading langchain risked the LangGraph orchestrator. The judge is the local model; report them as "RAGAS metrics (reimplemented, local judge)".
 4. **Answer correctness** is an LLM verdict (correct / partial / incorrect against the reference answer), complemented by deterministic key-term recall.
-5. **Held-out set.** 25 questions (`backend/data/evaluation/heldout_set.json`) phrased unlike the eval set, checked against the filings like the eval set, and never used for tuning. Fixes are judged on the eval set and confirmed on the held-out set.
+5. **Held-out set.** 25 questions (`backend/data/evaluation/heldout_set.json`) phrased unlike the eval set, checked against the filings like the eval set, and never used for tuning. Fixes are judged on the eval set and confirmed on the held-out set. After its first run these 25 questions count as seen.
+6. **Frozen held-out set v3.** 50 questions (`backend/eval/heldout_v3.jsonl`) written from the filings before any Phase 2-5 change; its SHA-256 is recorded in `backend/eval/ANALYSIS.md` and checked by a unit test. Nothing is tuned against it.
+7. **Phase 2 probe set.** Model and retrieval choices are made on `backend/eval/probe_set.json`, 27 questions copied from the old sets only. The chart-reading benchmark (`scripts/eval_vision.py`) uses the previous year's charts of the same kind (2025 10-K stock graphs, 2025 proxies' pay-versus-performance charts), because the 2026 ones are cited by held-out v3.
 
 ## Design decisions
 
