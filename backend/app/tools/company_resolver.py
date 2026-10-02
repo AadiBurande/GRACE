@@ -305,7 +305,9 @@ async def resolve_implicit_company(question: str, score_fn: Optional[ScoreFn] = 
                  else "it is the only indexed company " + " and ".join(stated))
         res = Resolution(True, t, names[t], [names[t]], where, kind="resolved")
     else:
-        res = Resolution(True, candidates=[names[t] for t in list(candidates)[:CANDIDATES_SHOWN]], kind="ambiguous",
+        # Only a stated fact (e.g. the headquarters) makes the remaining companies worth listing
+        shown = [names[t] for t in list(candidates)[:CANDIDATES_SHOWN]] if stated else []
+        res = Resolution(True, candidates=shown, kind="ambiguous",
                          reason="the question doesn't say enough to tell the indexed companies apart"
                          + (f" ({len(candidates)} are {' and '.join(stated)})" if stated else ""))
     logger.info("company_resolution", question=question[:80], constraints=constraints.model_dump(),
@@ -327,8 +329,10 @@ def clarification_answer(res: Resolution) -> str:
         closest = f" The closest are {', '.join(res.candidates)}." if res.candidates else ""
         return (f"This question doesn't name a company, and {res.reason} among the indexed filings.{closest} "
                 "Which company do you mean?")
-    options = ", ".join(res.candidates) if res.candidates else "any of the indexed companies"
+    if not res.candidates:
+        return ("This question doesn't name a company or say enough to identify one among the indexed "
+                "filings. Which company do you mean?")
     return (
         "This question doesn't name a company, and more than one indexed company fits it — "
-        f"it could be about {options}. Which company do you mean?"
+        f"it could be about {', '.join(res.candidates)}. Which company do you mean?"
     )

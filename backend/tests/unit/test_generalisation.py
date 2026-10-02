@@ -153,6 +153,12 @@ class TestDataGroundedResolution:
         res = await cr.resolve_implicit_company("In what year did the company that invented the GPU introduce CUDA?")
         assert res.kind == "ambiguous" and not res.resolved
 
+    async def test_no_description_at_all_asks_without_listing_arbitrary_companies(self, scripted):
+        scripted["constraints"] = cr._Constraints()
+        res = await cr.resolve_implicit_company("What does the company say about tariffs?", score_fn=keyword_scores)
+        assert res.kind == "ambiguous" and res.candidates == []
+        assert "Which company do you mean?" in cr.clarification_answer(res)
+
     async def test_not_triggered_does_no_work(self, scripted):
         assert not (await cr.resolve_implicit_company("Who is NVIDIA's CEO?")).triggered
         assert scripted["extracted"] == 0
