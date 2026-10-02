@@ -138,9 +138,11 @@ async def extract_constraints(question: str) -> _Constraints:
         "- hq_city / hq_state: where the question says it is headquartered (empty if not said)\n"
         "- person: a person the question says works there (empty if none)\n"
         "- descriptors: up to 4 short phrases COPIED from the question that describe the company — what it "
-        "makes, its industry, its history, its market position. Do not include what the question asks you "
-        "to find out (in 'in what year did the company that invented the GPU introduce CUDA', the "
-        "description is 'invented the GPU'; 'introduce CUDA' is what is asked)."
+        "makes, its industry, its history, its market position. Keep a list as one phrase ('makes X, Y and "
+        "Z'). Do not include what the question asks you to find out (in 'in what year did the company that "
+        "invented the GPU introduce CUDA', the description is 'invented the GPU'; 'introduce CUDA' is what "
+        "is asked). A topic the question asks about is not a description: 'what does the company say about "
+        "tariffs?' describes nothing — return no descriptors."
     )
     raw = await get_llm_provider().generate_structured(
         prompt=prompt, output_model=_Constraints, temperature=0.0, max_tokens=200)
@@ -211,34 +213,37 @@ async def description_scores(
     descriptors: List[str], companies: Dict[str, dict], score_fn: Optional[ScoreFn] = None,
     passages_fn: Optional[Callable[[str], Awaitable[List[Tuple[str, str]]]]] = None,
 ) -> Tuple[Dict[str, float], Dict[str, Tuple[str, str]]]:
-    """Per company: the weakest of its best evidence scores over all descriptions (all must hold),
-    and the evidence (document_id, text) behind its weakest description."""
+    """Per company: its best evidence score for the whole description, and that evidence
+    (document_id, text) — from its attributes or from passages of its filings.
+
+    The description is scored as one statement ("The company makes DRAM; makes NAND; …"): split
+    into fragments, each fragment matched weakly and the weakest decided.
+    """
     score_fn = score_fn or rerank_scores
     passages_fn = passages_fn or _filing_passages
     tickers = list(companies)
-    per: Dict[str, List[Tuple[float, str, str]]] = {t: [] for t in tickers}
-    for description in descriptors:
-        query = f"The company {description}"
-        attr_texts = [_attribute_text(companies[t]) for t in tickers]
-        best = {t: (s, companies[t].get("profile_document_id") or "", attr_texts[i])
-                for i, (t, s) in enumerate(zip(tickers, await score_fn(query, attr_texts)))}
-        passages = await passages_fn(description)
-        if passages:
-            for (doc, text), s in zip(passages, await score_fn(query, [p for _, p in passages])):
-                m = re.match(r"DOC-([A-Z]+)-", doc)
-                t = m.group(1) if m else None
-                if t in best and s > best[t][0]:
-                    best[t] = (s, doc, text)
-        for t in tickers:
-            per[t].append(best[t])
-    scores = {t: min(v[0] for v in per[t]) if per[t] else 0.0 for t in tickers}
-    evidence = {t: (min(per[t])[1], min(per[t])[2]) for t in tickers if per[t]}
-    return scores, evidence
+    description = "; ".join(descriptors)
+    query = f"The company {description}"
+    attr_texts = [_attribute_text(companies[t]) for t in tickers]
+    best = {t: (s, companies[t].get("profile_document_id") or "", attr_texts[i])
+            for i, (t, s) in enumerate(zip(tickers, await score_fn(query, attr_texts)))}
+    passages = await passages_fn(description)
+    if passages:
+        for (doc, text), s in zip(passages, await score_fn(query, [p for _, p in passages])):
+            m = re.match(r"DOC-([A-Z]+)-", doc)
+            t = m.group(1) if m else None
+            if t in best and s > best[t][0]:
+                best[t] = (s, doc, text)
+    return {t: best[t][0] for t in tickers}, {t: (best[t][1], best[t][2]) for t in tickers}
 
 
-def _quote(text: str, limit: int = 160) -> str:
+def _quote(text: str, description: str = "", limit: int = 180) -> str:
+    """The sentence of the evidence that shares most words with the description, shortened."""
     text = re.sub(r"\s+", " ", text).strip()
-    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
+    words = set(re.findall(r"[a-z0-9]{3,}", description.lower()))
+    sentences = re.split(r"(?<=[.!?])\s+", text) or [text]
+    best = max(sentences, key=lambda s: len(words & set(re.findall(r"[a-z0-9]{3,}", s.lower()))))
+    return best if len(best) <= limit else best[:limit].rsplit(" ", 1)[0] + "…"
 
 
 async def resolve_implicit_company(question: str, score_fn: Optional[ScoreFn] = None) -> Resolution:
@@ -281,13 +286,17 @@ async def resolve_implicit_company(question: str, score_fn: Optional[ScoreFn] = 
             t = matched[0]
             doc, text = evidence[t]
             res = Resolution(True, t, names[t], [names[x] for x in matched[:CANDIDATES_SHOWN]],
-                             f"its filings match \"{'; '.join(constraints.descriptors)}\" — {doc}: \"{_quote(text)}\"",
-                             kind="resolved")
+                             f"its filings match \"{'; '.join(constraints.descriptors)}\" — {doc}: "
+                             f"\"{_quote(text, ' '.join(constraints.descriptors))}\"", kind="resolved")
+        elif matched:
+            res = Resolution(True, candidates=[names[x] for x in matched[:CANDIDATES_SHOWN]], kind="ambiguous",
+                             reason=f"{len(matched)} indexed companies match "
+                                    f"\"{'; '.join(constraints.descriptors)}\" about equally")
         else:
-            shown = matched or ranked
-            res = Resolution(True, candidates=[names[x] for x in shown[:CANDIDATES_SHOWN]], kind="ambiguous",
-                             reason=f"{len(matched) or 'no'} indexed companies clearly match "
-                                    f"\"{'; '.join(constraints.descriptors)}\"")
+            # Nothing clearly matches: say so, and offer the closest companies (if any come near)
+            near = [names[x] for x in ranked if scores[x] >= MIN_MATCH / 5][:CANDIDATES_SHOWN]
+            res = Resolution(True, candidates=near, kind="none",
+                             reason=f"no indexed company clearly matches \"{'; '.join(constraints.descriptors)}\"")
         logger.info("company_resolution_scores", scores={t: round(s, 3) for t, s in scores.items()})
     elif len(candidates) == 1:
         t, a = next(iter(candidates.items()))
@@ -315,8 +324,9 @@ def rewrite_question(question: str, res: Resolution) -> str:
 def clarification_answer(res: Resolution) -> str:
     """Final answer when the company can't be determined from the data."""
     if res.kind == "none":
-        return (f"This question doesn't name a company, and {res.reason} among the indexed filings. "
-                "Please check the description or ask again with the company's name.")
+        closest = f" The closest are {', '.join(res.candidates)}." if res.candidates else ""
+        return (f"This question doesn't name a company, and {res.reason} among the indexed filings.{closest} "
+                "Which company do you mean?")
     options = ", ".join(res.candidates) if res.candidates else "any of the indexed companies"
     return (
         "This question doesn't name a company, and more than one indexed company fits it — "

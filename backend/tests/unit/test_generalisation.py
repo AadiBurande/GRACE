@@ -100,7 +100,8 @@ class TestDataGroundedResolution:
         res = await cr.resolve_implicit_company("What does the company headquartered in Austin make?",
                                                 score_fn=keyword_scores)
         assert res.kind == "none" and not res.candidates
-        assert "no indexed company is headquartered in Austin" in cr.clarification_answer(res)
+        answer = cr.clarification_answer(res)
+        assert "no indexed company is headquartered in Austin" in answer and "Which company do you mean?" in answer
 
     async def test_a_description_only_one_company_meets(self, scripted):
         scripted["constraints"] = cr._Constraints(descriptors=["invented the GPU"])
@@ -121,6 +122,24 @@ class TestDataGroundedResolution:
                                                 score_fn=keyword_scores)
         assert res.kind == "ambiguous"
         assert {"Advanced Micro Devices", "Intel Corporation"} <= set(res.candidates)
+
+    async def test_a_split_list_is_scored_as_one_description(self, scripted):
+        # The model split "makes DRAM, NAND and NOR memory" into fragments; scored together they still fit Micron
+        scripted["constraints"] = cr._Constraints(descriptors=["makes DRAM", "makes NAND", "makes NOR memory"])
+        res = await cr.resolve_implicit_company("Which brands does the company that makes DRAM, NAND and NOR "
+                                                "memory use?", score_fn=keyword_scores)
+        assert res.ticker == "MU"
+
+    async def test_nothing_matching_says_so_and_offers_the_closest(self, scripted):
+        scripted["constraints"] = cr._Constraints(descriptors=["builds rockets"])
+        res = await cr.resolve_implicit_company("What does the company that builds rockets say?",
+                                                score_fn=keyword_scores)
+        assert res.kind == "none" and not res.resolved
+        assert "Which company do you mean?" in cr.clarification_answer(res)
+
+    def test_the_quote_is_the_matching_sentence(self):
+        text = "Age: 62 Director Since: 1993. NVIDIA invented the GPU in 1999. It sells platforms."
+        assert cr._quote(text, "invented the GPU") == "NVIDIA invented the GPU in 1999."
 
     async def test_a_clear_leader_among_several_matches_is_used(self, scripted):
         scripted["constraints"] = cr._Constraints(descriptors=["makes DRAM NAND NOR memory"])
