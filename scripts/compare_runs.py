@@ -11,6 +11,8 @@ records.jsonl, resources.json — and prints a markdown report:
 Usage (from backend/):
     poetry run python ../scripts/compare_runs.py eval/results/<run_7b> eval/results/<run_4b> eval/results/<run_9b>
     ... --out eval/results/phase2_llm_comparison.md
+    # per-question verdict changes between the first two runs (improvements and regressions)
+    poetry run python ../scripts/compare_runs.py eval/results/<before> eval/results/<after> --changes D
 """
 
 from __future__ import annotations
@@ -180,12 +182,39 @@ def report(runs: List[Dict[str, Any]]) -> str:
     return "\n".join(lines) + "\n"
 
 
+_VERDICT = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0}
+
+
+def changes(before: Dict[str, Any], after: Dict[str, Any], mode: str) -> str:
+    """Questions whose verdict changed between two runs in one mode, regressions first."""
+    old = {r["id"]: r for r in before["records"] if r["mode"] == mode}
+    new = {r["id"]: r for r in after["records"] if r["mode"] == mode}
+    rows = []
+    for qid in sorted(old.keys() & new.keys()):
+        a, b = old[qid]["correctness"].get("verdict"), new[qid]["correctness"].get("verdict")
+        if a != b and a in _VERDICT and b in _VERDICT:
+            rows.append((_VERDICT[b] - _VERDICT[a], qid, new[qid].get("category", ""), a, b,
+                         new[qid].get("answer_path", ""), new[qid]["question"][:80]))
+    rows.sort()
+    lines = [f"## Verdict changes in mode {mode}: {before['label']} → {after['label']}", "",
+             f"{sum(1 for r in rows if r[0] > 0)} improved, {sum(1 for r in rows if r[0] < 0)} regressed "
+             f"(of {len(old.keys() & new.keys())} questions in both runs)", "",
+             "| Change | Question | Category | Before | After | Answer path | Text |", "|---|---|---|---|---|---|---|"]
+    lines += [f"| {'+' if d > 0 else '−'}{abs(d):g} | {qid} | {cat} | {a} | {b} | {path or '—'} | {q} |"
+              for d, qid, cat, a, b, path, q in rows]
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("runs", nargs="+", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--changes", metavar="MODE", help="List verdict changes between the first two runs")
     args = parser.parse_args()
-    text = report([load_run(p) for p in args.runs])
+    runs = [load_run(p) for p in args.runs]
+    text = report(runs)
+    if args.changes and len(runs) >= 2:
+        text += "\n" + changes(runs[0], runs[1], args.changes)
     if args.out:
         args.out.write_text(text, encoding="utf-8")
     print(text)
