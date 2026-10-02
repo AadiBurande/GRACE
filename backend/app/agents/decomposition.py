@@ -365,28 +365,44 @@ def ground_in_schema(sub_questions: List[SubQuestion], schema_text: str) -> List
     return sub_questions
 
 
-def keep_person_anchored_whole(
+def keep_role_lookup_whole(
     question: str, sub_questions: List[SubQuestion], schema_text: str
 ) -> List[SubQuestion]:
-    """One graph sub-question for a single-clause, person-anchored leadership question.
+    """One graph sub-question, worded as asked, for a single-clause leadership lookup.
 
-    "Who is the CFO of the company led by Timothy Archer?" is one query over the
-    graph (anchor on the person, then read the asked role). Split in two, the
-    second half ("...whose CEO is the person identified in the previous
-    sub-question") names no one and cannot be answered on its own.
-    Applies only when the live schema holds the leadership relationships.
+    - Person-anchored: "Who is the CFO of the company led by Timothy Archer?" is one
+      query over the graph (anchor on the person, then read the asked role). Split in
+      two, the second half names no one and cannot be answered on its own.
+    - Reworded roles: the role is read from the question's own wording
+      (app.tools.role_wording); the model's rewrite loses it — "Who runs Qualcomm's
+      finances?" came back as "Who is the CEO of Qualcomm?".
+    Only for "who…" lookups (not why/how/describe questions about a leader), and only
+    when the live schema holds the role's relationship for the companies named.
     """
     from app.tools.leadership_query import detect_intent
 
     rel_types = schema_relationship_types(schema_text) or set()
     intent = detect_intent(question)
+    q = question.lower()
     single_clause = question.count("?") <= 1 and not re.search(r"\band\b|;", question)
-    if (intent is None or not intent.anchor_name or not single_clause
-            or not {"HAS_CEO", "HAS_EXECUTIVE"} <= rel_types or len(sub_questions) <= 1):
+    if (intent is None or not single_clause or not {"HAS_CEO", "HAS_EXECUTIVE"} <= rel_types
+            or not _WHO_LOOKUP.search(q) or _NARRATIVE.search(q) or re.search(r"\b(why|how)\b", q)):
         return sub_questions
-    logger.info("decomposition_person_anchored_single", question=question[:80],
-                replaced=len(sub_questions))
+    if intent.anchor_name:
+        if len(sub_questions) <= 1:
+            return sub_questions
+    elif not _usable_relationships(question, {intent.rel_type}, rel_types, schema_relationship_coverage(schema_text)):
+        return sub_questions
+    if len(sub_questions) == 1 and sub_questions[0].question == question \
+            and sub_questions[0].preferred_tool == ToolName.GRAPH_QUERY:
+        return sub_questions
+    logger.info("decomposition_role_lookup_single", question=question[:80], replaced=len(sub_questions),
+                rel_type=intent.rel_type, title=intent.title_filter)
     return [SubQuestion(question=question, preferred_tool=ToolName.GRAPH_QUERY, order=0, status="pending")]
+
+
+# Person-anchored questions were the first case of this rule
+keep_person_anchored_whole = keep_role_lookup_whole
 
 
 # Words that say nothing about a sub-question's topic
@@ -568,7 +584,7 @@ async def decompose_question(
                         )
 
             sub_questions = drop_leaked_sub_questions(question, sub_questions)
-            sub_questions = keep_person_anchored_whole(question, sub_questions, schema_text)
+            sub_questions = keep_role_lookup_whole(question, sub_questions, schema_text)
             sub_questions = keep_narrative_whole(question, sub_questions, schema_text)
             sub_questions = ground_in_schema(sub_questions, schema_text)
             if not settings.vision_enabled:

@@ -183,6 +183,35 @@ class TestPersonAnchoredWhole:
         assert len(keep_person_anchored_whole(q, self._split(), "schema unavailable")) == 2
 
 
+class TestRoleLookupWhole:
+    """A reworded role is read from the question itself; the model's rewrite would lose it."""
+
+    def test_reworded_role_question_stays_whole_on_the_graph(self, monkeypatch):
+        from app.agents.decomposition import keep_role_lookup_whole
+        from app.tools import role_wording
+
+        monkeypatch.setattr(role_wording, "embedding_role", lambda q: "cfo" if "finances" in q else None)
+        q = "Who runs Qualcomm's finances?"
+        rewritten = [SubQuestion(question="Who is the CEO of Qualcomm?", preferred_tool=ToolName.GRAPH_QUERY),
+                     SubQuestion(question="What does Qualcomm disclose about its finances?",
+                                 preferred_tool=ToolName.VECTOR_SEARCH)]
+        assert [(s.question, s.preferred_tool) for s in keep_role_lookup_whole(q, rewritten, SCHEMA)] == [
+            (q, ToolName.GRAPH_QUERY)]
+
+    def test_why_and_how_questions_about_a_leader_are_left_to_decomposition(self):
+        from app.agents.decomposition import keep_role_lookup_whole
+        split = [SubQuestion(question="a", preferred_tool=ToolName.GRAPH_QUERY),
+                 SubQuestion(question="b", preferred_tool=ToolName.VECTOR_SEARCH)]
+        assert len(keep_role_lookup_whole("Why does AMD's CEO emphasize chiplets?", split, SCHEMA)) == 2
+
+    def test_no_graph_coverage_for_the_company_keeps_the_split(self):
+        from app.agents.decomposition import keep_role_lookup_whole
+        schema = SCHEMA.replace(f"HAS_EXECUTIVE: {ALL}", "HAS_EXECUTIVE: NVDA")
+        split = [SubQuestion(question="a", preferred_tool=ToolName.VECTOR_SEARCH),
+                 SubQuestion(question="b", preferred_tool=ToolName.VECTOR_SEARCH)]
+        assert len(keep_role_lookup_whole("Who is the CFO of AMD?", split, schema)) == 2
+
+
 class TestTopicLeak:
     def test_prompt_example_copied_for_an_unrelated_question_is_dropped(self):
         from app.agents.decomposition import drop_leaked_sub_questions
