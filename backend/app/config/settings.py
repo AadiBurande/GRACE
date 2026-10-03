@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from enum import Enum
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -52,6 +52,11 @@ class Settings(BaseSettings):
     llm_base_url: str = ""                   # llamacpp: e.g. http://localhost:8080/v1
     llm_num_ctx: int = 8192
     llm_think: bool = False                  # reasoning mode, for models that have one (qwen3.5)
+    # Sampling for every model call (answers, charts, judge). 0 = greedy decoding: the same input
+    # gives the same output, so two runs differ only where the system does. Empty/None = each call's
+    # own temperature (0.0-0.1). The seed only matters when a temperature above 0 is used.
+    llm_temperature: Optional[float] = 0.0
+    llm_seed: Optional[int] = 42
     # Extra Ollama sampling options for the LLM role, JSON in .env, e.g. {"presence_penalty": 0}
     # (empty = the model's own defaults; logged in every result file)
     llm_options: Dict[str, Any] = {}

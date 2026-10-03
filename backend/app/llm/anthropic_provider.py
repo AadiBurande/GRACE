@@ -45,6 +45,8 @@ class AnthropicProvider(LLMProvider):
             for img in kwargs.get("images") or []
         ]
         content.append({"type": "text", "text": prompt})
+        if settings.llm_temperature is not None:
+            temperature = settings.llm_temperature
         params: Dict[str, Any] = {
             "model": kwargs.get("model", self.model),
             "max_tokens": max_tokens,
@@ -57,7 +59,8 @@ class AnthropicProvider(LLMProvider):
         message = await self._client.messages.create(**params)
         usage = getattr(message, "usage", None)
         stats.record_generation(int(getattr(usage, "input_tokens", 0) or 0), 0.0,
-                                int(getattr(usage, "output_tokens", 0) or 0), time.time() - started)
+                                int(getattr(usage, "output_tokens", 0) or 0), time.time() - started,
+                                truncated=getattr(message, "stop_reason", "") == "max_tokens")
         return "".join(getattr(block, "text", "") for block in message.content
                        if getattr(block, "type", "") == "text")
 

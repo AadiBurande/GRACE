@@ -27,6 +27,8 @@ _SOURCE_TYPE_BY_TOOL = {
 _ROW_PREFIX = re.compile(r"^\s*\d+\.\s*")
 _ROW_FIELD = re.compile(r"(\w+): (.*?)(?=, \w+: |$)")
 # First relationship type in a Cypher pattern: -[:SUPPLIES]-> or -[r:HAS_CEO|BOARD_MEMBER]-
+# "from 2025-01-31 to 2025-03-27" / "from 2025-03-27 to the latest filing" (graph evidence text)
+_FILING_DATES = re.compile(r"from (\S+)(?: to (.+))?$")
 _CYPHER_REL = re.compile(r"\[\s*\w*\s*:\s*([A-Z_][A-Z0-9_|]*)")
 
 
@@ -34,7 +36,7 @@ def _graph_rows(text: str) -> List[Dict[str, str]]:
     rows = []
     for line in text.splitlines():
         line = _ROW_PREFIX.sub("", line.strip())
-        if not line or line.startswith("Found "):
+        if not line or line.startswith(("Found ", "Note:")):
             continue
         fields = dict(_ROW_FIELD.findall(line))
         if fields:
@@ -94,11 +96,18 @@ def build_source_records(evidence_registry: List[Dict[str, Any]]) -> List[Dict[s
             node_ids: List[str] = list(rows[0].values())[:2] if rows else []
             record["node_ids"] = node_ids
             record["relationship"] = rel_match.group(1).split("|")[0] if rel_match else None
-            # Temporal edges: a single-row result carries one validity interval
-            # (multi-row results show valid_from/valid_to per row instead)
-            if len(rows) == 1 and "valid_from" in rows[0]:
-                record["valid_from"] = _null_to_none(rows[0].get("valid_from"))
-                record["valid_to"] = _null_to_none(rows[0].get("valid_to"))
+            # Temporal edges: a single-row result carries one interval of filing dates — the
+            # fact was reported in filings from valid_from to valid_to (None = still reported).
+            # Multi-row results show the dates per row instead. Older saved runs used the raw keys.
+            row = rows[0] if len(rows) == 1 else {}
+            dates = _FILING_DATES.match(row.get("reported_in_filings", ""))
+            if dates:
+                record["valid_from"] = _null_to_none(dates.group(1))
+                until = _null_to_none(dates.group(2))
+                record["valid_to"] = None if until and until.startswith("the latest filing") else until
+            elif "valid_from" in row:
+                record["valid_from"] = _null_to_none(row.get("valid_from"))
+                record["valid_to"] = _null_to_none(row.get("valid_to"))
             source_docs = {r.get("source_document_id") for r in rows if _null_to_none(r.get("source_document_id"))}
             if len(source_docs) == 1:
                 record["document_id"] = source_docs.pop()

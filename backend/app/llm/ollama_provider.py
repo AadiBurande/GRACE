@@ -76,11 +76,15 @@ class OllamaProvider(LLMProvider):
     ) -> str:
         """Generate text with /api/generate."""
         model = kwargs.get("model", self.model)
+        if settings.llm_temperature is not None:
+            temperature = settings.llm_temperature
         options: Dict[str, Any] = {**(self.options or {}),
             "temperature": temperature,
             "num_predict": max_tokens,
             "num_ctx": kwargs.get("num_ctx", self.num_ctx),
         }
+        if settings.llm_seed is not None:
+            options["seed"] = settings.llm_seed
         if isinstance(kwargs.get("options"), dict):
             options.update(kwargs["options"])
 
@@ -119,6 +123,7 @@ class OllamaProvider(LLMProvider):
             prompt_seconds=(result.get("prompt_eval_duration") or 0) / 1e9,
             output_tokens=int(result.get("eval_count") or 0),
             output_seconds=(result.get("eval_duration") or 0) / 1e9,
+            truncated=result.get("done_reason") == "length",
         )
         text = strip_thinking(result.get("response", "") or "")
         logger.info("ollama_generate_response", model=model, response_length=len(text),

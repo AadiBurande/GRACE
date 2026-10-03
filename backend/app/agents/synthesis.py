@@ -24,7 +24,7 @@ from app.llm import stats as llm_stats
 from app.llm.provider import get_llm_provider, parse_json_object
 from app.models.provenance import Claim
 from app.models.retrieval import SourceReference, SubQuestion, ToolResult
-from app.provenance.validator import validate_claims
+from app.provenance.validator import unsupported_numbers, validate_claims
 from app.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -349,6 +349,9 @@ _SYNTHESIS_SYSTEM = (
     "State only facts that are written in the evidence you are given — names, figures, dates, products, "
     "risk descriptions. Never add facts from memory, never round or convert figures, never fabricate. "
     "If the evidence does not answer the question, say so instead of answering a different question. "
+    "Never state a date, year or figure that is not written in the evidence. Dates from the knowledge "
+    "graph are filing dates: if you state one, keep the evidence's own wording ('reported in filings "
+    "from <date> to <date>') and never say a person started, served or left on those dates. "
     "You MUST cite evidence using the exact IDs shown (e.g., E1, E2). "
     "You MUST respond with valid JSON matching the requested schema."
 )
@@ -415,6 +418,10 @@ Verified findings, grouped by sub-question:
 Write a direct answer to the question in 1-2 sentences using ONLY these findings.
 - Start with the answer itself (the name, figure, year or reason asked for) — no preamble.
 - Answer only what was asked: no background, other years, other companies or other details.
+- Use only dates and figures written in the findings, copied exactly; add none of your own, and leave
+  dates out unless the question asks when or about a change over time.
+- A finding worded "reported in filings from … to …" keeps that wording (filing dates, not dates of
+  service): never rewrite it as "served from … to …".
 - If the question compares companies or topics, compare them explicitly.
 - If the question asks about overlap or what is shared, compare the listed names/items and state which
   appear in both lists (or that none do, based on the names listed).
@@ -747,6 +754,13 @@ async def synthesize_answer(
 
     if verified_count:
         summary = await _summarize(llm, question, groups)
+        # The summary may only restate the verified claims: a date or figure of its own is replaced by
+        # the claims themselves (the model once added "reported in filings from 2023 to 2024")
+        verified_text = " ".join(c.claim.rstrip(". ") + "." for g in groups for c in g["claims"] if c.verified)
+        invented = unsupported_numbers(summary, f"{question}\n{verified_text}")
+        if invented:
+            logger.warning("synthesis_summary_unsupported_numbers", numbers=invented, summary=summary[:160])
+            summary = verified_text[:700]
         # "Partial answer" only when part of the question is genuinely unanswered (a
         # "Not found" line follows) — not merely because a confidence score was low
         if gaps:

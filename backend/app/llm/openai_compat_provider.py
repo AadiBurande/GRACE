@@ -14,6 +14,7 @@ from typing import Any, Dict, List, Optional
 
 import httpx
 
+from app.config.settings import settings
 from app.llm import stats
 from app.llm.provider import LLMProvider, strip_thinking
 from app.utils.logging import get_logger
@@ -66,8 +67,12 @@ class OpenAICompatProvider(LLMProvider):
         if system_prompt:
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": content})
+        if settings.llm_temperature is not None:
+            temperature = settings.llm_temperature
         payload: Dict[str, Any] = {"model": kwargs.get("model", self.model), "messages": messages,
                                    "temperature": temperature}
+        if settings.llm_seed is not None:
+            payload["seed"] = settings.llm_seed
         # OpenAI's current models take max_completion_tokens; llama.cpp and others max_tokens
         payload["max_completion_tokens" if self.vendor == "openai" else "max_tokens"] = max_tokens
         if kwargs.get("json_mode") or kwargs.get("format") == "json":
@@ -80,12 +85,14 @@ class OpenAICompatProvider(LLMProvider):
         elapsed = time.time() - started
         timings = data.get("timings") or {}
         usage = data.get("usage") or {}
+        truncated = (data.get("choices") or [{}])[0].get("finish_reason") == "length"
         if timings:
             stats.record_generation(int(timings.get("prompt_n") or 0), (timings.get("prompt_ms") or 0) / 1000,
-                                    int(timings.get("predicted_n") or 0), (timings.get("predicted_ms") or 0) / 1000)
+                                    int(timings.get("predicted_n") or 0), (timings.get("predicted_ms") or 0) / 1000,
+                                    truncated=truncated)
         else:
             stats.record_generation(int(usage.get("prompt_tokens") or 0), 0.0,
-                                    int(usage.get("completion_tokens") or 0), elapsed)
+                                    int(usage.get("completion_tokens") or 0), elapsed, truncated=truncated)
         text = (data.get("choices") or [{}])[0].get("message", {}).get("content") or ""
         return strip_thinking(text)
 

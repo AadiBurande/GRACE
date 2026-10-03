@@ -323,6 +323,9 @@ def describe_models(judge: bool = True) -> Dict[str, Any]:
         out[role] = info
     out["llm"]["think"] = settings.llm_think
     out["llm"]["options"] = settings.llm_options or "model defaults"
+    # One sampling rule for every model call, the judge included
+    out["sampling"] = {"temperature": "per call (0.0-0.1)" if settings.llm_temperature is None
+                       else settings.llm_temperature, "seed": settings.llm_seed}
     out["embed"].update({
         "collection": settings.chroma_collection_name,
         "query_prefix": settings.embed_query_prefix, "document_prefix": settings.embed_document_prefix,

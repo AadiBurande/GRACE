@@ -10,6 +10,48 @@ Run-by-run analyses live next to their results (`backend/eval/results/<run>/ANAL
 | Held-out v1 | `backend/data/evaluation/heldout_set.json` | 25 | Written 2026-10-02 after the generalisation fixes. Inspected after its run (D 0.68 vs A 0.70), so it now counts as development data |
 | **Held-out v3** | `backend/eval/heldout_v3.jsonl` | 50 | **Frozen.** The only set used for the final comparison (Phase 4) |
 
+## Fixed configuration (chosen in Phase 2, used for every later run)
+
+Recorded here so the final comparison names its exact models. Every run also logs them itself in `model_config.json`; evidence for the choice is in `PHASE2_REPORT.md`.
+
+| Role | Model | Details |
+|---|---|---|
+| LLM (planning, routing, scoring, Cypher, answers) | `qwen3.5:4b` via Ollama | 4.7B parameters, Q4_K_M (GGUF); context 8192 tokens; **thinking mode off**; runs fully on the GPU |
+| Vision (charts) | `qwen3.5:4b` (the same loaded model) | context 8192 tokens; thinking off |
+| Embeddings | `embeddinggemma` via Ollama | 307.58M parameters, BF16; context 2048 tokens; query prefix `task: search result \| query: `, document prefix `title: none \| text: `; index `graphrag_chunks_embgemma` (18 776 chunks) |
+| Reranker | `BAAI/bge-reranker-v2-m3` | Q8_0 GGUF (`gpustack/bge-reranker-v2-m3-GGUF`) on the GPU behind Ollama's bundled `llama-server --rerank`; top 20 candidates → top 8; the same for baseline A and GRACE |
+| Judge (evaluation only) | `qwen2.5:7b` via Ollama | 7.6B parameters, Q4_K_M; context 8192 tokens; the same judge for every system and run |
+| Sampling (all model calls, judge included) | temperature 0, seed 42 | set 2026-10-03 after Phase 3 showed 10–20% of verdicts changing between runs of unchanged code at temperature 0.1; other sampling options are the models' defaults |
+
+Hardware: RTX 4050 Laptop (6 GB VRAM), 16 GB RAM, Ollama 0.35. No API model is configured; if one is added, its runs are reported separately.
+
+## Scoring rule for clarification requests (fixed 2026-10-03, before held-out v3 was opened)
+
+GRACE asks which company is meant when a question names none and the data cannot identify one. How that is scored is fixed here, in advance:
+
+- **A question whose reference marks it as ambiguous:** asking for clarification counts as **correct**.
+- **Any other question:** asking for clarification counts as **wrong** — the question was answerable.
+- **The number of clarification requests is reported separately**, per mode, next to the accuracy figures.
+
+How the rule is applied (`app/evaluation/metrics.py`, the same for every mode and run):
+
+- **Clarification request:** an answer of at most 80 words that asks which company is meant ("Which company do you mean?", "please specify the company", "doesn't name a company" and close variants). An answer that goes on to answer the question is not a clarification request, and the judge grades it as usual.
+- **Reference marks ambiguity:** the reference answer says the question is ambiguous or that the right answer is to ask (the words "ambiguous", "clarif…", "ask which", "which company is meant").
+- **Verdict:** set by this rule, not by the judge model, and labelled `judged_by: clarification rule` in the records.
+- **Checked on the old sets only:** exactly one of their 75 references is marked ambiguous (HO-06). Held-out v3 was not opened to write or test the rule.
+
+## Phase 4 protocol (fixed before the run)
+
+1. Verify the SHA-256 of `heldout_v3.jsonl` against the table below; abort on mismatch.
+2. Run modes **A and D three times each** on held-out v3 with the fixed configuration above; run the other ablations (B, C, E, F) once if time allows.
+3. Report, per category **with n**, the **mean and the range** over the three runs; apply the clarification rule above and report clarification requests separately.
+4. Hand-check 20 judge verdicts sampled with a fixed seed and report the disagreement rate.
+5. Nothing is tuned after the held-out set has been run.
+
+## How the temporal graph's dates are reported
+
+Leadership edges carry `valid_from` and `valid_to`. Both are **filing dates**: the date of the first filing that reported the fact and of the first filing that no longer did. Answers, evidence text and the UI word them as "reported in filings from … to …" (or "to the latest filing" while still reported) — never as the dates a person started, served or left. Phase 3 found the earlier wording was graded wrong, correctly (EV-27).
+
 ## Frozen held-out sets
 
 | File | SHA-256 | Frozen | Commit / tag |

@@ -377,24 +377,59 @@ def _build_cypher_prompt(question: str, schema_text: str, context: str = "") -> 
 
 
 
+# Leadership edges are dated by filings, not by events: valid_from is the date of the first
+# filing that reported the fact, valid_to the date of the first filing that no longer did. The
+# evidence text names the dates that way, so an answer cannot present them as the dates a
+# person started or left ("served from 2025-01-31 to 2025-03-27" was judged wrong, rightly).
+# One field per row carries both: "reported_in_filings: from 2025-01-31 to 2025-03-27", followed by
+# "status: current" or "status: earlier" so a "then vs now" question needs no date arithmetic.
+VALIDITY_KEYS = ("valid_from", "valid_to")
+LATEST_FILING = "the latest filing"
+FILING_DATES_NOTE = (
+    "Note: dates are filing dates (when filings reported each fact), not the dates a person started or left."
+)
+
+
+def _filing_dates(record: Dict[str, Any]) -> List[str]:
+    """The row's validity columns as evidence text: when filings reported the fact, and whether they still do."""
+    start, end = record.get("valid_from"), record.get("valid_to")
+    if "valid_from" in record and "valid_to" in record:
+        return [f"reported_in_filings: from {start} to {end if end is not None else LATEST_FILING}",
+                "status: current" if end is None else "status: earlier (no longer reported)"]
+    if "valid_from" in record:
+        return [f"reported_in_filings: from {start}"]
+    return [f"reported_in_filings: until {end}"]
+
+
 def _records_to_text(records: List[Dict[str, Any]]) -> str:
     """Convert Neo4j result records into a readable text summary."""
     if not records:
         return "No results found in the knowledge graph."
 
     lines = []
+    dated = False
     for i, record in enumerate(records, 1):
         parts = []
+        placed = False
         for key, value in record.items():
             if isinstance(value, dict):
                 # Neo4j node — extract useful properties
                 name = value.get("name", value.get("id", str(value)))
                 parts.append(f"{key}: {name}")
+            elif key in VALIDITY_KEYS:
+                dated = True
+                if not placed:          # both columns become one field, where the first one stood
+                    parts.extend(_filing_dates(record))
+                    placed = True
+            elif key == "joined":
+                dated = True
+                parts.append(f"first_reported_in_filing_dated: {value}")
             else:
                 parts.append(f"{key}: {value}")
         lines.append(f"  {i}. {', '.join(parts)}")
 
-    return f"Found {len(records)} result(s):\n" + "\n".join(lines)
+    head = f"Found {len(records)} result(s):\n" + (FILING_DATES_NOTE + "\n" if dated else "")
+    return head + "\n".join(lines)
 
 
 def _extract_source_refs(

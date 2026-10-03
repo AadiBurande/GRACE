@@ -95,6 +95,44 @@ class _Verdict(BaseModel):
 
 VERDICT_SCORES = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0}
 
+# ── Clarification requests: scoring rule fixed before held-out v3 was opened ──
+# (backend/eval/ANALYSIS.md, "Scoring rule for clarification requests"). An answer that asks which
+# company is meant is correct only if the reference marks the question ambiguous; otherwise it is
+# wrong. Decided by rule, not by the judge, so it is applied the same way in every run.
+_CLARIFICATION = re.compile(
+    r"which company (?:do you mean|are you (?:referring to|asking about)|is meant)"
+    r"|please (?:specify|clarify|name|provide|ask again with) (?:the |which |a )?company"
+    r"|(?:doesn't|does not|didn't|did not) (?:name|specify|identify|say) (?:a|the|which) company",
+    re.IGNORECASE,
+)
+_AMBIGUOUS_REFERENCE = re.compile(r"\bambiguous\b|\bclarif|which company is meant|\bask(?:s|ing)? which\b",
+                                  re.IGNORECASE)
+CLARIFICATION_MAX_WORDS = 80      # a clarification request asks; it does not also give an answer
+
+
+def is_clarification_request(answer: str) -> bool:
+    """The answer asks which company is meant instead of answering."""
+    return bool(_CLARIFICATION.search(answer or "")) and len((answer or "").split()) <= CLARIFICATION_MAX_WORDS
+
+
+def reference_marks_ambiguous(reference: str) -> bool:
+    """The reference answer itself says the question is ambiguous (or that the right answer is to ask)."""
+    return bool(_AMBIGUOUS_REFERENCE.search(reference or ""))
+
+
+def clarification_verdict(expected: str, answer: str) -> Optional[Dict[str, Any]]:
+    """The rule's verdict for a clarification request; None for any other answer (the judge decides)."""
+    if not is_clarification_request(answer):
+        return None
+    ambiguous = reference_marks_ambiguous(expected)
+    return {
+        "verdict": "correct" if ambiguous else "incorrect",
+        "score": 1.0 if ambiguous else 0.0,
+        "reason": ("clarification request on a question its reference marks ambiguous" if ambiguous
+                   else "clarification request on a question that is not ambiguous"),
+        "judged_by": "clarification rule",
+    }
+
 _JUDGE_SYSTEM = (
     "You grade answers to questions about SEC filings against a reference answer. "
     "Judge only factual agreement with the reference; ignore style and extra correct detail. "
@@ -106,6 +144,9 @@ async def answer_correctness(question: str, expected: str, answer: str) -> Dict[
     """LLM-judged correctness vs. the expected answer: {'verdict', 'score', 'reason'}."""
     if not answer.strip():
         return {"verdict": "incorrect", "score": 0.0, "reason": "empty answer"}
+    ruled = clarification_verdict(expected, answer)
+    if ruled is not None:
+        return ruled
     prompt = (
         f"Question: {question}\n\nReference answer: {expected}\n\nCandidate answer: {answer[:2500]}\n\n"
         "Is the candidate answer factually consistent with the reference answer?\n"

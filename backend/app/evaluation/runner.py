@@ -24,6 +24,7 @@ from app.evaluation.metrics import (
     answer_correctness,
     escalation_outcomes,
     first_choice_tools,
+    is_clarification_request,
     key_term_recall,
     rate,
     tool_selection_accuracy,
@@ -87,6 +88,7 @@ async def run_one(item: EvalItem, mode: Mode, with_ragas: bool = True, with_judg
     record["contexts"] = [c[:1500] for c in contexts[:8]]
 
     record["key_term_recall"] = key_term_recall(answer, item.key_terms)
+    record["clarification_request"] = is_clarification_request(answer)
     record["tool_selection_accuracy"] = (
         None if mode.baseline else tool_selection_accuracy(record.get("tools", []), item.ideal_path)
     )
@@ -171,6 +173,7 @@ def _llm_summary(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     out["llm_calls_per_question"] = round(totals.get("generate_calls", 0) / len(rows), 1)
     out["json_calls"] = totals.get("json_calls", 0)
     out["json_failed"] = totals.get("json_failed", 0)
+    out["clarification_requests"] = sum(1 for r in rows if is_clarification_request(r.get("answer") or ""))
     return out
 
 

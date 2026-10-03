@@ -20,6 +20,7 @@ class LLMStats:
     prompt_seconds: float = 0.0
     output_tokens: int = 0
     output_seconds: float = 0.0
+    truncated: int = 0            # generations cut off at the token limit (answer may be incomplete)
     # JSON expected from the model (structured outputs and JSON parsed from free text)
     json_calls: int = 0
     json_ok_first_try: int = 0
@@ -43,8 +44,9 @@ def diff(before: Dict[str, float], after: Dict[str, float]) -> Dict[str, float]:
 
 
 def record_generation(prompt_tokens: int = 0, prompt_seconds: float = 0.0,
-                      output_tokens: int = 0, output_seconds: float = 0.0) -> None:
+                      output_tokens: int = 0, output_seconds: float = 0.0, truncated: bool = False) -> None:
     STATS.generate_calls += 1
+    STATS.truncated += int(truncated)
     STATS.prompt_tokens += prompt_tokens
     STATS.prompt_seconds += prompt_seconds
     STATS.output_tokens += output_tokens
@@ -80,4 +82,5 @@ def summarize(totals: Dict[str, float]) -> Dict[str, float | None]:
         "output_tokens_per_s": round(totals.get("output_tokens", 0) / out_s, 1) if out_s else None,
         "prompt_tokens_per_s": round(totals.get("prompt_tokens", 0) / pr_s, 1) if pr_s else None,
         "llm_calls": totals.get("generate_calls", 0),
+        "truncated_generations": totals.get("truncated", 0),
     }

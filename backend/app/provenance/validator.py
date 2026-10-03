@@ -120,6 +120,12 @@ def _number_supported(value: float, evidence_values: Iterable[float]) -> bool:
     return False
 
 
+def unsupported_numbers(text: str, support: str) -> List[str]:
+    """Figures and years in `text` that `support` does not contain (same tolerance as claim checks)."""
+    values = _number_values(support)
+    return [shown for shown, value in _claim_numbers(text) if not _number_supported(value, values)]
+
+
 def check_claim(claim_text: str, evidence_texts: List[str], exempt_words: Optional[Set[str]] = None) -> List[str]:
     """Reasons the claim is not supported by the evidence (empty list = supported)."""
     haystack = "\n".join(evidence_texts)

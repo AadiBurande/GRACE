@@ -365,6 +365,21 @@ def ground_in_schema(sub_questions: List[SubQuestion], schema_text: str) -> List
     return sub_questions
 
 
+def _single_clause(question: str, overlap: bool = False) -> bool:
+    """One question, not two joined by "and" or ";".
+
+    In an overlap question ("Do AMD and Lam Research have a director in
+    common?") the "and" between the two companies joins names, not clauses.
+    """
+    text = question
+    if overlap:
+        from app.tools.role_wording import _strip_companies
+
+        text = re.sub(r"the company(?:\s*,\s*and\s+|\s+and\s+|\s*,\s*)the company", "the companies",
+                      _strip_companies(question))
+    return question.count("?") <= 1 and not re.search(r"\band\b|;", text)
+
+
 def keep_role_lookup_whole(
     question: str, sub_questions: List[SubQuestion], schema_text: str
 ) -> List[SubQuestion]:
@@ -376,6 +391,10 @@ def keep_role_lookup_whole(
     - Reworded roles: the role is read from the question's own wording
       (app.tools.role_wording); the model's rewrite loses it — "Who runs Qualcomm's
       finances?" came back as "Who is the CEO of Qualcomm?".
+    - Board overlap between two companies: one query compares both boards (and
+      returns both board sizes as evidence that the lookup found them). Split into
+      two board lists, the model had to compare the names itself and sometimes
+      missed the shared director.
     Only for "who…" lookups (not why/how/describe questions about a leader), and only
     when the live schema holds the role's relationship for the companies named.
     """
@@ -384,9 +403,10 @@ def keep_role_lookup_whole(
     rel_types = schema_relationship_types(schema_text) or set()
     intent = detect_intent(question)
     q = question.lower()
-    single_clause = question.count("?") <= 1 and not re.search(r"\band\b|;", question)
+    overlap = bool(intent and intent.overlap and len(intent.tickers) == 2)
+    single_clause = _single_clause(question, overlap)
     if (intent is None or not single_clause or not {"HAS_CEO", "HAS_EXECUTIVE"} <= rel_types
-            or not _WHO_LOOKUP.search(q) or _NARRATIVE.search(q) or re.search(r"\b(why|how)\b", q)):
+            or not (overlap or _WHO_LOOKUP.search(q)) or _NARRATIVE.search(q) or re.search(r"\b(why|how)\b", q)):
         return sub_questions
     if intent.anchor_name:
         if len(sub_questions) <= 1:
@@ -397,7 +417,7 @@ def keep_role_lookup_whole(
             and sub_questions[0].preferred_tool == ToolName.GRAPH_QUERY:
         return sub_questions
     logger.info("decomposition_role_lookup_single", question=question[:80], replaced=len(sub_questions),
-                rel_type=intent.rel_type, title=intent.title_filter)
+                rel_type=intent.rel_type, title=intent.title_filter, overlap=overlap)
     return [SubQuestion(question=question, preferred_tool=ToolName.GRAPH_QUERY, order=0, status="pending")]
 
 

@@ -18,7 +18,7 @@ GRACE is built around three decisions:
 
 1. **Plan against what the graph actually contains.** The decomposer receives the live Neo4j schema (labels, relationship types, properties), and its routing is then *checked* against that schema in code: a sub-question routed to the graph for a relationship the schema does not have is rerouted to text search, and a "who is the CEO / who is on the board" text lookup is routed to the graph when the schema holds that relationship. Changing the schema changes the plan.
 2. **Measure evidence before trusting it.** After every tool call, a scorer rates whether the evidence answers the sub-question on a six-band rubric. Below 0.70 the system escalates to the next tool (or the tool the scorer suggests), up to two escalations per sub-question, and keeps the best-scoring evidence. Every escalation is logged.
-3. **Never overwrite a fact that changed.** Each filing yields a dated leadership snapshot; replaying snapshots in date order opens and closes edges (`valid_from`, `valid_to`). "Current" means `valid_to IS NULL`; history is ordered by `valid_from`.
+3. **Never overwrite a fact that changed.** Each filing yields a dated leadership snapshot; replaying snapshots in date order opens and closes edges (`valid_from`, `valid_to`). "Current" means `valid_to IS NULL`; history is ordered by `valid_from`. Both are filing dates: a fact is "reported in filings from `valid_from` to `valid_to`", and answers state it in those words rather than as dates of service.
 
 **Contributions.**
 - A schema-grounded decomposition procedure that binds sub-question routing to the live graph schema, with deterministic guards against the model copying entities from its prompt.
@@ -145,7 +145,7 @@ The `ragas` package could not be imported alongside the installed LangChain vers
 - **Benchmark size and authorship.** 50 questions written by the system's author; ⟦inter-annotator check if done⟧.
 - **Graph scope.** Versioning covers leadership relationships only; business relationships (suppliers, competitors) are sparse.
 - **Charts.** Chart images exist only where filings embed them; tables rendered as HTML are handled as text.
-- **Temporal resolution.** Validity is bounded by filing dates, not the true event dates stated in the text.
+- **Temporal resolution.** Validity is bounded by filing dates, not the true event dates stated in the text. Answers therefore say a fact was "reported in filings from … to …"; an early version presented the same dates as dates of service, which is wrong (an interim co-CEO "from 2025-01-31 to 2025-03-27" had in fact served from December 2024).
 
 ## 8 Conclusion
 ⟦2–3 sentences after results.⟧
