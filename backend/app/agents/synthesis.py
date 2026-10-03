@@ -547,6 +547,7 @@ async def _synthesize_sub_question(
                 temperature=0.1,
                 max_tokens=_MAP_MAX_TOKENS,
                 format="json",
+                attempt=attempt,
             )
             obj, how = _parse_json_counted(raw)
             parsed = SubQuestionSynthesis.model_validate(obj)

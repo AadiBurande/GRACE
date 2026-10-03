@@ -309,3 +309,83 @@ class TestLoopingTextCheck:
                   "C is a director of NVIDIA Corporation. D is a director of NVIDIA Corporation. "
                   "[E1: Knowledge Graph, ] [E1: Knowledge Graph, ]")
         assert not self._repetitive()(answer)
+
+
+class TestRetriesUnderAFixedSeed:
+    """With one fixed seed a retry would repeat the failed output; each attempt gets its own seed."""
+
+    async def test_seed_advances_with_the_attempt(self, monkeypatch):
+        import app.llm.ollama_provider as op
+
+        op._THINKING.clear()
+        seeds = []
+
+        async def post(url, json):
+            if url == "/api/show":
+                return _Resp({"capabilities": ["completion"]})
+            seeds.append(json["options"]["seed"])
+            return _Resp({"response": "{}", "done_reason": "stop"})
+
+        provider = OllamaProvider(model="qwen3.5:4b", temperature=0.7, seed=42)
+        monkeypatch.setattr(provider._client, "post", post)
+        await provider.generate("q")
+        await provider.generate("q", attempt=1)
+        assert seeds == [42, 43]
+
+    async def test_structured_output_retry_uses_the_next_seed(self, monkeypatch):
+        from pydantic import BaseModel
+
+        class Out(BaseModel):
+            value: int
+
+        attempts = []
+
+        class LLM(OllamaProvider):
+            async def generate(self, prompt, **kw):
+                attempts.append(kw.get("attempt"))
+                return "not json" if len(attempts) == 1 else '{"value": 7}'
+
+        result = await LLM(model="m").generate_structured("q", Out)
+        assert result.value == 7 and attempts == [0, 1]
+
+
+class TestTruncatedDecomposition:
+    """A plan cut off at the token limit is retried, never repaired into a half-written sub-question."""
+
+    QUESTION = "Who is the CFO of the company whose CEO is Lisa Su?"
+    PLAN = json.dumps({"sub_questions": [{"question": "Who is the CFO of the company whose CEO is Lisa Su?",
+                                          "preferred_tool": "graph", "dependencies": []}]})
+    CUT = '{"sub_questions": [{"question": "Who is the CEO of Lisa Su?", "preferred_tool": "graph", "depend'
+
+    @staticmethod
+    def _llm(monkeypatch, outputs):
+        from app.agents import decomposition
+
+        calls = []
+
+        class LLM:
+            async def generate(self, prompt, **kw):
+                text, cut = outputs[len(calls)]
+                calls.append(kw.get("attempt"))
+                if cut:
+                    stats.STATS.truncated += 1      # what the provider records for done_reason == "length"
+                return text
+
+        monkeypatch.setattr(decomposition, "get_llm_provider", lambda: LLM())
+        return decomposition, calls
+
+    async def test_cut_off_plan_is_retried_with_the_next_seed(self, monkeypatch):
+        decomposition, calls = self._llm(monkeypatch, [(self.CUT, True), (self.PLAN, False)])
+        out = await decomposition.decompose_question(self.QUESTION, SCHEMA)
+        assert calls == [0, 1]
+        assert [(s.question, s.preferred_tool) for s in out] == [(self.QUESTION, ToolName.GRAPH_QUERY)]
+
+    async def test_twice_cut_off_falls_back_to_the_question_itself_on_the_graph(self, monkeypatch):
+        decomposition, calls = self._llm(monkeypatch, [(self.CUT, True), (self.CUT, True)])
+        out = await decomposition.decompose_question(self.QUESTION, SCHEMA)
+        assert [(s.question, s.preferred_tool) for s in out] == [(self.QUESTION, ToolName.GRAPH_QUERY)]
+
+    def test_one_wrong_sub_question_for_an_anchored_lookup_is_replaced(self):
+        wrong = [SubQuestion(question="Who is the CEO of Lisa Su?", preferred_tool=ToolName.GRAPH_QUERY)]
+        out = keep_role_lookup_whole(self.QUESTION, wrong, SCHEMA)
+        assert [(s.question, s.preferred_tool) for s in out] == [(self.QUESTION, ToolName.GRAPH_QUERY)]

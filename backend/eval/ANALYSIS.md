@@ -21,7 +21,7 @@ Recorded here so the final comparison names its exact models. Every run also log
 | Embeddings | `embeddinggemma` via Ollama | 307.58M parameters, BF16; context 2048 tokens; query prefix `task: search result \| query: `, document prefix `title: none \| text: `; index `graphrag_chunks_embgemma` (18 776 chunks) |
 | Reranker | `BAAI/bge-reranker-v2-m3` | Q8_0 GGUF (`gpustack/bge-reranker-v2-m3-GGUF`) on the GPU behind Ollama's bundled `llama-server --rerank`; top 20 candidates → top 8; the same for baseline A and GRACE |
 | Judge (evaluation only) | `qwen2.5:7b` via Ollama | 7.6B parameters, Q4_K_M; context 8192 tokens; the same judge for every system and run |
-| Sampling, answer model (`qwen3.5:4b`: answers and charts) | temperature 0.7, top_p 0.8, top_k 20, min_p 0, presence_penalty 1.5, repetition_penalty 1.0; **seed 42** | Qwen's recommended settings for Qwen3.5 without thinking (model card, instruct mode, general tasks). Temperature 0 was tried first and rejected — see below |
+| Sampling, answer model (`qwen3.5:4b`: answers and charts) | temperature 0.7, top_p 0.8, top_k 20, min_p 0, presence_penalty 1.5, repetition_penalty 1.0; **seed 42** (a retry uses seed 42 + its attempt number, so it can differ and stays repeatable) | Qwen's recommended settings for Qwen3.5 without thinking (model card, instruct mode, general tasks). Temperature 0 was tried first and rejected — see below |
 | Sampling, judge (`qwen2.5:7b`) | temperature 0, seed 42 | greedy: the same answer always gets the same verdict |
 
 Hardware: RTX 4050 Laptop (6 GB VRAM), 16 GB RAM, Ollama 0.35. No API model is configured; if one is added, its runs are reported separately.

@@ -158,7 +158,7 @@ class LLMProvider(ABC):
         for attempt in range(attempts):
             raw = await self.generate(
                 prompt=structured_prompt, system_prompt=structured_system,
-                temperature=temperature, max_tokens=max_tokens, json_mode=True, **kwargs,
+                temperature=temperature, max_tokens=max_tokens, json_mode=True, attempt=attempt, **kwargs,
             )
             try:
                 parsed, how = parse_json_object(raw)

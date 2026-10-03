@@ -72,7 +72,7 @@ class OpenAICompatProvider(LLMProvider):
         payload: Dict[str, Any] = {"model": kwargs.get("model", self.model), "messages": messages,
                                    "temperature": temperature}
         if settings.llm_seed is not None:
-            payload["seed"] = settings.llm_seed
+            payload["seed"] = settings.llm_seed + int(kwargs.get("attempt", 0))   # a retry must be able to differ
         # OpenAI's current models take max_completion_tokens; llama.cpp and others max_tokens
         payload["max_completion_tokens" if self.vendor == "openai" else "max_tokens"] = max_tokens
         if kwargs.get("json_mode") or kwargs.get("format") == "json":

@@ -409,8 +409,7 @@ def keep_role_lookup_whole(
             or not (overlap or _WHO_LOOKUP.search(q)) or _NARRATIVE.search(q) or re.search(r"\b(why|how)\b", q)):
         return sub_questions
     if intent.anchor_name:
-        if len(sub_questions) <= 1:
-            return sub_questions
+        pass        # the anchor clause identifies the company; the graph resolves it
     elif not _usable_relationships(question, {intent.rel_type}, rel_types, schema_relationship_coverage(schema_text)):
         return sub_questions
     if len(sub_questions) == 1 and sub_questions[0].question == question \
@@ -569,13 +568,19 @@ async def decompose_question(
 
     for attempt in range(2):  # Retry once on failure
         try:
+            cut_before = llm_stats.STATS.truncated
             raw_response = await llm.generate(
                 prompt=prompt,
                 system_prompt=_DECOMPOSITION_SYSTEM,
                 temperature=0.1,
                 max_tokens=settings.ollama_decompose_max_tokens,
                 format="json",
+                attempt=attempt,
             )
+            if llm_stats.STATS.truncated > cut_before:
+                # Cut off at the token limit: "repairing" it once yielded the sub-question
+                # "Who is the CEO of Lisa Su?". A plan is complete or it is retried.
+                raise ValueError("decomposition output was cut off at the token limit")
 
             # Parse (fences / chatter stripped, damaged JSON repaired) and validate
             parsed, how = parse_json_object(raw_response)
@@ -631,18 +636,13 @@ async def decompose_question(
             )
             if attempt == 0:
                 continue
-            # Final attempt failed — return a single sub-question as fallback
+            # Final attempt failed — the question as one sub-question, routed by the same
+            # schema rules as any other (a leadership lookup still goes to the graph)
             llm_stats.record_json("failed")
             logger.warning("decomposition_fallback", question=question[:80])
-            return [
-                SubQuestion(
-                    question=question,
-                    preferred_tool=ToolName.VECTOR_SEARCH,
-                    dependencies=[],
-                    order=0,
-                    status="pending",
-                )
-            ]
+            whole = [SubQuestion(question=question, preferred_tool=ToolName.VECTOR_SEARCH, dependencies=[],
+                                 order=0, status="pending")]
+            return ground_in_schema(keep_role_lookup_whole(question, whole, schema_text), schema_text)
 
     # Should not reach here
     return [

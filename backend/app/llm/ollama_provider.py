@@ -89,7 +89,9 @@ class OllamaProvider(LLMProvider):
             "num_ctx": kwargs.get("num_ctx", self.num_ctx),
         }
         if self.seed is not None:
-            options["seed"] = self.seed
+            # A retry must be able to differ: with one fixed seed it would repeat the failed output.
+            # seed + attempt keeps every attempt reproducible.
+            options["seed"] = self.seed + int(kwargs.get("attempt", 0))
         if isinstance(kwargs.get("options"), dict):
             options.update(kwargs["options"])
 

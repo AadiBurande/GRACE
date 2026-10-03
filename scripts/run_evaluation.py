@@ -125,7 +125,8 @@ async def main() -> None:
     model_config = describe_models(judge=not args.no_judge)
     _guard_model_config(out_dir, model_config)
     print("models:", json.dumps({r: (c.get("provider"), c.get("model"), c.get("quantization"))
-                                 for r, c in model_config.items() if isinstance(c, dict)}), flush=True)
+                                 for r, c in model_config.items() if isinstance(c, dict) and "provider" in c}),
+          "sampling:", json.dumps(model_config.get("sampling")), flush=True)
     records_path = out_dir / "records.jsonl"
     done = {(r["id"], r["mode"]) for r in load_records(records_path)}
 

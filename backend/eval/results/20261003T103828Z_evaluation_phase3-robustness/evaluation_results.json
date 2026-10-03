@@ -1,0 +1,973 @@
+{
+ "model_config": {
+  "llm": {
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "num_ctx": 8192,
+   "reason": "local Ollama (no API key configured)",
+   "family": "qwen35",
+   "parameter_size": "4.7B",
+   "quantization": "Q4_K_M",
+   "format": "gguf",
+   "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+   ],
+   "think": false,
+   "options": {
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repeat_penalty": 1.0
+   }
+  },
+  "vision": {
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "num_ctx": 8192,
+   "reason": "local Ollama (no API key configured)",
+   "family": "qwen35",
+   "parameter_size": "4.7B",
+   "quantization": "Q4_K_M",
+   "format": "gguf",
+   "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+   ]
+  },
+  "embed": {
+   "provider": "ollama",
+   "model": "embeddinggemma",
+   "num_ctx": 2048,
+   "reason": "configured",
+   "family": "gemma3",
+   "parameter_size": "307.58M",
+   "quantization": "BF16",
+   "format": "gguf",
+   "capabilities": [
+    "embedding"
+   ],
+   "collection": "graphrag_chunks_embgemma",
+   "query_prefix": "task: search result | query: ",
+   "document_prefix": "title: none | text: "
+  },
+  "sampling": {
+   "answer_model": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repeat_penalty": 1.0,
+    "seed": 42
+   },
+   "judge": {
+    "temperature": 0.0,
+    "seed": 42
+   }
+  },
+  "rerank": {
+   "provider": "llamacpp",
+   "model": "BAAI/bge-reranker-v2-m3",
+   "candidates": 20,
+   "top_n": 8,
+   "base_url": "http://127.0.0.1:8091/v1",
+   "gguf": "gpustack/bge-reranker-v2-m3-GGUF:bge-reranker-v2-m3-Q8_0.gguf"
+  }
+ },
+ "resources": [
+  {
+   "before_run": {
+    "gpu_used_mb": 5307.0,
+    "ram_used_gb": 15.0,
+    "ram_available_gb": 1.42,
+    "ollama_rss_gb": 2.99,
+    "python_rss_gb": 0.19
+   },
+   "peak": {
+    "gpu_used_mb": 5732.0,
+    "ram_used_gb": 16.27,
+    "ram_available_gb": 0.14,
+    "ollama_rss_gb": 5.35,
+    "python_rss_gb": 0.29,
+    "min_ram_available_gb": 0.14
+   },
+   "peak_gpu_above_baseline_mb": 425,
+   "samples": 74,
+   "ollama_models": {
+    "qwen3.5:4b": {
+     "size_gb": 3.27,
+     "gpu_share": 1.0,
+     "context_length": 8192
+    },
+    "embeddinggemma:latest": {
+     "size_gb": 0.68,
+     "gpu_share": 1.0,
+     "context_length": 2048
+    }
+   }
+  }
+ ],
+ "summary": {
+  "D": {
+   "mode": "full system",
+   "questions": 8,
+   "errors": 0,
+   "answer_correctness": 0.938,
+   "key_term_recall": 0.938,
+   "faithfulness": null,
+   "answer_relevancy": null,
+   "context_precision": null,
+   "tool_selection_accuracy": 0.688,
+   "escalation_catch_rate": 0.0,
+   "weak_first_tool_subquestions": 2,
+   "avg_latency_s": 25.2,
+   "median_latency_s": 24.0,
+   "json_valid_first_try_rate": 0.976,
+   "json_valid_eventually_rate": 1.0,
+   "output_tokens_per_s": 43.5,
+   "prompt_tokens_per_s": 1984.5,
+   "llm_calls": 43,
+   "truncated_generations": 2,
+   "llm_calls_per_question": 5.4,
+   "json_calls": 41,
+   "json_failed": 0,
+   "clarification_requests": 0,
+   "correctness_by_category": {
+    "mixed_text_visual": 0.75,
+    "multi_hop_graph": 1.0
+   }
+  }
+ },
+ "records": [
+  {
+   "id": "EV-07",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CFO of the company whose CEO is Lisa Su?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph"
+   ],
+   "sub_questions": [
+    "Who is the CFO of the company whose CEO is Lisa Su?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-b2853203",
+     "question": "Who is the CFO of the company whose CEO is Lisa Su?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 56.60533905029297,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence completely answers the question by explicitly naming Jean Hu as the CFO of Advanced Micro Devices, which is confirmed to have Lisa Su as CEO."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "Jean Hu is the Executive Vice President, Chief Financial Officer and Treasurer (Principal Financial Officer) of Advanced Micro Devices.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-b2853203"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-b2853203": 0.92
+   },
+   "answer_path": "grace",
+   "fallback_reason": "",
+   "latency_s": 30.9,
+   "llm_stats": {
+    "generate_calls": 5,
+    "prompt_tokens": 7749,
+    "prompt_seconds": 2.548,
+    "output_tokens": 892,
+    "output_seconds": 17.141,
+    "truncated": 1,
+    "json_calls": 4,
+    "json_ok_first_try": 3,
+    "json_repaired": 0,
+    "json_retried_ok": 1,
+    "json_failed": 0
+   },
+   "answer": "Jean Hu is the Executive Vice President, Chief Financial Officer and Treasurer (Principal Financial Officer) of Advanced Micro Devices.\n\n* Jean Hu is the Executive Vice President, Chief Financial Officer and Treasurer (Principal Financial Officer) of Advanced Micro Devices. [E1: Knowledge Graph, ]",
+   "n_contexts": 1,
+   "contexts": [
+    "Found 1 result(s):\n  1. company: Advanced Micro Devices, ticker: AMD, anchor_person: Lisa T. Su, anchor_role: HAS_CEO, anchor_title: President and Chief Executive Officer (Principal Executive Officer), Director, person: Jean Hu, title: Executive Vice President, Chief Financial Officer and Treasurer (Principal Financial Officer)"
+   ],
+   "key_term_recall": 1.0,
+   "clarification_request": false,
+   "tool_selection_accuracy": 0.5,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-08",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Which company does Sanjay Mehrotra lead, and who is that company's CFO?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "graph"
+   ],
+   "sub_questions": [
+    "Which company does Sanjay Mehrotra lead?",
+    "Who is the CFO of the company led by Sanjay Mehrotra?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-57636008",
+     "question": "Which company does Sanjay Mehrotra lead?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 10.502338409423828,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence completely answers the question by explicitly naming Micron Technology as the company led by Sanjay Mehrotra in his role of CEO."
+    },
+    {
+     "sub_question_id": "SQ-413e4305",
+     "question": "Who is the CFO of the company led by Sanjay Mehrotra?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 8.88967514038086,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence discusses Micron Technology and Mark J. Murphy as its CFO, but provides zero information regarding Sanjay Mehrotra or his company.",
+     "escalated_to": "vector"
+    },
+    {
+     "sub_question_id": "SQ-413e4305",
+     "question": "Who is the CFO of the company led by Sanjay Mehrotra?",
+     "tool": "vector",
+     "raw_confidence": 0.6302110552787781,
+     "latency_ms": 4991.793870925903,
+     "source_refs_count": 8,
+     "attempt": 2,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence discusses Sanjay Mehrotra's role as CEO/Chairman and lists his past companies but contains zero information regarding who serves as CFO for Micron."
+    }
+   ],
+   "escalations": [
+    {
+     "event": "tool_escalation",
+     "sub_question_id": "SQ-413e4305",
+     "from_tool": "graph",
+     "to_tool": "vector",
+     "old_confidence": 0.1,
+     "new_confidence": 0.1,
+     "reason": "The evidence discusses Micron Technology and Mark J. Murphy as its CFO, but provides zero information regarding Sanjay Mehrotra or his company.",
+     "query_id": "Q-69de7e54",
+     "timestamp": "2026-10-03T10:39:17.013716+00:00"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Sanjay Mehrotra leads Micron Technology as President, Chief Executive Officer, and Director.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-57636008"
+    },
+    {
+     "claim": "Sanjay Mehrotra serves as Chairman, President and Chief Executive Officer of Micron Technology, Inc.",
+     "source_ids": [
+      "E5: DOC-MU-10-K-2025, Preamble, p.1-33",
+      "E6: DOC-MU-DEF14A-2025, Board of Directors, p.9-98",
+      "E7: DOC-MU-DEF14A-2024, Board of Directors, p.8-95",
+      "E8: DOC-MU-10-K-2025, Item 8 Financial Statements, p.74-130",
+      "E9: DOC-MU-DEF14A-2025, Executive Compensation, p.33-79"
+     ],
+     "evidence_ids": [
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9"
+     ],
+     "confidence": 0.89,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-413e4305"
+    },
+    {
+     "claim": "Mark Murphy is the Executive Vice President and Chief Financial Officer of Micron Technology, Inc.",
+     "source_ids": [
+      "E2: Knowledge Graph, Knowledge graph query",
+      "E5: DOC-MU-10-K-2025, Preamble, p.1-33",
+      "E8: DOC-MU-10-K-2025, Item 8 Financial Statements, p.74-130",
+      "E9: DOC-MU-DEF14A-2025, Executive Compensation, p.33-79"
+     ],
+     "evidence_ids": [
+      "E2",
+      "E5",
+      "E8",
+      "E9"
+     ],
+     "confidence": 0.9,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-413e4305"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-57636008": 0.92,
+    "SQ-413e4305": 0.1
+   },
+   "answer_path": "grace",
+   "fallback_reason": "",
+   "latency_s": 30.3,
+   "llm_stats": {
+    "generate_calls": 7,
+    "prompt_tokens": 10852,
+    "prompt_seconds": 5.262,
+    "output_tokens": 722,
+    "output_seconds": 15.64,
+    "truncated": 0,
+    "json_calls": 7,
+    "json_ok_first_try": 7,
+    "json_repaired": 0,
+    "json_retried_ok": 0,
+    "json_failed": 0
+   },
+   "answer": "Sanjay Mehrotra leads Micron Technology, and Mark Murphy is the company's CFO.\n\n* Sanjay Mehrotra leads Micron Technology as President, Chief Executive Officer, and Director. [E1: Knowledge Graph, ]\n* Sanjay Mehrotra serves as Chairman, President and Chief Executive Officer of Micron Technology, Inc. [E5: DOC-MU-10-K-2025, Preamble, p.1-33], [E6: DOC-MU-DEF14A-2025, Board of Directors, p.9-98], [E7: DOC-MU-DEF14A-2024, Board of Directors, p.8-95]\n* Mark Murphy is the Executive Vice President and Chief Financial Officer of Micron Technology, Inc. [E2: Knowledge Graph, Knowledge graph query], [E5: DOC-MU-10-K-2025, Preamble, p.1-33], [E8: DOC-MU-10-K-2025, Item 8 Financial Statements, p.74-130]",
+   "n_contexts": 10,
+   "contexts": [
+    "Found 1 result(s):\n  1. company: Micron Technology, ticker: MU, anchor_person: Sanjay Mehrotra, anchor_role: HAS_CEO, anchor_title: President, Chief Executive Officer, and Director",
+    "Note: dates are filing dates (when filings reported each fact), not the dates a person started or left.\n1. company: Micron Technology, person: Mark J. Murphy, title: Executive Vice President and Chief Financial Officer, reported_in_filings: from 2024-10-04 to the latest filing, status: current, interim: False, source_document_id: DOC-MU-10-K-2024",
+    "to our business and operations. We believe these experiences, qualifications, attributes, and skills qualify Ms. McCarthy to serve as a member of our Board. Sanjay Mehrotra Chief Executive Officer Age | 66 Director Since | 2017 Committees Finance Professional Experience • Mr. Mehrotra has served as Micron’s President, Chief Executive Officer, and Director since May 2017. • Prior to that, Mr. Mehrotra co-founded and led SanDisk Corporation as a start-up in 1988 until its eventual sale in May 2016, serving as its President and Chief Executive Officer from January 2011 to May 2016 and as a member of its Board of Directors from July 2010 to May 2016. Other Current Public Company Directorships • CDW Corporation Board Skills, Qualifications, and Expertise Mr. Mehrotra has more than 40 years of experience in the semiconductor memory industry, and as a co-founder of SanDisk, he offers a unique perspective on the industry and has significant senior leadership and technological expertise. In addition, Mr. Mehrotra’s experience provides our Board expertise in finance, corporate development, corporate governance, and business strategy, all of which are critical to achieving our strategic objec...",
+    "8 | 2024 Proxy Statement Table of Contents Mary Pat McCarthy Independent Age | 69 Director Since | 2018 Committees Audit (Chair), Finance Professional Experience • Vice Chair of KPMG LLP, the U.S. member firm of the global audit, tax, and advisory services firm, from July 1998 until her retirement in December 2011. Ms. McCarthy joined KPMG in 1977, became a partner in 1987, and held numerous senior leadership positions with the firm during her tenure. Other Current Public Company Directorships • Palo Alto Networks, Inc. Board Skills, Qualifications, and Expertise Ms. McCarthy’s experience advising numerous companies on financial and accounting matters as a Certified Public Accountant (ret.) provides our Board deep technical expertise in financial and accounting matters, and contributes valuable insights and perspectives to our business and operations. We believe these experiences, qualifications, attributes, and skills qualify Ms. McCarthy to serve as a member of our Board. Sanjay Mehrotra Chief Executive Officer Age | 66 Director Since | 2017 Committees Finance Professional Experience • Mr. Mehrotra has served as Micron’s President, Chief Executive Officer, and Director since May ...",
+    "Mehrotra has served as Chairman of our Board of Directors since January 2025. Mr. Mehrotra co-founded and led SanDisk Corporation as a start-up in 1988 until its eventual sale in May 2016, serving as its President and Chief Executive Officer from January 2011 to May 2016, and as a member of its Board of Directors from July 2010 to May 2016. Mr. Mehrotra served as a member of the Board of Directors for Cavium, Inc. from July 2009 until July 2018 and for Western Digital Corp. from May 2016 to February 2017 and has served since March 2021 as a member of the Board of Directors of CDW Corporation. Mr. Mehrotra holds a BS and an MS in Electrical Engineering and Computer Science from the University of California, Berkeley, and is a graduate of the Stanford Graduate School of Business Executive Program. Mark J. Murphy Executive Vice President and Chief Financial Officer Mr. Murphy, 58, joined us in April 2022 as Executive Vice",
+    "• Executive Chairman of Taiwan Semiconductor Manufacturing Company Limited, a multinational semiconductor contract manufacturer, from June 2018 to June 2024. Other Current Public Company Directorships • None Board Skills, Qualifications, and Expertise Mr. Liu’s experience holding operations leadership positions, including Executive Chairman, in Taiwan Semiconductor Manufacturing Company Limited, a public multinational semiconductor contract manufacturer, provides our Board expertise in our industry and technology, as well as finance, business development, manufacturing, international operations, corporate governance and information security expertise. We believe these experiences, qualifications, attributes, and skills qualify Mr. Liu to serve as a member of our Board. 8 | 2025 Proxy Statement Table of Contents Sanjay Mehrotra Chairman, Chief Executive Officer Age | 67 Director Since | 2017 Professional Experience • Mr. Mehrotra has served as Micron’s President, Chief Executive Officer, and Director since May 2017 and has served as Micron’s Chairman since January 2025. • Prior to that, Mr. Mehrotra co-founded and led SanDisk Corporation as a start-up in 1988 until its eventual sale...",
+    "Mehrotra has served as Micron’s President, Chief Executive Officer, and Director since May 2017. • Prior to that, Mr. Mehrotra co-founded and led SanDisk Corporation as a start-up in 1988 until its eventual sale in May 2016, serving as its President and Chief Executive Officer from January 2011 to May 2016 and as a member of its Board of Directors from July 2010 to May 2016. Other Current Public Company Directorships • CDW Corporation Board Skills, Qualifications, and Expertise Mr. Mehrotra has more than 40 years of experience in the semiconductor memory industry, and as a co-founder of SanDisk, he offers a unique perspective on the industry and",
+    "108 Table of Contents SIGNATURES Pursuant to the requirements of Section 13 or 15(d) of the Securities Exchange Act of 1934, the Registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized. Micron Technology, Inc. Date October 3, 2025 By: /s/ Mark Murphy Mark Murphy Executive Vice President and Chief Financial Officer (Principal Financial Officer) 109 | 2025 10-K Table of Contents Pursuant to the requirements of the Securities Exchange Act of 1934, this report has been signed below by the following persons on behalf of the Registrant and in the capacities and on the dates indicated. Signature Title Date /s/ Sanjay Mehrotra Chairman, President and October 3, 2025 (Sanjay Mehrotra) Chief Executive Officer (Principal Executive Officer) /s/ Mark Murphy Executive Vice President and October 3, 2025 (Mark Murphy) Chief Financial Officer (Principal Financial Officer) /s/ Scott Allen Corporate Vice President and October 3, 2025 (Scott Allen) Chief Accounting Officer (Principal Accounting Officer) /s/ Richard M. Beyer Director October 3, 2025 (Richard M. Beyer) /s/ Lynn A. Dugle Lead Independent Director October 3, 2025 (Lynn A. Dugle) /s/ ..."
+   ],
+   "key_term_recall": 1.0,
+   "clarification_request": false,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 1,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-09",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CEO of the company where Colette Kress is CFO?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph"
+   ],
+   "sub_questions": [
+    "Who is the CEO of the company where Colette Kress is CFO?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-35554e7d",
+     "question": "Who is the CEO of the company where Colette Kress is CFO?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 123.992919921875,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence explicitly identifies Colette Kress's company as NVIDIA and directly names Jen-Hsun Huang as the CEO, fully answering the sub-question."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "Jen-Hsun Huang is President and Chief Executive Officer of NVIDIA Corporation.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-35554e7d"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-35554e7d": 0.92
+   },
+   "answer_path": "grace",
+   "fallback_reason": "",
+   "latency_s": 12.6,
+   "llm_stats": {
+    "generate_calls": 4,
+    "prompt_tokens": 5113,
+    "prompt_seconds": 2.724,
+    "output_tokens": 286,
+    "output_seconds": 6.919,
+    "truncated": 0,
+    "json_calls": 4,
+    "json_ok_first_try": 4,
+    "json_repaired": 0,
+    "json_retried_ok": 0,
+    "json_failed": 0
+   },
+   "answer": "Jen-Hsun Huang is President and Chief Executive Officer of NVIDIA Corporation, where Colette Kress serves as CFO.\n\n* Jen-Hsun Huang is President and Chief Executive Officer of NVIDIA Corporation. [E1: Knowledge Graph, ]",
+   "n_contexts": 1,
+   "contexts": [
+    "Found 1 result(s):\n  1. company: NVIDIA Corporation, ticker: NVDA, anchor_person: Colette M. Kress, anchor_role: HAS_EXECUTIVE, anchor_title: Executive Vice President and Chief Financial Officer, person: Jen-Hsun Huang, title: President and Chief Executive Officer"
+   ],
+   "key_term_recall": 1.0,
+   "clarification_request": false,
+   "tool_selection_accuracy": 0.5,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-10",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CFO of the company led by Timothy Archer?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph"
+   ],
+   "sub_questions": [
+    "Who is the CFO of the company led by Timothy Archer?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-12df263c",
+     "question": "Who is the CFO of the company led by Timothy Archer?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 8.579492568969727,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence completely answers the sub-question by explicitly naming Douglas R. Bettinger as the Chief Financial Officer of Lam Research, which is the company led by Timothy Archer."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "Douglas R. Bettinger is the Executive Vice President and Chief Financial Officer of Lam Research.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-12df263c"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-12df263c": 0.92
+   },
+   "answer_path": "grace",
+   "fallback_reason": "",
+   "latency_s": 12.4,
+   "llm_stats": {
+    "generate_calls": 4,
+    "prompt_tokens": 5094,
+    "prompt_seconds": 2.653,
+    "output_tokens": 316,
+    "output_seconds": 7.655,
+    "truncated": 0,
+    "json_calls": 4,
+    "json_ok_first_try": 4,
+    "json_repaired": 0,
+    "json_retried_ok": 0,
+    "json_failed": 0
+   },
+   "answer": "Douglas R. Bettinger is the Executive Vice President and Chief Financial Officer of Lam Research.\n\n* Douglas R. Bettinger is the Executive Vice President and Chief Financial Officer of Lam Research. [E1: Knowledge Graph, ]",
+   "n_contexts": 1,
+   "contexts": [
+    "Found 1 result(s):\n  1. company: Lam Research, ticker: LRCX, anchor_person: Timothy M. Archer, anchor_role: HAS_CEO, anchor_title: President, Chief Executive Officer, person: Douglas R. Bettinger, title: Executive Vice President and Chief Financial Officer"
+   ],
+   "key_term_recall": 1.0,
+   "clarification_request": false,
+   "tool_selection_accuracy": 0.5,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-11",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Which company is led by Gary Dickerson, and who is its CFO?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "graph"
+   ],
+   "sub_questions": [
+    "Which company is led by Gary Dickerson?",
+    "Who is the CFO of the company identified in sub-question 0?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-274b29b7",
+     "question": "Which company is led by Gary Dickerson?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 76.97200775146484,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence completely answers the question by explicitly naming Applied Materials as the company led by Gary Dickerson and confirming his role as CEO."
+    },
+    {
+     "sub_question_id": "SQ-b80eb227",
+     "question": "Who is the CFO of the company identified in sub-question 0?",
+     "tool": "graph",
+     "raw_confidence": 0.7,
+     "latency_ms": 5.936384201049805,
+     "source_refs_count": 2,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "Evidence addresses the question with sufficient specific detail."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "Applied Materials is led by Gary E. Dickerson as President, Chief Executive Officer and Director (Principal Executive Officer).",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-274b29b7"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-274b29b7": 0.92,
+    "SQ-b80eb227": 0.92
+   },
+   "answer_path": "grace",
+   "fallback_reason": "",
+   "latency_s": 20.2,
+   "llm_stats": {
+    "generate_calls": 6,
+    "prompt_tokens": 7335,
+    "prompt_seconds": 3.896,
+    "output_tokens": 538,
+    "output_seconds": 13.228,
+    "truncated": 0,
+    "json_calls": 6,
+    "json_ok_first_try": 6,
+    "json_repaired": 0,
+    "json_retried_ok": 0,
+    "json_failed": 0
+   },
+   "answer": "Partial answer — the retrieved evidence only partly supports this: Applied Materials is led by Gary E. Dickerson as President, Chief Executive Officer and Director; the evidence does not identify the company's CFO, though it lists Brice Hill and Timothy J. Hill as Senior Vice President, Chief Financial Officer.\n\n* Applied Materials is led by Gary E. Dickerson as President, Chief Executive Officer and Director (Principal Executive Officer). [E1: Knowledge Graph, ]\n\nNot found: The evidence does not identify a company led by Gary Dickerson; it only lists Applied Materials with Brice Hill and Timothy J. Hill as Senior Vice President, Chief Financial Officer.",
+   "n_contexts": 2,
+   "contexts": [
+    "Found 1 result(s):\n  1. company: Applied Materials, ticker: AMAT, anchor_person: Gary E. Dickerson, anchor_role: HAS_CEO, anchor_title: President, Chief Executive Officer and Director (Principal Executive Officer)",
+    "Found 2 result(s):\nNote: dates are filing dates (when filings reported each fact), not the dates a person started or left.\n  1. company: Applied Materials, person: Brice Hill, title: Senior Vice President, Chief Financial Officer and Global Information Services, reported_in_filings: from 2024-12-13 to the latest filing, status: current, interim: False, source_document_id: DOC-AMAT-10-K-2024\n  2. company: Applied Materials, person: Timothy J. Hill, title: Senior Vice President and Chief Financial Officer, reported_in_filings: from 2025-12-12 to the latest filing, status: current, interim: False, source_document_id: DOC-AMAT-10-K-2025"
+   ],
+   "key_term_recall": 1.0,
+   "clarification_request": false,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-12",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "multi_hop_graph",
+   "difficulty": "medium",
+   "question": "Who is the CEO of the company where Kirsten Spears is CFO?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph"
+   ],
+   "sub_questions": [
+    "Who is the CEO of the company where Kirsten Spears is CFO?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-d731b991",
+     "question": "Who is the CEO of the company where Kirsten Spears is CFO?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 158.99276733398438,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence explicitly identifies Kirsten Spears as CFO at Broadcom Inc. and names Hock E. Tan as the President, Chief Executive Officer and Director of that same company, fully answering who is the CEO."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "Hock E. Tan holds the title of President, Chief Executive Officer and Director (Principal Executive Officer) at Broadcom Inc., where Kirsten M. Spears serves as Chief Financial Officer.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-d731b991"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-d731b991": 0.92
+   },
+   "answer_path": "grace",
+   "fallback_reason": "",
+   "latency_s": 19.5,
+   "llm_stats": {
+    "generate_calls": 4,
+    "prompt_tokens": 5151,
+    "prompt_seconds": 2.726,
+    "output_tokens": 582,
+    "output_seconds": 14.065,
+    "truncated": 0,
+    "json_calls": 4,
+    "json_ok_first_try": 4,
+    "json_repaired": 0,
+    "json_retried_ok": 0,
+    "json_failed": 0
+   },
+   "answer": "Hock E. Tan holds the title of President, Chief Executive Officer and Director at Broadcom Inc., where Kirsten M. Spears serves as Chief Financial Officer.\n\n* Hock E. Tan holds the title of President, Chief Executive Officer and Director (Principal Executive Officer) at Broadcom Inc., where Kirsten M. Spears serves as Chief Financial Officer. [E1: Knowledge Graph, ]",
+   "n_contexts": 1,
+   "contexts": [
+    "Found 1 result(s):\n  1. company: Broadcom Inc., ticker: AVGO, anchor_person: Kirsten M. Spears, anchor_role: HAS_EXECUTIVE, anchor_title: Chief Financial Officer (Principal Financial Officer and Principal Accounting Officer), person: Hock E. Tan, title: President, Chief Executive Officer and Director (Principal Executive Officer)"
+   ],
+   "key_term_recall": 1.0,
+   "clarification_request": false,
+   "tool_selection_accuracy": 0.5,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 1
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-49",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "mixed_text_visual",
+   "difficulty": "hard",
+   "question": "What was Intel's 2025 net revenue, and which indices appear in its five-year cumulative return comparison?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "vector",
+    "vision"
+   ],
+   "sub_questions": [
+    "What is Intel's 2025 net revenue as reported in its SEC filings?",
+    "Which indices appear in Intel's five-year cumulative return comparison chart or visual?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-60cca934",
+     "question": "What is Intel's 2025 net revenue as reported in its SEC filings?",
+     "tool": "vector",
+     "raw_confidence": 0.7221599221229553,
+     "latency_ms": 11040.568351745605,
+     "source_refs_count": 8,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.78,
+     "confidence_justification": "The evidence substantially answers the sub-question by explicitly stating Intel's 2025 consolidated revenue as $52.9 billion in its SEC filing."
+    },
+    {
+     "sub_question_id": "SQ-cc281f6f",
+     "question": "Which indices appear in Intel's five-year cumulative return comparison chart or visual?",
+     "tool": "vision",
+     "raw_confidence": 0.75,
+     "latency_ms": 10496.62709236145,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.78,
+     "confidence_justification": "The evidence substantially answers the sub-question by explicitly listing the named indices (S&P 100 Index, S&P 500 Index, S&P 500 IT Index, SOX Index) found in the chart along with their approximate values."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "Intel's 2025 net revenue was $52.9 billion.",
+     "source_ids": [
+      "E1: DOC-INTC-10-K-2026, Preamble, p.1-114"
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.98,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-60cca934"
+    },
+    {
+     "claim": "The indices appearing in Intel's five-year cumulative return comparison are: S&P 100 Index, S&P 500 Index, S&P 500 IT Index, and SOX Index.",
+     "source_ids": [
+      "E9: DOC-INTC-10-K-2026, , p.63-63"
+     ],
+     "evidence_ids": [
+      "E9"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-cc281f6f"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-60cca934": 0.78,
+    "SQ-cc281f6f": 0.78
+   },
+   "answer_path": "grace",
+   "fallback_reason": "",
+   "latency_s": 47.8,
+   "llm_stats": {
+    "generate_calls": 7,
+    "prompt_tokens": 11684,
+    "prompt_seconds": 6.776,
+    "output_tokens": 1046,
+    "output_seconds": 25.328,
+    "truncated": 1,
+    "json_calls": 6,
+    "json_ok_first_try": 6,
+    "json_repaired": 0,
+    "json_retried_ok": 0,
+    "json_failed": 0
+   },
+   "answer": "Intel's 2025 net revenue was $52.9 billion, and its five-year cumulative return comparison includes the S&P 100 Index, S&P 500 Index, S&P 500 IT Index, and SOX Index.\n\n* Intel's 2025 net revenue was $52.9 billion. [E1: DOC-INTC-10-K-2026, Preamble, p.1-114]\n* The indices appearing in Intel's five-year cumulative return comparison are: S&P 100 Index, S&P 500 Index, S&P 500 IT Index, and SOX Index. [E9: DOC-INTC-10-K-2026, , p.63-63]",
+   "n_contexts": 9,
+   "contexts": [
+    "Consolidated Revenue Consolidated Revenue Walk $B 1 1 Excludes intersegment revenue; totals may not sum due to rounding. 2025 vs. 2024 Our 2025 revenue was $52.9 billion, down $248 million from 2024. Intel Products revenue was roughly flat with 2024, primarily due to lower CCG revenue that was substantially offset by higher DCAI revenue. CCG revenue decreased 3% from 2024 primarily due to lower client revenue in the first half of 2025 driven by lower client volumes that were primarily attributable to the reduction of incremental incentives offered to certain customers in the first half of 2024. In addition, CCG 2025 revenue was impacted by customer inventory level reductions in 2025 and by supply constraints on our internally manufactured wafers in 2025 which affected our ability to fully meet market demand primarily for our products manufactured using our Intel 7 process node. DCAI revenue increased 5% from 2024 driven by higher server revenue due to higher hyperscale customer-related demand and higher product revenue from higher networking customer-related demand. Our 2025 DCAI revenue was limited in Q4 2025 by our available supply of products due to wafer fabrication supply cons...",
+    "between our operating segment and consolidated financial results for the periods presented. MD&A 21 Operating Segment Revenue Summary 2025 vs. 2024 Total Intel Products revenue was $49.1 billion in 2025, down $324 million from 2024. ▪ CCG revenue decreased $1.1 billion from 2024. Client revenue (collectively notebook and desktop) was $27.6 billion in 2025, down $1.1 billion from 2024, primarily due to lower 2025 client volume resulting from incremental customer incentives offered to certain customers in the first half of 2024 and customer inventory level reductions in 2025. Customers normalized inventory levels through Q3 2025 and continued to reduce inventory levels in Q4 2025, when supply constraints on our internally manufactured wafers limited product availability despite underlying demand. This decrease in 2025 revenue was partially offset by higher Q3 2025 client volumes driven by higher demand; however, client volume decreased in Q4 2025 as market demand exceeded our available supply of products due to Intel Foundry wafer fabrication supply constraints, primarily with respect to our Intel 7 process node. We expect these supply constraints to persist into 2026, with the most ...",
+    "1,557 2.9 % (11,210) (21.1) % 762 1.4 % Pr ovision for (benefit from) taxes 1,531 2.9 % 8,023 15.1 % (913) (1.7) % Net income (loss) 26 — % (19,233) (36.2) % 1,675 3.1 % Less: net income (loss) attributable to non-controlling interests 293 0.6 % (477) (0.9) % (14) — % Net income (loss) attributable to Intel $ (267) (0.5) % $ (18,756) (35.3) % $ 1,689 3.1 % Earnings (loss) per share attributable to Intel—diluted $ (0.06) $ (4.38) $ 0.40 1 Totals may not sum due to rounding. The following discussion includes the 2025, 2024 and 2023 consolidated financial results and related discussion of our consolidated results of operations for 2025 relative to 2024. A discussion regarding our consolidated results of operations for 2024 relative to 2023 is included in our 2024 Form 10-K. Our consolidated results exclude all intersegment transactions. Consolidated Revenue Consolidated Revenue Walk $B 1 1 Excludes intersegment revenue; totals may not sum due to rounding. 2025 vs. 2024 Our 2025 revenue was $52.9 billion, down $248 million from 2024. Intel Products revenue was roughly flat with 2024, primarily due to lower CCG revenue that was substantially offset by higher DCAI revenue. CCG revenue de...",
+    "Server ASPs decreased by 4% from 2024, primarily due to pricing actions taken primarily during the first half of 2025 and a higher mix of lower core count products, both driven by a competitive environment, partially offset by higher ASPs in the second half of 2025 resulting from higher demand. Our 2025 server revenue was limited in Q4 2025 by our available supply of products due to Intel Foundry wafer fabrication supply constraints, primarily with respect to our Intel 7 and Intel 3 process nodes, impacting our ability to fully meet demand. We expect these supply constraints to persist into 2026, with the most severe constraints impacting Q1 2026 . Other DCAI product revenue also increased from 2024 driven by higher networking customer-related demand. 2024 vs. 2023 Total Intel Products revenue was $49.5 billion in 2024, up $1.2 billion from 2023. ▪ CCG revenue increased $1.0 billion from 2023. Client revenue (collectively notebook and desktop) was $28.7 billion in 2024, up $1.6 billion from 2023, primarily due to an increase in 2024 client volume of 7% as customer inventory levels improved compared to higher levels in 2023. Client ASPs in 2024 were roughly flat with 2023. Other CCG...",
+    "Client revenue (collectively notebook and desktop) was $28.7 billion in 2024, up $1.6 billion from 2023, primarily due to an increase in 2024 client volume of 7% as customer inventory levels improved compared to higher levels in 2023. Client ASPs in 2024 were roughly flat with 2023. Other CCG revenue was $4.6 billion, down $521 million from 2023, primarily driven by the exit of legacy businesses. ▪ DCAI revenue increased $145 million from 2023, primarily driven by an increase in server revenue. Server ASPs increased 11% from 2023, primarily due to a higher mix of high core count products. Server volume decreased 8% from 2023, due to lower demand in a competitive environment and a higher mix of high core count products. Other DCAI product revenue was $2.7 billion, down $196 million from 2023, primarily due to 5G customers tempering purchases to reduce existing inventories. Segment Operating Income Summary 2025 vs. 2024 Total Intel Products operating income was $12.7 billion in 2025, down $269 million from 2024. ▪ CCG operating income decreased $2.3 billion from 2024, primarily due to $2.9 billion of unfavorable impacts attributable to $1.8 billion of lower 2025 product profit due to...",
+    "\"Note 3: Operating Segments\" within Notes to Consolidated Financial Statements of this Form 10-K reconciles our segment and consolidated results for each of the periods presented. Intel Products Intel Products consists substantially of the design, development, marketing, sale, support and servicing of CPUs and related semiconductor products for third-party customers. Intel Products is comprised of two operating segments: CCG and DCAI. CCG delivers platforms and processors that power PCs and edge devices, enabling enhanced performance, connectivity and user experiences for consumer and commercial markets with capabilities that also support retail, industrial robotics and AI ecosystems at the edge. DCAI delivers workload-optimized solutions based upon our x86 architecture for data centers, including CPUs, AI accelerators, NICs, IPUs and custom ASICs, enabling performance and scalability for cloud, enterprise, telecommunication and HPC environments. The manufacturing of our Intel Products offerings is performed by Intel Foundry and, to a lesser extent, by certain third party manufacturers. Intel Products Financial Performance 1 Dec 27, 2025 Year Ended ($ In Millions) CCG DCAI Total Re...",
+    "Intel Foundry Financial Performance 1 Years Ended ($ In Millions) Dec 27, 2025 Dec 28, 2024 Dec 30, 2023 Revenue $ 17,826 $ 17,317 $ 18,504 Cost of sales and operating expenses 28,144 30,608 25,587 Operating loss $ (10,318) $ (13,291) $ (7,083) Operating loss % (58)% (77)% (38)% 1 Operating segment results include intersegment financial activity; refer to \"Note 3: Operating Segments\" within Notes to Consolidated Financial Statements for a reconciliation between our operating segment and consolidated financial results for the periods presented. Operating Segment Revenue Summary 2025 vs. 2024 Revenue was $17.8 billion in 2025 , up $509 million from 2024. Intersegment revenue was $17.5 billion, up $361 million from 2024, primarily d ue to higher back-end services revenue and higher wafer volume from our Intel 3, Intel 4 and Intel 18A process nodes, partially offset by lower intersegment samples revenue. External revenue was $307 million, up $148 million from 2024 . 2024 vs. 2023 Revenue was $17.3 billion in 2024 , down $1.2 billion from 2023. Intersegment revenue was $17.2 billion, down $799 million from 2023 , primarily due to lower intersegment ASPs, lower back-end services revenue,...",
+    "Years Ended (In Millions) Dec 27, 2025 Dec 28, 2024 Dec 30, 2023 Share-based compensation $ 2,434 $ 3,410 $ 3,229 Restructuring and other charges 1 2,191 6,970 ( 62 ) Acquisition-related costs 505 1,044 1,407 Other 388 ( 247 ) 625 Total corporate unallocated expenses $ 5,518 $ 11,177 $ 5,199 1 See \"Note 7: Restructuring and Other Charges\" within Notes to Consolidated Financial Statements for further information. Concentration of Revenue In 2025, substantially all of the revenue from our three largest customers was generated from the sale of platforms and other components by our Intel Products operating segments. Our three largest customers accounted for the following percentages of our net revenue: Years Ended Dec 27, 2025 Dec 28, 2024 Dec 30, 2023 Customer A 19 % 19 % 19 % Customer B 12 % 14 % 11 % Customer C 12 % 12 % 10 % Total percentage of net revenue 43 % 45 % 40 % Financial Statements Notes to Consolidated Financial Statements 74 Net revenue by region, based on the billing location of the customer, was as follows: Years Ended (In Millions) Dec 27, 2025 Dec 28, 2024 Dec 30, 2023 United States $ 15,757 $ 12,994 $ 13,958 China 12,694 15,532 14,854 Singapore 9,535 10,187 8,602 T..."
+   ],
+   "key_term_recall": 1.0,
+   "clarification_request": false,
+   "tool_selection_accuracy": 1.0,
+   "escalation": {
+    "weak_first_tool": 0,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "correct",
+    "score": 1.0,
+    "reason": ""
+   }
+  },
+  {
+   "id": "EV-50",
+   "mode": "D",
+   "mode_name": "full system",
+   "category": "mixed_text_visual",
+   "difficulty": "hard",
+   "question": "What were Applied Materials' benchmarks in its stockholder return graph, and who is its CEO?",
+   "status": "done",
+   "error": null,
+   "tools": [
+    "graph",
+    "vector"
+   ],
+   "sub_questions": [
+    "Who is the CEO of Applied Materials?",
+    "What benchmarks does Applied Materials report regarding its stockholder return performance?"
+   ],
+   "tool_history": [
+    {
+     "sub_question_id": "SQ-e9673df2",
+     "question": "Who is the CEO of Applied Materials?",
+     "tool": "graph",
+     "raw_confidence": 0.75,
+     "latency_ms": 15.79594612121582,
+     "source_refs_count": 1,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.92,
+     "confidence_justification": "The evidence completely answers who the CEO of Applied Materials is by explicitly naming Gary E. Dickerson and confirming his current title."
+    },
+    {
+     "sub_question_id": "SQ-10864c8c",
+     "question": "What benchmarks does Applied Materials report regarding its stockholder return performance?",
+     "tool": "vector",
+     "raw_confidence": 0.6507723331451416,
+     "latency_ms": 4441.832065582275,
+     "source_refs_count": 8,
+     "attempt": 1,
+     "status": "completed",
+     "llm_confidence": 0.1,
+     "confidence_justification": "The evidence is completely irrelevant because it discusses employee engagement surveys and general stockholder equity balance sheets rather than any specific benchmarks for stockholder return performance."
+    }
+   ],
+   "escalations": [],
+   "claims": [
+    {
+     "claim": "Gary E. Dickerson is President, Chief Executive Officer and Director (Principal Executive Officer) of Applied Materials.",
+     "source_ids": [
+      "E1: Knowledge Graph, "
+     ],
+     "evidence_ids": [
+      "E1"
+     ],
+     "confidence": 0.5,
+     "verified": true,
+     "validation_notes": [],
+     "sub_question_id": "SQ-e9673df2"
+    }
+   ],
+   "confidence_scores": {
+    "SQ-e9673df2": 0.92,
+    "SQ-10864c8c": 0.1
+   },
+   "answer_path": "grace",
+   "fallback_reason": "",
+   "latency_s": 27.9,
+   "llm_stats": {
+    "generate_calls": 6,
+    "prompt_tokens": 10041,
+    "prompt_seconds": 5.17,
+    "output_tokens": 565,
+    "output_seconds": 13.678,
+    "truncated": 0,
+    "json_calls": 6,
+    "json_ok_first_try": 6,
+    "json_repaired": 0,
+    "json_retried_ok": 0,
+    "json_failed": 0
+   },
+   "answer": "Partial answer — the retrieved evidence only partly supports this: Gary E. Dickerson is President, Chief Executive Officer and Director of Applied Materials; the evidence does not state what benchmarks Applied Materials reports regarding its stockholder return performance.\n\n* Gary E. Dickerson is President, Chief Executive Officer and Director (Principal Executive Officer) of Applied Materials. [E1: Knowledge Graph, ]\n\nNot found: The provided evidence does not state what benchmarks Applied Materials reports regarding its stockholder return performance.",
+   "n_contexts": 9,
+   "contexts": [
+    "Found 1 result(s):\nNote: dates are filing dates (when filings reported each fact), not the dates a person started or left.\n  1. company: Applied Materials, person: Gary E. Dickerson, title: President, Chief Executive Officer and Director (Principal Executive Officer), reported_in_filings: from 2024-12-13 to the latest filing, status: current, interim: False, source_document_id: DOC-AMAT-10-K-2024",
+    "the one we conducted in fiscal 2025 and the associated benchmarking data to help us better understand enterprise-wide trends, gauge effectiveness of interventions, and define targeted employee populations (e.g., early tenure employees). Employee survey results are also used to provide leaders and people managers with actionable insights tailored to their own groups that can further enhance employee engagement and collaboration. These actionable insights are then integrated with the people strategy process and cadence within Applied. Additional information regarding our activities related to our people and sustainability, can be found in our latest Impact Report, which is located on our website at https://www.appliedmaterials.com/us/en/corporate-responsibility.html. The Impact Report is updated annually. This website address is intended to be an inactive textual reference only. None of the information on, or accessible through, our website is part of this Form 10-K or is incorporated by reference herein. 9 Table of Contents Information about our executive officers The following table and notes set forth information about our executive officers: Name of Individual Position Gary E. Di...",
+    "☑ If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. ☐ Indicate by check mark whether any of those error corrections a re restatements that required a recovery analysis of incentive-based compensation received by any of the registrant’s executive oﬃcers during the relevant recovery period pursuant to §240.10D-1(b). ☐ Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes ☐ No ☑ Aggregate market value of the voting stock held by non-affiliates of the registrant as of April 28, 2024, based upon the closing sale price reported by the Nasdaq Global Select Market on that date: $ 167,928,935,720 Number of shares outstanding of the registrant’s Common Stock, $0.01 par value, as of December 6, 2024: 813,684,638 DOCUMENTS INCORPORATED BY REFERENCE: Portions of Part III will be provided in accordance with Instruction G(3) to Form 10-K no later than February 24, 2025. Table of Contents Caution Regarding Forward-Looking Statements This Annual Report on F...",
+    "818 and 833 shares outstanding at 2024 and 2023, respectively 8 8 Additional paid-in capital 9,660 9,131 Retained earnings 49,651 43,726 Treasury stock: 1,211 and 1,191 shares at 2024 and 2023, respectively ( 40,150 ) ( 36,299 ) Accumulated other comprehensive loss ( 168 ) ( 217 ) Total stockholders’ equity 19,001 16,349 Total liabilities and stockholders’ equity $ 34,409 $ 30,729 See accompanying Notes to Consolidated Financial Statements. 54 Table of Contents APPLIED MATERIALS, INC. CONSOLIDATED STATEMENTS OF STOCKHOLDERS’ EQUITY (In millions, except per share amounts) Common Stock Additional Paid-In Capital Retained Earnings Treasury Stock Accumulated Other Comprehensive Income (Loss) Total Shares Amount Shares Amount Balance at October 31, 2021 892 $ 9 $ 8,247 $ 32,246 1,119 $ ( 27,995 ) $ ( 260 ) $ 12,247 Net income — — — 6,525 — — — 6,525 Other comprehensive income (loss), net of tax — — — — — — 58 58 Dividends declared ($ 1.02 per common share) — — — ( 879 ) — — — ( 879 ) Share-based compensation — — 413 — — — — 413 Net issuance under stock plans 6 — ( 67 ) — — — — ( 67 )",
+    "other comprehensive loss ( 110 ) ( 168 ) Total stockholders’ equity 20,415 19,001 Total liabilities and stockholders’ equity $ 36,299 $ 34,409 See accompanying Notes to Consolidated Financial Statements. 49 APPLIED MATERIALS, INC. CONSOLIDATED STATEMENTS OF STOCKHOLDERS’ EQUITY (In millions, except per share amounts) Common Stock Additional Paid-In Capital Retained Earnings Treasury Stock Accumulated Other Comprehensive Income (Loss) Total Shares Amount Shares Amount Balance at October 30, 2022 844 $ 8 $ 8,593 $ 37,892 1,173 $ ( 34,097 ) $ ( 202 ) $ 12,194 Net income — — — 6,856 — — — 6,856 Other comprehensive income (loss), net of tax — — — — — — ( 15 ) ( 15 ) Dividends declared ($ 1.22 per common share) — — — ( 1,022 ) — — — ( 1,022 ) Share-based compensation — — 490 — — — — 490 Net issuance under stock plans 7 — 48 — — — — 48 Common stock repurchases ( 18 ) — — — 18 ( 2,202 ) — ( 2,202 ) Balance at October 29, 2023 833 $ 8 $ 9,131 $ 43,726 1,191 $ ( 36,299 ) $ ( 217 ) $ 16,349 Net income",
+    "Financial Statements 57 (2) Exhibits: The exhibits listed in the accompanying Index to Exhibits are filed or incorporated by reference as part of this Annual Report on Form 10-K 85 All other schedules are omitted because they are not applicable or the required information is shown in the Consolidated Financial Statements or Notes thereto. Item 16: Form 10-K Summary None. 49 Table of Contents REPORT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM To the Stockholders and Board of Directors Applied Materials, Inc.: Opinions on the Consolidated Financial Statements and Internal Control Over Financial Reporting We have audited the accompanying consolidated balance sheets of Applied Materials, Inc. and subsidiaries (the Company) as of October 27, 2024 and October 29, 2023, the related consolidated statements of operations, comprehensive income, stockholders’ equity, and cash flows for each of the years in the three-year period ended October 27, 2024, and the related notes (collectively, the consolidated financial statements). We also have audited the Company’s internal control over financial reporting as of October 27, 2024, based on criteria established in Internal Control – Integrated...",
+    "Yes ☐ No ☑ Aggregate market value of the voting stock held by non-affiliates of the registrant as of April 27, 2025, based upon the closing sale price reported by the Nasdaq Global Select Market on that date: $ 121,318,219,350 Number of shares outstanding of the registrant’s Common Stock, $0.01 par value, as of December 5, 2025: 792,943,366 DOCUMENTS INCORPORATED BY REFERENCE: Portions of Part III will be provided in accordance with Instruction G(3) to Form 10-K no later than February 23, 2026. Table of Contents Caution Regarding Forward-Looking Statements This Annual Report on Form 10-K of Applied Materials, Inc. and its subsidiaries, including “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in Item 7, contains forward-looking statements that involve a number of risks and uncertainties. Examples of forward-looking statements include those regarding our future financial or operating results, customer demand and spending, end-user demand, trends and outlooks in our markets and industries, cash flows and cash deployment strategies, declaration of dividends, share repurchases, business strategies and priorities, costs and cost controls, products...",
+    "The market value of our common stock is calculated using the closing price of our common stock on the date of the grant or, if the grant date is not a trading date, the average of the closing prices on the trading dates immediately preceding and following the grant date. If the performance goals are not met as of the end of the performance period, no compensation expense is recognized and any previously recognized compensation expense is reversed. The expected cost is based on the portion of the awa rds that is probable to vest and is reflected over the service period and reduced for estimated forfeitures. 75 Table of Contents APPLIED MATERIALS, INC. NOTES TO CONSOLIDATED FINANCIAL STATEMENTS — (Continued) The following tables summarize the assumptions used for the valuation of share-based awards for the periods presented: 2024 2023 2022 Service-Based Awards and the portion of Performance-Based Awards subject to performance goals: Grant date market value $ 148.39 - $ 241.26 $ 104.22 - $ 143.97 $ 74.62 - $ 157.29 Risk-free interest rate 3.48 % - 5.37 % 3.64 % - 5.48 % 0.16 % - 4.48 % Dividend yield 0.72 % - 2.62 % 0.70 % - 3.59 % 0.47 % - 3.83 % Fair value $ 144.79 - $ 237.94 $ 102...."
+   ],
+   "key_term_recall": 0.5,
+   "clarification_request": false,
+   "tool_selection_accuracy": 0.5,
+   "escalation": {
+    "weak_first_tool": 1,
+    "recovered": 0,
+    "sub_questions": 2
+   },
+   "correctness": {
+    "verdict": "partial",
+    "score": 0.5,
+    "reason": "It correctly identifies the CEO but does not mention the benchmarks."
+   }
+  }
+ ]
+}
