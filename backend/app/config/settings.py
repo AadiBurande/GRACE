@@ -52,14 +52,17 @@ class Settings(BaseSettings):
     llm_base_url: str = ""                   # llamacpp: e.g. http://localhost:8080/v1
     llm_num_ctx: int = 8192
     llm_think: bool = False                  # reasoning mode, for models that have one (qwen3.5)
-    # Sampling for every model call (answers, charts, judge). 0 = greedy decoding: the same input
-    # gives the same output, so two runs differ only where the system does. Empty/None = each call's
-    # own temperature (0.0-0.1). The seed only matters when a temperature above 0 is used.
-    llm_temperature: Optional[float] = 0.0
+    # Sampling of the answer model (LLM role, and the vision role when it is the same model): Qwen's
+    # recommended settings for Qwen3.5 in non-thinking mode (model card, "instruct mode, general
+    # tasks"), with a fixed seed so a run can be repeated. Temperature 0 was tried first: greedy
+    # decoding made the decomposition run to its token limit (3 of 291 calls on the eval set, 2 failed
+    # decompositions; 0 of 904 at temperature 0.1) and a retry repeated the same output.
+    # None = each call's own temperature (0.0-0.1). All of it is logged in every result file.
+    llm_temperature: Optional[float] = 0.7
     llm_seed: Optional[int] = 42
-    # Extra Ollama sampling options for the LLM role, JSON in .env, e.g. {"presence_penalty": 0}
-    # (empty = the model's own defaults; logged in every result file)
-    llm_options: Dict[str, Any] = {}
+    # Further Ollama sampling options (JSON in .env); repeat_penalty is Ollama's repetition_penalty
+    llm_options: Dict[str, Any] = {"top_p": 0.8, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5,
+                                   "repeat_penalty": 1.0}
 
     # Vision role: chart reading. Same provider rule as the LLM role.
     vision_provider: LLMProviderType = LLMProviderType.AUTO
@@ -105,6 +108,7 @@ class Settings(BaseSettings):
 
     # Evaluation judge — not part of GRACE; held fixed across the systems being compared
     eval_judge_model: str = "qwen2.5:7b"     # empty = the LLM role's model
+    eval_judge_temperature: float = 0.0      # the judge decodes greedily: same answer, same verdict
 
     # --- Ollama ---
     ollama_base_url: str = "http://localhost:11434"

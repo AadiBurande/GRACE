@@ -267,8 +267,11 @@ def _make(choice: RoleChoice, think: Optional[bool] = None) -> LLMProvider:
     from app.llm.ollama_provider import OllamaProvider
     if choice.role == "embed":
         return OllamaProvider(embed_model=choice.model, embed_num_ctx=choice.num_ctx)
+    # The vision role shares the LLM role's sampling when it is the same model
+    answer_model = choice.role == "llm" or choice.model == settings.llm_model
     return OllamaProvider(model=choice.model, embed_model=choice.model, num_ctx=choice.num_ctx, think=think,
-                          options=settings.llm_options if choice.role == "llm" else None)
+                          options=settings.llm_options if answer_model else None,
+                          temperature=settings.llm_temperature if answer_model else None)
 
 
 def get_llm_provider() -> LLMProvider:
@@ -291,7 +294,8 @@ def get_judge_provider() -> LLMProvider:
     if not settings.eval_judge_model:
         return get_llm_provider()
     from app.llm.ollama_provider import OllamaProvider
-    return OllamaProvider(model=settings.eval_judge_model, num_ctx=settings.llm_num_ctx, think=False)
+    return OllamaProvider(model=settings.eval_judge_model, num_ctx=settings.llm_num_ctx, think=False,
+                          temperature=settings.eval_judge_temperature)
 
 
 # ── Logging the exact models ──────────────────────────────────────────────────
@@ -323,9 +327,12 @@ def describe_models(judge: bool = True) -> Dict[str, Any]:
         out[role] = info
     out["llm"]["think"] = settings.llm_think
     out["llm"]["options"] = settings.llm_options or "model defaults"
-    # One sampling rule for every model call, the judge included
-    out["sampling"] = {"temperature": "per call (0.0-0.1)" if settings.llm_temperature is None
-                       else settings.llm_temperature, "seed": settings.llm_seed}
+    out["sampling"] = {
+        "answer_model": {"temperature": "per call (0.0-0.1)" if settings.llm_temperature is None
+                         else settings.llm_temperature, **settings.llm_options, "seed": settings.llm_seed},
+        "judge": ({"temperature": settings.eval_judge_temperature, "seed": settings.llm_seed}
+                  if settings.eval_judge_model else "same as the answer model"),
+    }
     out["embed"].update({
         "collection": settings.chroma_collection_name,
         "query_prefix": settings.embed_query_prefix, "document_prefix": settings.embed_document_prefix,

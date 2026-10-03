@@ -99,10 +99,11 @@ VERDICT_SCORES = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0}
 # (backend/eval/ANALYSIS.md, "Scoring rule for clarification requests"). An answer that asks which
 # company is meant is correct only if the reference marks the question ambiguous; otherwise it is
 # wrong. Decided by rule, not by the judge, so it is applied the same way in every run.
+# A request to the user — not a statement such as "the evidence does not identify which company"
 _CLARIFICATION = re.compile(
-    r"which company (?:do you mean|are you (?:referring to|asking about)|is meant)"
-    r"|please (?:specify|clarify|name|provide|ask again with) (?:the |which |a )?company"
-    r"|(?:doesn't|does not|didn't|did not) (?:name|specify|identify|say) (?:a|the|which) company",
+    r"which company (?:do you mean|are you (?:referring to|asking about)|is meant)\s*\?"
+    r"|please (?:specify|clarify|name|provide|tell me|indicate|ask again with)\b[^.?!]{0,40}\bcompan"
+    r"|(?:could|can|would) you (?:please )?(?:specify|clarify|name|tell me|indicate)\b[^.?!]{0,40}\bcompan",
     re.IGNORECASE,
 )
 _AMBIGUOUS_REFERENCE = re.compile(r"\bambiguous\b|\bclarif|which company is meant|\bask(?:s|ing)? which\b",

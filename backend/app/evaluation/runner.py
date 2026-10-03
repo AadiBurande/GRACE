@@ -102,9 +102,16 @@ async def run_one(item: EvalItem, mode: Mode, with_ragas: bool = True, with_judg
     return record
 
 
+def flag_clarifications(records: List[Dict[str, Any]]) -> None:
+    """(Re)compute each record's clarification flag from its answer, with the current rule."""
+    for r in records:
+        r["clarification_request"] = is_clarification_request(r.get("answer") or "")
+
+
 async def judge_records(records: List[Dict[str, Any]], items: Dict[str, EvalItem],
                         with_ragas: bool = False, only_pending: bool = True) -> List[Dict[str, Any]]:
     """Grade stored answers with the judge (separate pass, so one judge model serves every system)."""
+    flag_clarifications(records)
     for r in records:
         if only_pending and (r.get("correctness") or {}).get("verdict") not in ("pending", None):
             continue

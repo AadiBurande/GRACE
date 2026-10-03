@@ -21,9 +21,12 @@ Recorded here so the final comparison names its exact models. Every run also log
 | Embeddings | `embeddinggemma` via Ollama | 307.58M parameters, BF16; context 2048 tokens; query prefix `task: search result \| query: `, document prefix `title: none \| text: `; index `graphrag_chunks_embgemma` (18 776 chunks) |
 | Reranker | `BAAI/bge-reranker-v2-m3` | Q8_0 GGUF (`gpustack/bge-reranker-v2-m3-GGUF`) on the GPU behind Ollama's bundled `llama-server --rerank`; top 20 candidates → top 8; the same for baseline A and GRACE |
 | Judge (evaluation only) | `qwen2.5:7b` via Ollama | 7.6B parameters, Q4_K_M; context 8192 tokens; the same judge for every system and run |
-| Sampling (all model calls, judge included) | temperature 0, seed 42 | set 2026-10-03 after Phase 3 showed 10–20% of verdicts changing between runs of unchanged code at temperature 0.1; other sampling options are the models' defaults |
+| Sampling, answer model (`qwen3.5:4b`: answers and charts) | temperature 0.7, top_p 0.8, top_k 20, min_p 0, presence_penalty 1.5, repetition_penalty 1.0; **seed 42** | Qwen's recommended settings for Qwen3.5 without thinking (model card, instruct mode, general tasks). Temperature 0 was tried first and rejected — see below |
+| Sampling, judge (`qwen2.5:7b`) | temperature 0, seed 42 | greedy: the same answer always gets the same verdict |
 
 Hardware: RTX 4050 Laptop (6 GB VRAM), 16 GB RAM, Ollama 0.35. No API model is configured; if one is added, its runs are reported separately.
+
+**Why not temperature 0 for the answer model.** Phase 3 showed 10–20% of verdicts changing between runs of unchanged code at temperature 0.1, so temperature 0 was tried (run `*_phase3-check`, 2026-10-03). Thinking mode is off, but greedy decoding still produced truncated output: 3 of 291 model calls on the eval set ran to the 512-token limit and 2 decompositions failed, against 0 of 904 calls in the four earlier runs at temperature 0.1; a retry at temperature 0 repeats the same output, so it cannot recover. As agreed in advance for that case, the answer model uses Qwen's recommended sampling with a fixed seed instead. No looping text was found in any run.
 
 ## Scoring rule for clarification requests (fixed 2026-10-03, before held-out v3 was opened)
 
@@ -35,7 +38,7 @@ GRACE asks which company is meant when a question names none and the data cannot
 
 How the rule is applied (`app/evaluation/metrics.py`, the same for every mode and run):
 
-- **Clarification request:** an answer of at most 80 words that asks which company is meant ("Which company do you mean?", "please specify the company", "doesn't name a company" and close variants). An answer that goes on to answer the question is not a clarification request, and the judge grades it as usual.
+- **Clarification request:** an answer of at most 80 words that asks the user which company is meant ("Which company do you mean?", "please specify the company", "could you clarify which company…" and close variants). A statement is not a request: "the evidence does not identify which company…" in a partial answer is graded by the judge as usual (found on the old sets, EV-11, and corrected before any held-out run). Nor is an answer that goes on to answer the question.
 - **Reference marks ambiguity:** the reference answer says the question is ambiguous or that the right answer is to ask (the words "ambiguous", "clarif…", "ask which", "which company is meant").
 - **Verdict:** set by this rule, not by the judge model, and labelled `judged_by: clarification rule` in the records.
 - **Checked on the old sets only:** exactly one of their 75 references is marked ambiguous (HO-06). Held-out v3 was not opened to write or test the rule.

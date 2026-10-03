@@ -1,0 +1,12 @@
+{
+ "model": "qwen2.5:7b",
+ "provider": "ollama",
+ "family": "qwen2",
+ "parameter_size": "7.6B",
+ "quantization": "Q4_K_M",
+ "format": "gguf",
+ "capabilities": [
+  "completion",
+  "tools"
+ ]
+}

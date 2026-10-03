@@ -159,41 +159,71 @@ class _Resp:
 
 
 class TestSampling:
+    """The answer model samples with Qwen's recommended settings and a fixed seed; the judge decodes greedily."""
+
     @pytest.fixture
-    def sent(self, monkeypatch):
+    def post(self, monkeypatch):
         import app.llm.ollama_provider as op
 
         op._THINKING.clear()
         calls = []
         script = {"done_reason": "stop"}
 
-        async def post(url, json):
+        async def fake_post(url, json):
             if url == "/api/show":
                 return _Resp({"capabilities": ["completion"]})
             calls.append(json)
             return _Resp({"response": "answer", "eval_count": 5, "eval_duration": 1_000_000_000,
                           "done_reason": script["done_reason"]})
 
-        provider = OllamaProvider(model="qwen3.5:4b")
-        monkeypatch.setattr(provider._client, "post", post)
-        return provider, calls, script
+        def attach(provider):
+            monkeypatch.setattr(provider._client, "post", fake_post)
+            return provider
 
-    async def test_configured_temperature_and_seed_override_the_call(self, sent, monkeypatch):
-        provider, calls, _ = sent
-        monkeypatch.setattr(settings, "llm_temperature", 0.0)
+        return attach, calls, script
+
+    @pytest.fixture
+    def local_models(self, monkeypatch):
+        from app.llm import provider as prov
+
+        monkeypatch.setattr(prov, "api_reachable", lambda: False)
+        monkeypatch.setattr(prov, "_ollama_details", lambda m: {})
+        monkeypatch.setattr(settings, "llm_model", "qwen3.5:4b")
+        monkeypatch.setattr(settings, "vision_model", "qwen3.5:4b")
+        monkeypatch.setattr(settings, "eval_judge_model", "qwen2.5:7b")
+        monkeypatch.setattr(settings, "llm_temperature", 0.7)
         monkeypatch.setattr(settings, "llm_seed", 42)
-        await provider.generate("q", temperature=0.7)
-        assert calls[-1]["options"]["temperature"] == 0.0 and calls[-1]["options"]["seed"] == 42
+        monkeypatch.setattr(settings, "llm_options", {"top_p": 0.8, "top_k": 20, "presence_penalty": 1.5})
+        monkeypatch.setattr(settings, "eval_judge_temperature", 0.0)
+        return prov
 
-    async def test_unset_temperature_leaves_each_call_its_own(self, sent, monkeypatch):
-        provider, calls, _ = sent
-        monkeypatch.setattr(settings, "llm_temperature", None)
+    async def test_answer_model_uses_its_configured_sampling_whatever_the_call_asks(self, post, local_models):
+        attach, calls, _ = post
+        await attach(local_models.get_llm_provider()).generate("q", temperature=0.0)
+        options = calls[-1]["options"]
+        assert (options["temperature"], options["top_p"], options["top_k"], options["presence_penalty"],
+                options["seed"]) == (0.7, 0.8, 20, 1.5, 42)
+
+    async def test_chart_reading_with_the_same_model_samples_the_same_way(self, post, local_models):
+        attach, calls, _ = post
+        await attach(local_models.get_vision_provider()).generate("q", temperature=0.0)
+        assert calls[-1]["options"]["temperature"] == 0.7 and calls[-1]["options"]["top_p"] == 0.8
+
+    async def test_judge_decodes_greedily(self, post, local_models):
+        attach, calls, _ = post
+        await attach(local_models.get_judge_provider()).generate("q", temperature=0.3)
+        assert calls[-1]["model"] == "qwen2.5:7b"
+        assert calls[-1]["options"]["temperature"] == 0.0 and "top_p" not in calls[-1]["options"]
+
+    async def test_unset_temperature_leaves_each_call_its_own(self, post, monkeypatch):
+        attach, calls, _ = post
         monkeypatch.setattr(settings, "llm_seed", None)
-        await provider.generate("q", temperature=0.7)
-        assert calls[-1]["options"]["temperature"] == 0.7 and "seed" not in calls[-1]["options"]
+        await attach(OllamaProvider(model="qwen3.5:4b")).generate("q", temperature=0.2)
+        assert calls[-1]["options"]["temperature"] == 0.2 and "seed" not in calls[-1]["options"]
 
-    async def test_generations_cut_at_the_token_limit_are_counted(self, sent):
-        provider, _, script = sent
+    async def test_generations_cut_at_the_token_limit_are_counted(self, post):
+        attach, _, script = post
+        provider = attach(OllamaProvider(model="qwen3.5:4b"))
         before = stats.STATS.truncated
         await provider.generate("q")
         script["done_reason"] = "length"
@@ -201,14 +231,11 @@ class TestSampling:
         assert stats.STATS.truncated - before == 1
         assert stats.summarize({"truncated": 3})["truncated_generations"] == 3
 
-    def test_sampling_is_logged_with_the_models(self, monkeypatch):
-        from app.llm import provider as prov
-
-        monkeypatch.setattr(prov, "api_reachable", lambda: False)
-        monkeypatch.setattr(prov, "_ollama_details", lambda m: {})
-        monkeypatch.setattr(settings, "llm_temperature", 0.0)
-        monkeypatch.setattr(settings, "llm_seed", 42)
-        assert prov.describe_models()["sampling"] == {"temperature": 0.0, "seed": 42}
+    def test_sampling_is_logged_with_the_models(self, local_models):
+        sampling = local_models.describe_models()["sampling"]
+        assert sampling["answer_model"] == {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 1.5,
+                                            "seed": 42}
+        assert sampling["judge"] == {"temperature": 0.0, "seed": 42}
 
 
 class TestClarificationRule:
@@ -223,6 +250,14 @@ class TestClarificationRule:
     @pytest.mark.parametrize("answer", GRACE_CLARIFICATIONS)
     def test_graces_own_clarifications_are_recognised(self, answer):
         assert metrics.is_clarification_request(answer)
+
+    def test_a_statement_about_missing_evidence_is_not_a_request(self):
+        # Real case (EV-11): a partial answer whose "Not found" line mentions "which company"
+        partial = ("Partial answer — the retrieved evidence only partly supports this: Applied Materials is led by "
+                   "Gary E. Dickerson. Not found: The evidence does not identify which company is led by Gary "
+                   "Dickerson, nor does it state who the CFO of that company is.")
+        assert not metrics.is_clarification_request(partial)
+        assert metrics.is_clarification_request("Could you please specify which company you are asking about?")
 
     def test_an_answer_that_also_answers_is_not_a_clarification_request(self):
         long_answer = "The question does not name a company. " + "NVIDIA reports that export controls limit sales. " * 20
@@ -251,3 +286,26 @@ class TestClarificationRule:
                   for it in json.loads((root / name).read_text(encoding="utf-8"))["items"]
                   if metrics.reference_marks_ambiguous(it["expected_answer"])]
         assert marked == ["HO-06"]
+
+
+class TestLoopingTextCheck:
+    """scripts/compare_runs.py reports answers with degenerate loops (a risk of greedy decoding)."""
+
+    @staticmethod
+    def _repetitive():
+        import importlib.util
+
+        path = Path(__file__).resolve().parents[3] / "scripts" / "compare_runs.py"
+        spec = importlib.util.spec_from_file_location("compare_runs", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.repetitive
+
+    def test_a_phrase_repeated_back_to_back_is_a_loop(self):
+        assert self._repetitive()("It said that the company said so the company said so the company said so again.")
+
+    def test_parallel_claims_and_citations_are_not_loops(self):
+        answer = ("A is a director of NVIDIA Corporation. B is a director of NVIDIA Corporation. "
+                  "C is a director of NVIDIA Corporation. D is a director of NVIDIA Corporation. "
+                  "[E1: Knowledge Graph, ] [E1: Knowledge Graph, ]")
+        assert not self._repetitive()(answer)

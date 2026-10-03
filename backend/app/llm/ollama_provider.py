@@ -36,6 +36,8 @@ class OllamaProvider(LLMProvider):
         think: Optional[bool] = None,
         options: Optional[Dict[str, Any]] = None,
         embed_num_ctx: Optional[int] = None,
+        temperature: Optional[float] = None,
+        seed: Optional[int] = None,
     ) -> None:
         self.base_url = settings.ollama_base_url.rstrip("/")
         self.model = model or settings.llm_model
@@ -44,6 +46,9 @@ class OllamaProvider(LLMProvider):
         self.num_ctx = num_ctx or settings.llm_num_ctx
         self.think = settings.llm_think if think is None else think
         self.options = options
+        # A role's fixed sampling (None = each call's own temperature); the seed makes it repeatable
+        self.temperature = temperature
+        self.seed = settings.llm_seed if seed is None else seed
         self._client = httpx.AsyncClient(
             base_url=self.base_url,
             timeout=httpx.Timeout(300.0, connect=10.0),  # 5 min for structured extraction
@@ -76,15 +81,15 @@ class OllamaProvider(LLMProvider):
     ) -> str:
         """Generate text with /api/generate."""
         model = kwargs.get("model", self.model)
-        if settings.llm_temperature is not None:
-            temperature = settings.llm_temperature
+        if self.temperature is not None:
+            temperature = self.temperature
         options: Dict[str, Any] = {**(self.options or {}),
             "temperature": temperature,
             "num_predict": max_tokens,
             "num_ctx": kwargs.get("num_ctx", self.num_ctx),
         }
-        if settings.llm_seed is not None:
-            options["seed"] = settings.llm_seed
+        if self.seed is not None:
+            options["seed"] = self.seed
         if isinstance(kwargs.get("options"), dict):
             options.update(kwargs["options"])
 

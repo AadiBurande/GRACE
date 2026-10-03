@@ -27,6 +27,7 @@ from typing import Any, Dict, List, Optional
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 
+from app.evaluation.metrics import is_clarification_request  # noqa: E402
 from app.evaluation.runner import load_records  # noqa: E402
 from app.llm import stats as llm_stats  # noqa: E402
 
@@ -49,6 +50,22 @@ def _fmt(v: Any, pct: bool = False) -> str:
     if pct:
         return f"{100 * v:.0f}%"
     return f"{v:g}" if isinstance(v, (int, float)) else str(v)
+
+
+def repetitive(answer: str, times: int = 3) -> bool:
+    """A degenerate loop: the same 4-12 word phrase repeated back to back `times` times.
+
+    Parallel sentences ("X is a director of …. Y is a director of ….") and repeated
+    citations are GRACE's normal answer format and do not count: the words between
+    the repeats differ.
+    """
+    words = answer.lower().split()
+    for size in range(4, 13):
+        for i in range(len(words) - size * times + 1):
+            chunk = words[i:i + size]
+            if all(words[i + k * size:i + (k + 1) * size] == chunk for k in range(1, times)):
+                return True
+    return False
 
 
 def probe_groups() -> Dict[str, str]:
@@ -170,7 +187,15 @@ def report(runs: List[Dict[str, Any]], by_category: bool = False) -> str:
         row(f"seconds/question {m} (mean · median)", lambda lab, run, m=m: f"{_fmt(stats[lab][m]['mean_s'])} · {_fmt(stats[lab][m]['median_s'])}")
     row(f"LLM calls/question ({gpm})", lambda lab, run: _fmt(stats[lab][gpm]["llm"].get("calls_per_question")))
     row("errors", lambda lab, run: str(sum(stats[lab][m]["errors"] for m in modes)))
-    pk = {run["label"]: peaks(run["resources"]) for run in runs}
+    # Reported separately from accuracy (scoring rule in backend/eval/ANALYSIS.md)
+    row("clarification requests (" + " · ".join(modes) + ")", lambda lab, run: " · ".join(
+        str(sum(1 for r in run["records"] if r["mode"] == m and is_clarification_request(r.get("answer") or "")))
+        for m in modes))
+    row("generations cut at the token limit (all modes)", lambda lab, run: _fmt(
+        sum((r.get("llm_stats") or {}).get("truncated", 0) for r in run["records"])))
+    row("answers with looping text (" + " · ".join(modes) + ")", lambda lab, run: " · ".join(
+        str(sum(1 for r in run["records"] if r["mode"] == m and repetitive(r.get("answer") or ""))) for m in modes))
+    pk ={run["label"]: peaks(run["resources"]) for run in runs}
     row("GPU memory before run (MB)", lambda lab, run: _fmt(pk[lab].get("gpu_before_run_mb")))
     row("peak GPU memory (MB, whole GPU)", lambda lab, run: _fmt(pk[lab].get("gpu_used_mb")))
     row("peak GPU memory above baseline (MB)", lambda lab, run: _fmt(pk[lab].get("gpu_above_baseline_mb")))
