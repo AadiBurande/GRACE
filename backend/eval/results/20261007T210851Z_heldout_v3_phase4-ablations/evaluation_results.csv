@@ -1,0 +1,5 @@
+key,mode,questions,errors,answer_correctness,key_term_recall,faithfulness,answer_relevancy,context_precision,tool_selection_accuracy,escalation_catch_rate,avg_latency_s,median_latency_s,json_valid_first_try_rate,json_valid_eventually_rate,output_tokens_per_s,llm_calls_per_question
+B,"GraphRAG, no escalation",50,0,0.61,0.528,,,,0.67,0.0,23.156,23.2,1.0,1.0,40.5,4.7
+C,"agentic, no vision",50,0,0.62,0.548,,,,0.67,0.138,24.84,23.3,1.0,1.0,41.9,5.1
+E,"full system, no temporal graph",50,0,0.6,0.565,,,,0.68,0.161,25.902,24.4,1.0,1.0,42.0,5.3
+F,"full system, no schema-guided decomposition",50,0,0.62,0.52,,,,0.66,0.188,26.066,24.1,1.0,1.0,42.0,5.4

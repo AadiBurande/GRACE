@@ -53,6 +53,32 @@ How the rule is applied (`app/evaluation/metrics.py`, the same for every mode an
 4. Hand-check 20 judge verdicts and report the disagreement rate: drawn with seed 2026 from the judge-graded A and D records of the three runs (`scripts/aggregate_runs.py --sample 20 --sample-seed 2026`); rule-graded clarification requests are not judge verdicts and are excluded.
 5. Nothing is tuned after the held-out set has been run.
 
+## Phase 4 result (2026-10-08) — the final comparison
+
+Full report: `PHASE4_REPORT.md`. Held-out v3, 50 questions, hash verified before every run; the fixed configuration above, local models only, Ollama 0.40.0, code at commit `71f292c`. Runs: `*_heldout_v3_phase4-seed42`, `-seed43`, `-seed44` (A and D) and `*_heldout_v3_phase4-ablations` (B, C, E, F, seed 42).
+
+Answer correctness, mean over three runs (lowest – highest run):
+
+| Category | n | A (baseline) | D (GRACE) |
+|---|---|---|---|
+| implicit_company | 10 | 0.32 (0.30–0.35) | 0.55 (0.50–0.60) |
+| role_wording | 10 | 0.68 (0.65–0.70) | 0.65 (0.60–0.70) |
+| strategy_text | 12 | 0.72 (0.71–0.75) | 0.78 (0.75–0.79) |
+| chart | 8 | 0.56 (0.38–0.69) | 0.54 (0.38–0.69) |
+| board_comparison | 5 | 0.43 (0.40–0.50) | 0.50 (0.50–0.50) |
+| change_over_time | 5 | 0.50 (0.40–0.60) | 0.50 (0.40–0.60) |
+| **all** | **50** | **0.56 (0.52–0.59)** | **0.61 (0.60–0.62)** |
+
+- **Significance:** D − A = +0.06, 95% bootstrap interval −0.03 to +0.14 over the 50 questions (D better on 14, worse on 11, equal on 25). The overall difference is not reliable; only the implicit-company category shows a clear gain.
+- **Clarification requests (reported separately):** A 0 in every run; D 2 in every run (H3-05, H3-10), 1 of them correct by the rule each time (H3-10).
+- **Ablations, one run each (all 50):** B no escalation 0.61 · C no vision 0.62 · E no temporal graph 0.60 · F no schema guidance 0.62, against D 0.62 and A 0.52 with the same seed. No component shows a measurable contribution on this set.
+- **Judge hand-check:** 5 of 20 sampled verdicts disagreed with (25%), all one step apart; 4 were lenient verdicts on D answers. Checked by an AI assistant, not a second human reader (`results/phase4_handcheck_sample.md`).
+- **Main failures of D:** graph lookups that found nothing and fell back to the baseline (30 of 150 answers took the fallback and scored 0.18); one wrong name from an extraction error in the graph (H3-16); company identification on H3-02, H3-03, H3-05, H3-09; dense pay-versus-performance charts.
+- **Regressions against A:** H3-03, H3-17, H3-21, H3-30, H3-37, H3-38.
+- **Cost:** 22.8–28.5 s per question for D against 5.0–8.0 s for A.
+- **Not run:** an API configuration (none is configured) and RAGAS metrics.
+- **Nothing was tuned after these runs.** Held-out v3 has now been seen and counts as development data for any later change.
+
 ## How the temporal graph's dates are reported
 
 Leadership edges carry `valid_from` and `valid_to`. Both are **filing dates**: the date of the first filing that reported the fact and of the first filing that no longer did. Answers, evidence text and the UI word them as "reported in filings from … to …" (or "to the latest filing" while still reported) — never as the dates a person started, served or left. Phase 3 found the earlier wording was graded wrong, correctly (EV-27).
