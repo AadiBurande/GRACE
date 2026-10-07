@@ -79,6 +79,24 @@ Answer correctness, mean over three runs (lowest – highest run):
 - **Not run:** an API configuration (none is configured) and RAGAS metrics.
 - **Nothing was tuned after these runs.** Held-out v3 has now been seen and counts as development data for any later change.
 
+## Corpus snapshot `v2-phase4-corpus` (2026-10-08)
+
+The state every Phase 4 result was produced on: 10 companies, 42 filings. The code is the git tag `v2-phase4-corpus`. The vector index and the graph are not in git, so they were saved next to the repository in `../snapshots/v2-phase4-corpus/` (outside the repo, local only):
+
+| File | Content | SHA-256 |
+|---|---|---|
+| `chroma.tar` | `backend/data/chroma` (all collections, including `graphrag_chunks_embgemma`, 18 776 chunks) | `a4b7ac39e5b6f9177a6e89aa9c22b295831df7cfc1f0fb21cb7be51ab246bb80` |
+| `neo4j.dump` | `neo4j-admin database dump neo4j` (Neo4j 5 community; 1 286 nodes, 898 relationships) | `5805d5d8f84c8da62ec1c8f241048ec189a96dc5b1dd8aedf29ce988a9384cac` |
+| `manifest.json` | the 42-filing manifest | `4d58e8aff9b6679b26c1a9dc048a900c2d54f8478bd885a0f56416886c931fed` |
+
+To reproduce Phase 4 after the corpus grows: check out the tag, unpack `chroma.tar` over `backend/data/chroma`, and load the dump with `neo4j-admin database load neo4j --from-stdin --overwrite-destination` while the database is stopped.
+
+## Phase 5 selection rule for new companies (fixed 2026-10-08, before any download)
+
+- **Rule:** US-listed semiconductor, semiconductor-equipment or EDA companies that file both a 10-K and a DEF 14A, excluding companies already in the corpus. Selection is by line of business, not by SIC code. 20-F filers are excluded.
+- **Filings per company:** the latest 10-K, the latest DEF 14A and the previous year's DEF 14A, within the filing-date window of the existing corpus (2024-09-24 to 2026-09-24).
+- **Skyworks and Qorvo:** their merger closed on 2026-10-05 and Qorvo is now a Skyworks subsidiary. Only pre-merger filings are ingested, and answers about either company are worded "reported in filings through …".
+
 ## How the temporal graph's dates are reported
 
 Leadership edges carry `valid_from` and `valid_to`. Both are **filing dates**: the date of the first filing that reported the fact and of the first filing that no longer did. Answers, evidence text and the UI word them as "reported in filings from … to …" (or "to the latest filing" while still reported) — never as the dates a person started, served or left. Phase 3 found the earlier wording was graded wrong, correctly (EV-27).
