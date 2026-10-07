@@ -389,3 +389,38 @@ class TestTruncatedDecomposition:
         wrong = [SubQuestion(question="Who is the CEO of Lisa Su?", preferred_tool=ToolName.GRAPH_QUERY)]
         out = keep_role_lookup_whole(self.QUESTION, wrong, SCHEMA)
         assert [(s.question, s.preferred_tool) for s in out] == [(self.QUESTION, ToolName.GRAPH_QUERY)]
+
+
+class TestPhase4Tooling:
+    """The held-out v3 loader, the hash check before a run, and the mean/range aggregation."""
+
+    def test_heldout_v3_loads_into_the_eval_schema_and_matches_its_frozen_hash(self):
+        from app.evaluation.dataset import HELDOUT_V3, frozen_hash, load_eval_set, verify_frozen
+
+        items = load_eval_set(HELDOUT_V3)
+        assert len(items) == 50 and all(i.expected_answer and i.ideal_path and i.key_terms for i in items)
+        assert verify_frozen() == frozen_hash()
+
+    def test_a_changed_file_is_refused(self, tmp_path, monkeypatch):
+        from app.evaluation import dataset
+
+        changed = tmp_path / "heldout_v3.jsonl"
+        changed.write_bytes(dataset.HELDOUT_V3.read_bytes() + b"\n")
+        with pytest.raises(ValueError, match="does not match the frozen hash"):
+            dataset.verify_frozen(changed)
+
+    def test_mean_and_range_over_runs_with_n(self):
+        import importlib.util
+
+        path = Path(__file__).resolve().parents[3] / "scripts" / "aggregate_runs.py"
+        spec = importlib.util.spec_from_file_location("aggregate_runs", path)
+        ag = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ag)
+
+        def run(scores):
+            return [{"id": f"Q{i}", "mode": "D", "category": "chart", "key_term_recall": 1.0, "answer": "x",
+                     "correctness": {"score": s}} for i, s in enumerate(scores)]
+
+        out = ag.aggregate([run([1, 1, 0, 0]), run([1, 1, 1, 0]), run([1, 0, 0, 0])], "D")
+        assert out["chart"]["n"] == 4 and out["chart"]["runs"] == 3
+        assert (out["chart"]["low"], out["chart"]["high"], round(out["chart"]["mean"], 3)) == (0.25, 0.75, 0.5)

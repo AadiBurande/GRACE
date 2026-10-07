@@ -24,7 +24,9 @@ Recorded here so the final comparison names its exact models. Every run also log
 | Sampling, answer model (`qwen3.5:4b`: answers and charts) | temperature 0.7, top_p 0.8, top_k 20, min_p 0, presence_penalty 1.5, repetition_penalty 1.0; **seed 42** (a retry uses seed 42 + its attempt number, so it can differ and stays repeatable) | Qwen's recommended settings for Qwen3.5 without thinking (model card, instruct mode, general tasks). Temperature 0 was tried first and rejected — see below |
 | Sampling, judge (`qwen2.5:7b`) | temperature 0, seed 42 | greedy: the same answer always gets the same verdict |
 
-Hardware: RTX 4050 Laptop (6 GB VRAM), 16 GB RAM, Ollama 0.35. No API model is configured; if one is added, its runs are reported separately.
+Hardware: RTX 4050 Laptop (6 GB VRAM), 16 GB RAM. No API model is configured; if one is added, its runs are reported separately.
+
+**Runtime.** Phases 2 and 3 ran on Ollama 0.35.0. Ollama updated itself to **0.40.0** on 2026-10-07 and repackaged `qwen3.5:4b` and `embeddinggemma` (same parameters and quantisation; the judge model was untouched). Before the held-out run this was checked on the old sets only (runs `*_ollama040-check`, 2026-10-08): fresh embeddings equal the stored index vectors (cosine 1.0000 on 40 chunks), and every verdict on the 75 old questions equals the Ollama 0.35 check run except EV-07, which the retry fix corrected (eval D 0.91, A 0.73; held-out v1 D 0.90, A 0.82). Phase 4 runs entirely on Ollama 0.40.0.
 
 **Why not temperature 0 for the answer model.** Phase 3 showed 10–20% of verdicts changing between runs of unchanged code at temperature 0.1, so temperature 0 was tried (run `*_phase3-check`, 2026-10-03). Thinking mode is off, but greedy decoding still produced truncated output: 3 of 291 model calls on the eval set ran to the 512-token limit and 2 decompositions failed, against 0 of 904 calls in the four earlier runs at temperature 0.1; a retry at temperature 0 repeats the same output, so it cannot recover. As agreed in advance for that case, the answer model uses Qwen's recommended sampling with a fixed seed instead. No looping text was found in any run.
 
@@ -46,9 +48,9 @@ How the rule is applied (`app/evaluation/metrics.py`, the same for every mode an
 ## Phase 4 protocol (fixed before the run)
 
 1. Verify the SHA-256 of `heldout_v3.jsonl` against the table below; abort on mismatch.
-2. Run modes **A and D three times each** on held-out v3 with the fixed configuration above; run the other ablations (B, C, E, F) once if time allows.
+2. Run modes **A and D three times each** on held-out v3 with the fixed configuration above, with answer-model **seeds 42, 43 and 44** (one per run; with a single seed the three runs would repeat nearly the same answers and the range would understate variation). Run the other ablations (B, C, E, F) once, with seed 42, if time allows. RAGAS metrics are not part of this run; they can be computed later from the saved answers.
 3. Report, per category **with n**, the **mean and the range** over the three runs; apply the clarification rule above and report clarification requests separately.
-4. Hand-check 20 judge verdicts sampled with a fixed seed and report the disagreement rate.
+4. Hand-check 20 judge verdicts and report the disagreement rate: drawn with seed 2026 from the judge-graded A and D records of the three runs (`scripts/aggregate_runs.py --sample 20 --sample-seed 2026`); rule-graded clarification requests are not judge verdicts and are excluded.
 5. Nothing is tuned after the held-out set has been run.
 
 ## How the temporal graph's dates are reported

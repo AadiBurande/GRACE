@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 from app.config.settings import settings  # noqa: E402
 from app.evaluation.ablations import MODES  # noqa: E402
-from app.evaluation.dataset import default_path, load_eval_set  # noqa: E402
+from app.evaluation.dataset import HELDOUT_V3, default_path, load_eval_set, verify_frozen  # noqa: E402
 from app.evaluation.resources import ResourceMonitor  # noqa: E402
 from app.evaluation.runner import export, format_table, judge_records, load_records, run_one  # noqa: E402
 from app.llm.provider import describe_models  # noqa: E402
@@ -53,6 +53,8 @@ SETS = {
     "eval": (None, "_evaluation"),
     "heldout": ("heldout_set.json", "_heldout"),
     "probe": (ROOT / "backend" / "eval" / "probe_set.json", "_probe"),
+    # The frozen held-out set: its hash is verified before every run (Phase 4)
+    "heldout_v3": (HELDOUT_V3, "_heldout_v3"),
 }
 
 
@@ -106,10 +108,18 @@ async def main() -> None:
     parser.add_argument("--judge-only", metavar="RUN_DIR", help="Grade an existing run's answers")
     parser.add_argument("--judge-model", help="Fixed judge model (Ollama tag); default: the LLM role's model")
     parser.add_argument("--label", default="", help="Appended to the run directory name (e.g. the model)")
+    parser.add_argument("--seed", type=int, help="Sampling seed of the answer model for this run (default: LLM_SEED)")
     args = parser.parse_args()
     setup_logging()
     if args.judge_model:
         settings.eval_judge_model = args.judge_model
+    if args.seed is not None and not args.judge_only:
+        settings.llm_seed = args.seed
+    if args.question_set == "heldout_v3":
+        try:
+            print("held-out v3 verified, SHA-256", verify_frozen(), flush=True)
+        except ValueError as e:
+            sys.exit(f"Refusing to run: {e}")
 
     set_file, suffix = SETS[args.question_set]
     set_path = None if set_file is None else (set_file if isinstance(set_file, Path) else default_path().with_name(set_file))
