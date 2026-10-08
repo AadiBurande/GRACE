@@ -275,6 +275,102 @@ Runs `*_evaluation_step2`, `*_heldout_step2`; mode D compared with the run after
 - Page ranges on chunks (`page_start`, `page_end`) still come from the first chunker and span whole label groups; they were not corrected.
 - Chart images keep the section recorded when they were extracted.
 
+## Phase 6 Step 3 (2026-10-08): leadership repairs — boards checked against each proxy, people matched on evidence
+
+Generated tables: `results/phase6_board_validation.md` (every proxy, with the sentence its count was read from) and `results/phase6_step3_coverage.md` (per company). Identity decisions with their quotes: `data/metadata/person_identities.json`. Held-out v4 was not run or looked at, and no held-out v3 question was used; the live checks below are development questions.
+
+### When a director's tenure ends
+
+- **Rule:** a proxy ends a director's tenure only when its board is *complete* — the directors extracted are exactly as many as the proxy itself states — and the person is not among them. An incomplete proxy can add a seat; it ends none.
+- **Complete means:** exactly the stated number of people are named as directors in two or more passages of the proxy (or one passage lists exactly that many and nobody else is named twice).
+- **Directors who are leaving are read from the proxy's own sentences** ("will not stand for re-election", "was not renominated", "are retiring from the Board") and set aside. A proxy counts its nominees but names every current director: Intel's 2025 proxy states 11 and names 14, three of them retiring.
+- **A second look:** anyone named in a single passage is asked about again in up to three other passages that name them, so a director whose biography sits on a page of its own is not taken for a stray name.
+- **An earlier proxy's word carries forward:** Intel's 2026 proxy pays part-year fees to the three directors who left in 2025 without saying again that they left; they are set aside because the 2025 proxy said so — and only if the count then matches.
+- **Why the first version of the check was not enough.** It accepted "the N most-named people". Two proxies passed that way with a wrong member: Qualcomm 2025 kept a director who was leaving and dropped a new nominee; KLA 2026 kept one not standing again and dropped the chief executive. Now N + 1 people named twice means the board is not established.
+
+### Expected vs extracted directors, per proxy
+
+**42 of the 46 proxies match their own count.** Before this step 20 of the 24 Phase 5 proxies had been checked and the 22 older ones not at all (they used "five or more names found").
+
+| Proxy | The proxy states | Extracted | Why it does not match |
+|---|---|---|---|
+| MKS 2025 | no board size (classified board) | 7 | nothing to check against |
+| MKS 2026 | no board size (classified board) | 8 | nothing to check against; its pay section speaks of "seven current non-employee directors", which with the chief executive is eight |
+| ON Semiconductor 2025 | 8 nominees | 9 | the board shrank from nine to eight; the proxy lists the eight by surname and never names the ninth as leaving |
+| Texas Instruments 2025 | no count found | 13 | nothing to check against (the 2026 proxy states 12 and matches) |
+
+None of the four is the latest proxy of a company with a departure left unrecorded: ON 2026 and TI 2026 are complete, and the MKS board found for 2026 is the eight the proxy describes.
+
+What the check changed in the graph:
+
+| | Before | After |
+|---|---|---|
+| Current directors, 22 companies | 210 | 201 |
+| Directors whose tenure had been ended wrongly, current again | — | 5: Harry L. You (Broadcom), Barbara G. Novick (Intel), Eric K. Brandt (Lam), Jeffrey W. Henderson and Mark Fields (Qualcomm) |
+| Departures now recorded | — | 12: Olson (AMD), Hartenstein (Broadcom), Yeary (Intel), Higashi (KLA), Cannon and Ahmed (Lam), McCarthy and Beyer (Micron), Ochoa and Drell (NVIDIA), Borgen (Synopsys), Templeton (TI) |
+| Named by a proxy but said to be leaving, so given no seat | — | 3: Durcan (AMD), Warner (MKS), Switz (Micron) |
+
+Boards that changed size: AMD 10 → 8, KLA 10 → 9, Lam 11 → 10, Micron 11 → 8, NVIDIA 12 → 10, Qualcomm 9 → 11, TI 13 → 12, MKS 9 → 8.
+
+### People matched on evidence, not on name alone (`app/graph/person_identity.py`)
+
+- **Within a company** a person is still identified by name (nicknames and middle initials folded together).
+- **Across companies** two people with the same name are one person only if their middle initials do not conflict **and** a filing of one company ties the person to the other: the other company is named in the person's own passage (a biography lists the other boards served on), or a sentence about "Mr./Ms./Dr. <surname>" says where they serve or came from. Otherwise they stay two people, with two nodes.
+- **13 names are held at more than one company (15 pairs). 14 pairs are the same person, each with a quoted sentence; 1 pair is two people.** All 15 were read against the filings by Claude (the assistant), not by a second reader; all 15 decisions are right.
+
+| Asked about | Decision | Evidence |
+|---|---|---|
+| Gregory S. Smith (Teradyne) vs Gregory D. Smith (Intel) | **two people**, now two nodes | middle initials differ; Teradyne's proxy: "President, CEO and a director of Teradyne"; Intel's: "Former CFO & EVP, Enterprise Operations, Boeing" |
+| Philip Carter (AMD, Skyworks) | **one person** | Skyworks' 2026 proxy: "Mr. Carter would surrender by leaving his role as Chief Accounting Officer of Advanced Micro Devices, Inc." |
+| Richard P. Wallace (KLA, Marvell) | **one person** | KLA's 2024 proxy lists him as "President and Chief Executive Officer of KLA Corporation" with Marvell Technology as his other board |
+| Kiddo / Kiddoo (ON Semiconductor) | **one person**, one node (Bruce Kiddoo) | the proxy only ever writes "Kiddoo"; the model misspelt it once and the check that a name is in the text accepted "Kiddo" as part of "Kiddoo". Names are now matched as whole words |
+
+### Shared-director lookup (Cadence–Lam)
+
+- **Cause:** "Cadence" was not recognised as a company — only the registered name and the ticker were — so the question was run for Lam alone and returned one of its directors. The graph held both people all along.
+- **Fix:** the short names a company goes by are listed in `data/metadata/company_aliases.json` (Cadence, Lam, onsemi, Skyworks, TI, MPS, Monolithic Power). A name that is also an ordinary word ("Cadence", "Lam") is matched only as written, so "a steady cadence" is not a company.
+- **Now:** "Which directors sit on the boards of both Cadence and Lam Research?" → Ita M. Brennan and Anirudh Devgan.
+
+### Officers: side effects of the wider check, and what was done about them
+
+Extending the proxy check to the 42 older filings also brought their officer lists under the Phase 5 rules, which exposed three faults. They are fixed, and the officer lists were compared before and after.
+
+- **Officer tables that were not recognised** (Applied Materials, Intel, Micron and Qualcomm annual reports; AMD and KLA proxies) are now read. A table's biographies often run past the passage it starts in; the passages that continue it are read too.
+- **A table ends an officer's tenure only if it names the finance chief.** KLA's proxy table lists just the officers not discussed in the compensation pages, and a table cut short stops before the end; neither is the whole officer group.
+- **A name in the exhibit index holds no role.** AMD's 2026 annual report lists an offer letter to Philip Carter, who had left; he had been read as a 2026 officer.
+- **Effect:** AMD officers 3 → 7, KLA 2 → 5; Intel's Christoph Schell and Justin Hotard end with the 2026 annual report as before. Five chief accounting officers who sign the annual report but are not in their company's executive-officer table (Intel, Lam, NVIDIA, Qualcomm; AMD from its 2025 proxy on) are no longer listed as executive officers.
+
+### A fault in answers found on the way
+
+- **"Who sits on Intel's board of directors?" answered with four of the eleven directors.** The graph returned all eleven rows, but the text handed to the answer step was cut at 900 characters — four rows. This predates Step 3 and affected any list longer than a few rows.
+- **Fix:** rows from the graph are kept whole, up to 3,600 characters, and cut only between rows with a note. The question now returns all eleven; Texas Instruments' twelve likewise.
+
+### Check on the old sets (mode D, seed 42, one run each)
+
+Runs `*_evaluation_step3`, `*_heldout_step3` (seed 42) and `*_step3s43` (seed 43), compared with the runs after Step 2 (`*_step2`, seed 42). Per-question changes: `results/step3_eval_comparison.md`, `results/step3_heldout_comparison.md`, `results/step3_seed_comparison.md`.
+
+| Set (n) | After Step 2, seed 42 | After Step 3, seed 42 | After Step 3, seed 43 |
+|---|---|---|---|
+| eval (50) | 0.95 | 0.91 | 0.94 |
+| held-out v1 (25) | 0.96 | 0.94 | 0.96 |
+| both (75) | 0.95 | 0.92 | 0.95 |
+
+- **Seed 42: five verdicts fell from correct to partial** (EV-08, EV-16, EV-35, EV-42, HO-03) and none rose.
+- **None of the five rests on a fact Step 3 changed.** Read one by one, the graph rows and passages behind them are the same as before. In three the planner split the question differently (EV-16 lost the sub-question that names the three companies, so the auditor lookup did not run); in two the summary left out a detail the reference asks for.
+- **Why the plans changed:** the planner's prompt includes a summary of the graph's schema, and that summary changed with the graph (the prompt is 25 characters shorter). Every plan was therefore sampled afresh, as happened to the baseline in Step 2.
+- **Second seed, same system:** all five are correct again; two other questions are partial (EV-21, EV-30) and one that was partial is correct (EV-26). The two Step 3 runs disagree on 8 of 75 questions.
+- **Reading:** no question that was right after Step 2 is wrong in both Step 3 runs, so the 0.03 drop on seed 42 is within run-to-run variation. Step 2 was run on one seed only, so its 0.95 carries the same uncertainty.
+- **These sets cannot show a gain from Step 3:** none of their questions asks for a whole board, a departure or a namesake.
+
+### Limits
+
+- **Four proxies cannot end a tenure** (table above). For MKS that includes its latest proxy.
+- **Officers have no stated count to check against.** The finance-chief test catches a partial or cut-short table, not one that leaves out a single other officer.
+- **The second look costs model calls** (up to 15 passages for a proxy with stray names); answers are cached, so a rebuild without new filings makes none.
+- **Filing dates, not event dates:** Philip Carter's AMD role ends with AMD's March 2025 proxy, whose officer table does not list the chief accounting officer, although he left AMD in September 2025.
+- **"Who has left Qualcomm's board?" is not answered from the graph.** The ended tenures are there, but no question template asks for them; the question falls back to text search.
+- **The hand-checks** (identity decisions, the proxies that changed) were done by Claude, not by a second reader.
+
 ## How the temporal graph's dates are reported
 
 Leadership edges carry `valid_from` and `valid_to`. Both are **filing dates**: the date of the first filing that reported the fact and of the first filing that no longer did. Answers, evidence text and the UI word them as "reported in filings from … to …" (or "to the latest filing" while still reported) — never as the dates a person started, served or left. Phase 3 found the earlier wording was graded wrong, correctly (EV-27).

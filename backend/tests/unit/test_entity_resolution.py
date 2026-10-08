@@ -83,3 +83,20 @@ def test_nickname_degree_and_short_form_variants():
     # two different people sharing a surname stay apart
     resolved = resolve_surnames(["Mark Smith", "Anne Smith"])
     assert resolved["Mark Smith"] == "Mark Smith" and resolved["Anne Smith"] == "Anne Smith"
+
+
+def test_short_names_a_company_goes_by(tmp_path):
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps([
+        {"ticker": "CDNS", "company": "Cadence Design Systems"}, {"ticker": "ON", "company": "ON Semiconductor"},
+    ]), encoding="utf-8")
+    companies = load_companies(manifest)
+    assert "Cadence" not in companies["CDNS"].aliases                 # not derivable from the registered name
+    (tmp_path / "company_aliases.json").write_text(json.dumps({
+        "CDNS": {"aliases": ["Cadence"], "exact_case": ["Cadence"]}, "ON": {"aliases": ["onsemi"]},
+    }), encoding="utf-8")
+    companies = load_companies(manifest)
+    assert "Cadence" in companies["CDNS"].aliases and "onsemi" in companies["ON"].aliases
+    # a name that is also a word is matched as written; a ticker too; other names in any case
+    assert companies["CDNS"].match_flags("Cadence") == 0 and companies["CDNS"].match_flags("CDNS") == 0
+    assert companies["CDNS"].match_flags("Cadence Design Systems") != 0 and companies["ON"].match_flags("onsemi") != 0

@@ -188,8 +188,13 @@ async def write_timeline(
     timeline: Timeline,
     remove_untimed_leadership: bool = True,
     clear_tickers: Optional[Iterable[str]] = None,
+    identities: Optional[Dict[Tuple[str, str], str]] = None,
 ) -> Dict[str, int]:
     """Write the timeline to Neo4j (idempotent for the companies involved).
+
+    identities: (ticker, person key) → Person node id (person_identity.resolve_identities). Two
+    companies' people share a node only when it maps them to the same id; without it a person is
+    identified by name alone.
 
     Existing temporal edges of these companies — plus any in clear_tickers,
     e.g. a company excluded from this build — are replaced by the replayed
@@ -230,8 +235,11 @@ async def write_timeline(
     )
 
     people: Dict[str, Dict[str, Any]] = {}
+    node_of: Dict[Tuple[str, str], str] = {}
     for e in timeline.edges:
-        p = people.setdefault(e.person_key, {"id": person_id(e.person_name), "name": e.person_name, "aliases": set()})
+        node_id = (identities or {}).get((e.ticker, e.person_key)) or person_id(e.person_name)
+        node_of[(e.ticker, e.person_key)] = node_id
+        p = people.setdefault(node_id, {"id": node_id, "name": e.person_name, "aliases": set()})
         p["aliases"].add(e.person_name)
         if len(e.person_name) > len(p["name"]):
             p["name"] = e.person_name
@@ -249,7 +257,7 @@ async def write_timeline(
         rows = [
             {
                 "company_id": companies[e.ticker].id,
-                "person_id": people[e.person_key]["id"],
+                "person_id": node_of[(e.ticker, e.person_key)],
                 "props": {
                     "temporal": True,
                     "valid_from": e.valid_from,
@@ -277,9 +285,14 @@ async def write_timeline(
         )
         written += len(rows)
 
+    # A person node left with no relationship at all (a name that was split or dropped) says nothing
+    res = await client.execute_write("MATCH (p:Person) WHERE NOT (p)--() DELETE p RETURN count(p) AS n", {})
+    removed_people = res[0]["n"] if res else 0
+
     stats = {
         "companies": len(company_rows),
         "people": len(people),
+        "removed_unlinked_people": removed_people,
         "edges": written,
         "open_edges": sum(1 for e in timeline.edges if e.is_open),
         "removed_untimed_edges": removed_untimed,

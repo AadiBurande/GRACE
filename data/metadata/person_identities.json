@@ -1,0 +1,248 @@
+{
+ "rule": "People with the same name at two companies are one person only when their middle initials do not conflict and a filing of one company names the other company in that person's passage.",
+ "decisions": [
+  {
+   "key": "aart de geus",
+   "tickers": [
+    "AMAT",
+    "SNPS"
+   ],
+   "names": [
+    "Aart J. de Geus"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-AMAT-DEF14A-2025",
+   "quote": "Aart J. de Geus Executive Chair of the Board of Directors, Synopsys, Inc. 70 2007 Strategy and Investment"
+  },
+  {
+   "key": "abhijit talwalkar",
+   "tickers": [
+    "AMD",
+    "LRCX"
+   ],
+   "names": [
+    "Abhi Y. Talwalkar",
+    "Abhijit Y. Talwalkar"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-AMD-DEF14A-2025",
+   "quote": "Abhi Y. Talwalkar … ompany) and Lattice Semiconductor Inc. (a service-driven developer of programmable design solutions). Mr. Talwalkar has been Chair of the board of directors of Lam Research Corporation since 2019 and a board member since 2011. He has served as"
+  },
+  {
+   "key": "anirudh devgan",
+   "tickers": [
+    "CDNS",
+    "LRCX"
+   ],
+   "names": [
+    "Anirudh Devgan"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-CDNS-DEF14A-2026",
+   "quote": "Anirudh Devgan … he National Academy of Engineering, is an IEEE Fellow, has written numerous research papers, and holds several patents. Dr. Devgan also serves as a director of Lam Research Corporation. Skills & Qualifications • Compensation / HCM • Corporate"
+  },
+  {
+   "key": "christopher koopmans",
+   "tickers": [
+    "MRVL",
+    "QRVO"
+   ],
+   "names": [
+    "Christopher Koopmans",
+    "Christopher R. Koopmans"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-MRVL-DEF14A-2026",
+   "quote": "Chris Koopmans … nc. with the acquisition of Bytemobile in 2012, a company he had co-founded and served as Chief Operating Officer. Mr. Koopmans is on the board of directors of Qorvo. Mr. Koopmans earned a Bachelor of Science in Computer Engineering from the Uni"
+  },
+  {
+   "key": "gregory smith",
+   "tickers": [
+    "INTC",
+    "TER"
+   ],
+   "names": [
+    "Gregory D. Smith",
+    "Gregory S. Smith"
+   ],
+   "same": false,
+   "reason": "middle initials differ (D at INTC, S at TER)"
+  },
+  {
+   "key": "ita brennan",
+   "tickers": [
+    "CDNS",
+    "LRCX"
+   ],
+   "names": [
+    "Ita Brennan",
+    "Ita M. Brennan"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-CDNS-DEF14A-2025",
+   "quote": "Ita Brennan … ration, from 2014 to 2015, and Chief Financial Officer of Infinera Corporation, from 2006 to 2014. Ms. Brennan also serves as a director of Planet Labs PBC and Lam Research Corporation. She served as a director of LogMeln, Inc. from 2018 to 20"
+  },
+  {
+   "key": "judy bruner",
+   "tickers": [
+    "AMAT",
+    "QRVO"
+   ],
+   "names": [
+    "Judy Bruner"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-QRVO-DEF14A-2025",
+   "quote": "Judy Bruner Age: 66 Director Since: 2021 Committees: ● Audit (Chair) ● Governance and Nominating Public Company Directorships: ● Applied Materials, Inc. ● Rapid7, Inc. ● Seagate Technology Holdings plc Professional Experience:"
+  },
+  {
+   "key": "mark fields",
+   "tickers": [
+    "LRCX",
+    "QCOM"
+   ],
+   "names": [
+    "Mark Fields"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-LRCX-DEF14A-2024",
+   "quote": "Mark Fields 63 2024 Yes * Hertz Global, QUALCOMM"
+  },
+  {
+   "key": "mercedes johnson",
+   "tickers": [
+    "ADI",
+    "SNPS"
+   ],
+   "names": [
+    "Mercedes Johnson"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-ADI-DEF14A-2025",
+   "quote": "Mercedes Johnson … semiconductor equipment companies as well as numerous directorships at public global technology companies. OTHER PUBLIC COMPANY BOARDS Current: Teradyne, Inc.; Synopsys, Inc. Past 5 Years: Juniper Networks, Inc. (until 2019); Micron Technology, Inc"
+  },
+  {
+   "key": "mercedes johnson",
+   "tickers": [
+    "ADI",
+    "TER"
+   ],
+   "names": [
+    "Mercedes Johnson"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-ADI-DEF14A-2025",
+   "quote": "Mercedes Johnson … miconductor and semiconductor equipment companies as well as numerous directorships at public global technology companies. OTHER PUBLIC COMPANY BOARDS Current: Teradyne, Inc.; Synopsys, Inc. Past 5 Years: Juniper Networks, Inc. (until 2019); Micron"
+  },
+  {
+   "key": "mercedes johnson",
+   "tickers": [
+    "SNPS",
+    "TER"
+   ],
+   "names": [
+    "Mercedes Johnson"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-SNPS-DEF14A-2025",
+   "quote": "Mercedes Johnson | Independent DIRECTOR SINCE: 2017 Age: 70 SYNOPSYS BOARD COMMITTEES: Audit Committee (Chair) CURRENT PUBLIC COMPANY DIRECTORSHIPS: • Analog Devices, Inc. • Teradyne, Inc. FORMER PUBLIC COMPANY DIRECTORSHIPS HELD IN LAST FIVE YEARS: • Maxim Inte"
+  },
+  {
+   "key": "philip carter",
+   "tickers": [
+    "AMD",
+    "SWKS"
+   ],
+   "names": [
+    "Philip Carter",
+    "Philip M. Carter"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-SWKS-DEF14A-2026",
+   "quote": "Mr. Carter would surrender by leaving his role as Chief Accounting Officer of Advanced Micro Devices, Inc. The Compensation and Talent Commi"
+  },
+  {
+   "key": "richard wallace",
+   "tickers": [
+    "KLAC",
+    "MRVL"
+   ],
+   "names": [
+    "Richard P. Wallace",
+    "Richard Wallace"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-KLAC-DEF14A-2024",
+   "quote": "Richard Wallace President and Chief Executive Officer of KLA Corporation No 64 2006 Marvell Technology, Inc. * As of September 12, 2024 ** Ms. Myers is not standing for re"
+  },
+  {
+   "key": "stephen sanghi",
+   "tickers": [
+    "INTC",
+    "MCHP"
+   ],
+   "names": [
+    "Steve Sanghi"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-INTC-DEF14A-2025",
+   "quote": "Steve Sanghi, Chairman and Interim Chief Executive Officer of Microchip, as independent directors. Eric and Steve are highly respected and accomplished"
+  },
+  {
+   "key": "victor peng",
+   "tickers": [
+    "KLAC",
+    "MCHP"
+   ],
+   "names": [
+    "Victor Peng"
+   ],
+   "same": true,
+   "reason": "a filing ties this person to the other company",
+   "document_id": "DOC-KLAC-DEF14A-2025",
+   "quote": "Victor Peng Former President, Adaptive, Embedded, and AI Group of Advanced Micro Devices, Inc. Yes 65 2019 Microchip Technology, Inc. 🌑"
+  }
+ ],
+ "node_ids": {
+  "ADI|mercedes johnson": "PERSON-MERCEDES-JOHNSON",
+  "AMAT|aart de geus": "PERSON-AART-DE-GEUS",
+  "AMAT|judy bruner": "PERSON-JUDY-BRUNER",
+  "AMD|abhijit talwalkar": "PERSON-ABHIJIT-TALWALKAR",
+  "AMD|philip carter": "PERSON-PHILIP-CARTER",
+  "CDNS|anirudh devgan": "PERSON-ANIRUDH-DEVGAN",
+  "CDNS|ita brennan": "PERSON-ITA-BRENNAN",
+  "INTC|gregory smith": "PERSON-GREGORY-SMITH--INTC",
+  "INTC|stephen sanghi": "PERSON-STEPHEN-SANGHI",
+  "KLAC|richard wallace": "PERSON-RICHARD-WALLACE",
+  "KLAC|victor peng": "PERSON-VICTOR-PENG",
+  "LRCX|abhijit talwalkar": "PERSON-ABHIJIT-TALWALKAR",
+  "LRCX|anirudh devgan": "PERSON-ANIRUDH-DEVGAN",
+  "LRCX|ita brennan": "PERSON-ITA-BRENNAN",
+  "LRCX|mark fields": "PERSON-MARK-FIELDS",
+  "MCHP|stephen sanghi": "PERSON-STEPHEN-SANGHI",
+  "MCHP|victor peng": "PERSON-VICTOR-PENG",
+  "MRVL|christopher koopmans": "PERSON-CHRISTOPHER-KOOPMANS",
+  "MRVL|richard wallace": "PERSON-RICHARD-WALLACE",
+  "QCOM|mark fields": "PERSON-MARK-FIELDS",
+  "QRVO|christopher koopmans": "PERSON-CHRISTOPHER-KOOPMANS",
+  "QRVO|judy bruner": "PERSON-JUDY-BRUNER",
+  "SNPS|aart de geus": "PERSON-AART-DE-GEUS",
+  "SNPS|mercedes johnson": "PERSON-MERCEDES-JOHNSON",
+  "SWKS|philip carter": "PERSON-PHILIP-CARTER",
+  "TER|gregory smith": "PERSON-GREGORY-SMITH--TER",
+  "TER|mercedes johnson": "PERSON-MERCEDES-JOHNSON"
+ }
+}

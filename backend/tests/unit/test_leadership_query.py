@@ -127,3 +127,11 @@ def test_signature_line_is_not_a_directorship():
     text = "By Order of the Board of Directors Timothy S. Teter Secretary 2788 San Tomas Expressway"
     people = [{"name": "Timothy S. Teter", "roles": ["director"], "title": "Secretary"}]
     assert ground_people(people, text) == []
+
+
+def test_short_names_are_companies_but_ordinary_words_are_not():
+    assert companies_in("Which directors sit on the boards of both Cadence and Lam Research?") == ["CDNS", "LRCX"]
+    assert companies_in("Does Lam's board share anyone with onsemi or TI?") == ["LRCX", "ON", "TXN"]
+    assert companies_in("We ship on a steady cadence.") == []
+    # two companies named: the lookup is for people who serve at both
+    assert detect_intent("Which directors sit on the boards of both Cadence and Lam Research?").tickers == ["CDNS", "LRCX"]

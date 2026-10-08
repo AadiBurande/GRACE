@@ -1,0 +1,37 @@
+{
+ "directors": {},
+ "officers": {
+  "CH-8781905e": [
+   {
+    "name": "Cristiano R. Amon",
+    "title": "President and Chief Executive Officer"
+   },
+   {
+    "name": "Heather Ace",
+    "title": "Chief Human Resources Officer"
+   }
+  ],
+  "CH-0cfe6c1f": [
+   {
+    "name": "Heather Ace",
+    "title": "Chief Human Resources Officer"
+   },
+   {
+    "name": "Ann Chaplin",
+    "title": "General Counsel and Corporate Secretary"
+   },
+   {
+    "name": "Akash Palkhiwala",
+    "title": "Chief Financial Officer and Chief Operating Officer"
+   },
+   {
+    "name": "Alexander H. Rogers",
+    "title": "President, QTL and Global Affairs"
+   },
+   {
+    "name": "James H. Thompson",
+    "title": "Chief Technology Officer, QTI"
+   }
+  ]
+ }
+}

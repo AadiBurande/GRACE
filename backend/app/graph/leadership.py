@@ -168,7 +168,12 @@ def ground_people(people: List[Dict[str, Any]], text: str) -> List[Dict[str, Any
         parts = name.lower().split()
         if len(parts) < 2 or parts[0] not in text_lower or parts[-1] not in text_lower:
             continue
-        windows = _mention_windows(text_lower, name)
+        # A name in the exhibit index ("Offer Letter … between the Company and Philip Carter, filed as
+        # Exhibit 10.1 …") says an agreement exists, not that the person holds a role today
+        in_exhibit_list = re.compile(
+            r"(?:letter|agreement)\b[^|]{0,200}?" + re.escape(parts[-1])
+            + r"[^|]{0,160}?(?:filed as exhibit|incorporated (?:herein )?by reference|\b10-[kq]\b|\b8-k\b)")
+        windows = [w for w in _mention_windows(text_lower, name) if not in_exhibit_list.search(w)]
         roles = []
         for role in p.get("roles") or []:
             role = str(role).strip().lower()
@@ -279,12 +284,14 @@ class FilingSnapshot:
     executives_still_named: List[str] = field(default_factory=list)
     # Roster check (board_roster.py). None on snapshots built before it existed.
     # stated_directors: the number of directors the proxy itself states; directors_complete:
-    # a roster passage yielded exactly that many, so a missing name is a departure
+    # exactly that many were found, so a missing name is a departure
     stated_directors: Optional[int] = None
     directors_complete: Optional[bool] = None
-    # executives_complete: the executives are the filing's own executive-officer table, so a missing
-    # name is a departure; False when they are not (general prompt only, or a proxy's list of
-    # named executive officers, which is not the whole officer group)
+    # directors the proxy names but says are leaving (not standing for re-election): not in `directors`
+    directors_not_standing: List[str] = field(default_factory=list)
+    # executives_complete: the executives are the filing's own executive-officer table and it includes
+    # the finance chief, so a missing name is a departure; False when they are not (general prompt
+    # only, a table without the finance chief, or a proxy's list of named executive officers)
     executives_complete: Optional[bool] = None
     # executives taken from a proxy's officer table or list (the 10-K gives none)
     executives_from_proxy: bool = False
@@ -310,6 +317,7 @@ def merge_snapshots(stored: List[Dict[str, Any]], new: List[FilingSnapshot]) -> 
 
 
 _FORMER_MARKERS = ("former", "retired", "departed", "previously", "emeritus")
+_FINANCE_CHIEF = re.compile(r"chief financial officer|principal financial officer|\bcfo\b", re.IGNORECASE)
 _OFFICER_TITLE_RE = re.compile(
     r"chief [a-z]+ officer|vice president|\bpresident\b|treasurer|controller|general counsel|\bofficer\b",
     re.IGNORECASE,
@@ -475,12 +483,17 @@ def build_snapshot(
             snapshot.directors = [known(n) for n in roster["directors"]]
             snapshot.directors_complete = bool(roster.get("directors_complete"))
             snapshot.stated_directors = (roster.get("stated") or {}).get("expected")
+            snapshot.directors_not_standing = sorted(known(n) for n in roster.get("not_standing") or [])
         officers = roster.get("officers") or []
         snapshot.executives_complete = False
         if officers and (not snapshot.is_proxy or use_proxy_officers):
             snapshot.executives = [known(o["name"]) for o in officers if person_key(o["name"]) not in ceo_keys]
             snapshot.executives_from_proxy = snapshot.is_proxy
-            snapshot.executives_complete = roster.get("officers_basis") == OFFICER_TABLE
+            # The table is taken as the whole officer group only if it names the finance chief: KLA's
+            # proxy tables list just the officers not discussed in the compensation pages, and a table
+            # that ran on to a page not read stops short. Without that, it adds officers and ends none.
+            snapshot.executives_complete = roster.get("officers_basis") == OFFICER_TABLE and any(
+                _FINANCE_CHIEF.search(o.get("title") or "") for o in officers)
             for o in officers:
                 snapshot.titles[known(o["name"])] = o["title"]
     snapshot.executives.sort()

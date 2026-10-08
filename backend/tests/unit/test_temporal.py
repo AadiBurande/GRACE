@@ -133,3 +133,28 @@ async def test_write_timeline_is_idempotent_and_writes_valid_dates():
     assert {r["props"]["valid_from"] for r in ceo_rows} == {"2025-01-31", "2025-03-27"}
     assert all(r["props"]["temporal"] for r in ceo_rows)
     assert stats["companies"] == 1 and stats["removed_untimed_edges"] == 3
+
+
+async def test_write_timeline_gives_people_who_only_share_a_name_separate_nodes():
+    client = FakeClient()
+    companies = {"INTC": CompanyRef("INTC", "Intel Corporation", ["Intel", "INTC"]),
+                 "TER": CompanyRef("TER", "Teradyne", ["Teradyne", "TER"])}
+    snaps = [
+        FilingSnapshot(document_id="DOC-INTC-DEF14A-2026", ticker="INTC", filing_type="DEF-14A", filing_date="2026-03-20",
+                       ceo=[], executives=[], directors=["Gregory D. Smith", "Frank Yeary"]),
+        FilingSnapshot(document_id="DOC-TER-DEF14A-2026", ticker="TER", filing_type="DEF-14A", filing_date="2026-03-25",
+                       ceo=["Gregory S. Smith"], executives=[], directors=["Gregory S. Smith"]),
+    ]
+    identities = {("INTC", "gregory smith"): "PERSON-GREGORY-SMITH--INTC",
+                  ("TER", "gregory smith"): "PERSON-GREGORY-SMITH--TER"}
+    stats = await write_timeline(client, companies, replay(snaps), identities=identities)
+
+    people = {r["id"]: r for q, p in client.calls if "MERGE (p:Person" in q for r in p["rows"]}
+    assert people["PERSON-GREGORY-SMITH--INTC"]["name"] == "Gregory D. Smith"
+    assert people["PERSON-GREGORY-SMITH--TER"]["aliases"] == ["Gregory S. Smith"]
+    assert "PERSON-FRANK-YEARY" in people and stats["people"] == 3            # no identity given: the name
+    board = next(p["rows"] for q, p in client.calls if "CREATE (c)-[r:BOARD_MEMBER]" in q)
+    assert {(r["company_id"], r["person_id"]) for r in board} >= {
+        ("COMPANY-INTC", "PERSON-GREGORY-SMITH--INTC"), ("COMPANY-TER", "PERSON-GREGORY-SMITH--TER")}
+    # people left without any relationship are removed
+    assert any("NOT (p)--()" in q and "DELETE p" in q for q, _ in client.calls)

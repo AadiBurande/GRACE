@@ -13,7 +13,7 @@ Flags (heuristics, to be read, not trusted blindly):
   - a third or more of all director edges ended (two proxies rarely differ that much)
   - a current director or officer whose name is not a full name
   - a person who is a current officer of two companies
-  - no auditor / no revenue fact (these come from a separate extraction, scripts/build_graph.py)
+  - no auditor / no revenue fact (scripts/build_auditors.py, scripts/build_financial_facts.py)
   - no headquarters or industry attribute
 
 Usage (from backend/):
@@ -48,13 +48,14 @@ FACTS = """
 MATCH (c:Company {ticker: $ticker})
 RETURN c.hq_city AS hq_city, c.hq_state AS hq_state, c.industry AS industry, c.profile AS profile
 """
-# Auditor, revenue and metric facts come from the older whole-filing extraction (scripts/build_graph.py),
-# which keys companies by id or name, so they are counted over every node carrying the company's name
+# Auditors come from the audit reports (scripts/build_auditors.py) and revenue from SEC XBRL
+# (scripts/build_financial_facts.py: REPORTED_METRIC edges whose concept is revenue); edges left by the
+# older whole-filing extraction key companies by id or name, so every node with the company's name counts
 BUSINESS_FACTS = """
 MATCH (c:Company) WHERE c.ticker = $ticker OR c.name = $name
 OPTIONAL MATCH (c)-[r:AUDITED_BY|REPORTED_REVENUE|REPORTED_METRIC]->()
 RETURN count(CASE WHEN type(r) = 'AUDITED_BY' THEN 1 END) AS auditors,
-       count(CASE WHEN type(r) = 'REPORTED_REVENUE' THEN 1 END) AS revenue,
+       count(CASE WHEN type(r) = 'REPORTED_REVENUE' OR r.concept = 'revenue' THEN 1 END) AS revenue,
        count(CASE WHEN type(r) = 'REPORTED_METRIC' THEN 1 END) AS metrics
 """
 

@@ -72,9 +72,9 @@ def companies_in(question: str) -> List[str]:
         for alias in company.aliases:
             if len(alias) < 2:
                 continue
-            # Tickers must be written in capitals ("MU" is a word otherwise); names match any case
-            flags = 0 if alias.isupper() and len(alias) <= 5 else re.IGNORECASE
-            m = re.search(rf"(?<![\w-]){re.escape(alias)}(?![\w-])", question, flags)
+            # Tickers must be written in capitals ("MU" is a word otherwise), and so must a name that
+            # is also an ordinary word ("Cadence"); other names match in any case
+            m = re.search(rf"(?<![\w-]){re.escape(alias)}(?:'s|’s)?(?![\w-])", question, company.match_flags(alias))
             if m and (best is None or m.start() < best):
                 best = m.start()
         if best is not None:

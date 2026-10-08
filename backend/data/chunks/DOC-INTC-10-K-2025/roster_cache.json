@@ -1,0 +1,33 @@
+{
+ "directors": {},
+ "officers": {
+  "CH-79c74b88": [
+   {
+    "name": "Michelle Johnston Holthaus",
+    "title": "Interim Co-Chief Executive Officer and Chief Executive Officer of Intel Products"
+   },
+   {
+    "name": "Justin Hotard",
+    "title": "Executive Vice President and General Manager of the Data Center and AI Group"
+   }
+  ],
+  "CH-836b4ea1": [
+   {
+    "name": "Justin Hotard",
+    "title": "Interim Co-Chief Executive Officer and Chief Executive Officer of Intel Products"
+   },
+   {
+    "name": "April Miller Boise",
+    "title": "Executive Vice President and Chief Legal Officer"
+   },
+   {
+    "name": "Christoph Schell",
+    "title": "Executive Vice President and Chief Commercial Officer and General Manager of the Sales, Marketing and Communications Group"
+   },
+   {
+    "name": "David Zinsner",
+    "title": "Interim Co-Chief Executive Officer"
+   }
+  ]
+ }
+}

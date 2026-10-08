@@ -1,0 +1,2 @@
+key,mode,questions,errors,answer_correctness,key_term_recall,faithfulness,answer_relevancy,context_precision,tool_selection_accuracy,escalation_catch_rate,avg_latency_s,median_latency_s,json_valid_first_try_rate,json_valid_eventually_rate,output_tokens_per_s,llm_calls_per_question
+D,full system,25,0,0.94,0.9,,,,0.82,0.0,19.552,20.1,1.0,1.0,51.4,4.5

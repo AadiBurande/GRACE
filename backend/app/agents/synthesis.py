@@ -50,6 +50,31 @@ class EvidenceItem(BaseModel):
     asset_id: str = Field(default="", description="Visual asset ID for chart evidence")
 
 
+# Rows from the knowledge graph are short and each is a fact: a board of eleven is eleven rows
+# (about 2,500 characters). They are kept whole — a list cut after its fourth row answers
+# "who sits on the board?" with four names.
+GRAPH_ITEM_CHARS = 3600
+
+
+def whole_rows(content: str, limit: int = GRAPH_ITEM_CHARS) -> str:
+    """Graph rows up to the limit, cut between rows — never inside one — with a note of what was left out."""
+    if len(content) <= limit:
+        return content
+    lines = content.split("\n")
+    kept: List[str] = []
+    used = 0
+    for line in lines:
+        if used + len(line) + 1 > limit - 60:
+            break
+        kept.append(line)
+        used += len(line) + 1
+    return "\n".join(kept + [f"  (… {len(lines) - len(kept)} more rows not shown)"])
+
+
+def _item_chars(item: "EvidenceItem", item_chars: int) -> int:
+    return GRAPH_ITEM_CHARS if item.tool == "graph" else item_chars
+
+
 def _graph_cypher(ev: ToolResult) -> str:
     """Find the Cypher behind a (possibly merged) tool result."""
     if ev.metadata.get("cypher"):
@@ -202,7 +227,7 @@ def build_evidence_registry(
                     page_start=first_ref.page if first_ref else 0,
                     page_end=first_ref.page if first_ref else 0,
                     tool=ev.tool_name.value,
-                    text=ev.content[:1000],
+                    text=whole_rows(ev.content) if ev.tool_name.value == "graph" else ev.content[:1000],
                     source_ref=first_ref,
                     cypher=_graph_cypher(ev),
                     asset_id=(first_ref.asset_id or "") if first_ref else "",
@@ -344,7 +369,7 @@ def _fit_to_context(
     kept: List[EvidenceItem] = []
     used = 0
     for item in ranked:
-        size = min(len(item.text), item_chars) + 120  # header line
+        size = min(len(item.text), _item_chars(item, item_chars)) + 120  # header line
         if used + size > budget:
             break
         kept.append(item)
@@ -382,7 +407,7 @@ def _format_evidence(items: List[EvidenceItem], item_chars: int = _MAP_ITEM_CHAR
         header = f"[{item.evidence_id}] {item.document_id} | {item.section}"
         if item.page_start:
             header += f" | pages {item.page_start}-{item.page_end}"
-        text = item.text[:item_chars] if item.text else "(no text)"
+        text = item.text[:_item_chars(item, item_chars)] if item.text else "(no text)"
         blocks.append(f"{header}\n{text}")
     return "\n\n".join(blocks)
 

@@ -1,0 +1,8 @@
+{
+  "CDNS": {"aliases": ["Cadence"], "exact_case": ["Cadence"]},
+  "LRCX": {"aliases": ["Lam"], "exact_case": ["Lam"]},
+  "MPWR": {"aliases": ["Monolithic Power", "MPS"]},
+  "ON": {"aliases": ["onsemi", "ON Semi"]},
+  "SWKS": {"aliases": ["Skyworks"]},
+  "TXN": {"aliases": ["TI"]}
+}

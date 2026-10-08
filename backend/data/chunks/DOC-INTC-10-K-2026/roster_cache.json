@@ -1,0 +1,29 @@
+{
+ "directors": {},
+ "officers": {
+  "CH-caf4c7bc": [
+   {
+    "name": "Lip-Bu Tan",
+    "title": "Chief Executive Officer"
+   }
+  ],
+  "CH-f922e2d2": [
+   {
+    "name": "Lip-Bu Tan",
+    "title": "Chief Executive Officer"
+   },
+   {
+    "name": "Nagasubramaniyan Chandrasekaran",
+    "title": "Executive Vice President, Chief Technology and Operations Officer, General Manager of Intel Foundry"
+   },
+   {
+    "name": "April Miller Boise",
+    "title": "Executive Vice President and Chief Legal Officer"
+   },
+   {
+    "name": "David Zinsner",
+    "title": "Executive Vice President and Chief Financial Officer"
+   }
+  ]
+ }
+}

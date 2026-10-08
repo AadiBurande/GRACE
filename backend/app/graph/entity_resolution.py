@@ -98,10 +98,16 @@ class CompanyRef:
     ticker: str
     name: str
     aliases: List[str] = field(default_factory=list)
+    # aliases that are also ordinary words ("Cadence", "Lam"): matched only as written
+    exact_case: List[str] = field(default_factory=list)
 
     @property
     def id(self) -> str:
         return f"COMPANY-{self.ticker}"
+
+    def match_flags(self, alias: str) -> int:
+        """Regex flags for finding this alias in text: tickers and word-like names as written, others in any case."""
+        return 0 if (alias.isupper() and len(alias) <= 5) or alias in self.exact_case else re.IGNORECASE
 
 
 def _company_aliases(name: str, ticker: str) -> List[str]:
@@ -112,14 +118,27 @@ def _company_aliases(name: str, ticker: str) -> List[str]:
     return sorted(a for a in aliases if a)
 
 
+ALIASES_FILENAME = "company_aliases.json"
+
+
 def load_companies(manifest_path: Path) -> Dict[str, CompanyRef]:
-    """Canonical companies from the filing manifest, keyed by ticker."""
+    """Canonical companies from the filing manifest, keyed by ticker.
+
+    Aliases are derived from the registered name and ticker; the names a company goes by that
+    cannot be derived ("Cadence", "onsemi", "TI") come from company_aliases.json next to the manifest.
+    """
     records = json.loads(manifest_path.read_text(encoding="utf-8"))
+    try:
+        extra = json.loads(manifest_path.with_name(ALIASES_FILENAME).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        extra = {}
     companies: Dict[str, CompanyRef] = {}
     for rec in records:
         ticker = rec["ticker"].upper()
         if ticker not in companies:
-            companies[ticker] = CompanyRef(ticker, rec["company"], _company_aliases(rec["company"], ticker))
+            more = extra.get(ticker, {})
+            aliases = sorted(set(_company_aliases(rec["company"], ticker)) | set(more.get("aliases", [])))
+            companies[ticker] = CompanyRef(ticker, rec["company"], aliases, list(more.get("exact_case", [])))
     return companies
 
 

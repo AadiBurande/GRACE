@@ -1,0 +1,53 @@
+{
+ "directors": {},
+ "officers": {
+  "CH-84f83a0e": [
+   {
+    "name": "Timothy M. Archer",
+    "title": "President, Chief Executive Officer"
+   },
+   {
+    "name": "Douglas R. Bettinger",
+    "title": "Executive Vice President, Chief Financial Officer"
+   },
+   {
+    "name": "Patrick J. Lord",
+    "title": "Executive Vice President, Chief Operating Officer"
+   },
+   {
+    "name": "Neil J. Fernandes",
+    "title": "Senior Vice President, Global Customer Operations"
+   },
+   {
+    "name": "Ava A. Harter",
+    "title": "Senior Vice President, Chief Legal Officer and Secretary"
+   },
+   {
+    "name": "Vahid Vahedi",
+    "title": "Senior Vice President, Chief Technology and Sustainability Officer"
+   },
+   {
+    "name": "Seshasayee (Sesha) Varadarajan",
+    "title": "Senior Vice President, Global Products Group"
+   }
+  ],
+  "CH-7fbabbb3": [
+   {
+    "name": "Neil J. Fernandes",
+    "title": "senior vice president of Global Customer Operations"
+   },
+   {
+    "name": "Ava A. Harter",
+    "title": "senior vice president, chief legal officer and secretary"
+   },
+   {
+    "name": "Vahid Vahedi",
+    "title": "senior vice president, chief technology and sustainability officer"
+   },
+   {
+    "name": "Sesha Varadarajan",
+    "title": "senior vice president of the Global Products Group"
+   }
+  ]
+ }
+}

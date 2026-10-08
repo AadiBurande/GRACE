@@ -1,0 +1,103 @@
+{
+ "directors": {
+  "CH-1d9eff6f": [
+   "Robert Calderoni",
+   "Jason Conley",
+   "Tracy Embree",
+   "Jeneanne Hanley",
+   "Kevin Kennedy",
+   "Michael McMullen",
+   "Victor Peng",
+   "Jamie Samath",
+   "Susan Taylor"
+  ],
+  "CH-f00d5a8c": [
+   "Robert Calderoni",
+   "Victor Peng",
+   "Tracy Embree",
+   "Jamie Samath",
+   "Jeneanne Hanley",
+   "Susan Taylor",
+   "Kevin Kennedy",
+   "Richard Wallace"
+  ],
+  "CH-a541b2f0": [],
+  "CH-933e79fb": [
+   "Robert Calderoni",
+   "Kevin Kennedy",
+   "Michael McMullen"
+  ],
+  "CH-f5a50428": [
+   "Michael McMullen",
+   "Victor Peng",
+   "Jamie Samath"
+  ],
+  "CH-b816f4c4": [
+   "Jamie Samath",
+   "Susan Taylor"
+  ],
+  "CH-57c86252": [
+   "Robert Calderoni"
+  ],
+  "CH-5e07eea1": [
+   "Robert Calderoni",
+   "Jason Conley",
+   "Tracy Embree",
+   "Jeneanne Hanley",
+   "Kevin Kennedy",
+   "Michael McMullen",
+   "Victor Peng",
+   "Jamie Samath",
+   "Susan Taylor",
+   "Richard Wallace"
+  ],
+  "CH-9fb5478b": [
+   "Robert Calderoni"
+  ],
+  "CH-a58fc42f": [
+   "Kevin Kennedy",
+   "Jason Conley",
+   "Jamie Samath",
+   "Susan Taylor"
+  ],
+  "CH-1d42ff2a": [
+   "Tracy Embree",
+   "Jeneanne Hanley"
+  ],
+  "CH-be43e491": []
+ },
+ "officers": {
+  "CH-bcf1f5dd": [
+   {
+    "name": "Richard Wallace",
+    "title": "President and Chief Executive Officer"
+   },
+   {
+    "name": "Bren Higgins",
+    "title": "Executive Vice President and Chief Financial Officer"
+   },
+   {
+    "name": "Ahmad Khan",
+    "title": "President, Semiconductor Products and Customers"
+   },
+   {
+    "name": "Mary Beth Wilkinson",
+    "title": "Executive Vice President, Chief Legal Officer and Corporate Secretary"
+   },
+   {
+    "name": "Brian Lorig",
+    "title": "Executive Vice President, KLA Global Services"
+   }
+  ],
+  "CH-7ca3c229": [
+   {
+    "name": "Brian Lorig",
+    "title": "Executive Vice President, KLA Global Services"
+   },
+   {
+    "name": "Virendra Kirloskar",
+    "title": "Senior Vice President and Chief Accounting Officer"
+   }
+  ]
+ }
+}

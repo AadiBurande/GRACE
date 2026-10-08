@@ -37,6 +37,7 @@ from app.graph.leadership import (  # noqa: E402
     FilingSnapshot, build_snapshot, extract_filing, merge_snapshots, officers_named_in_text, select_chunks,
 )
 from app.graph.neo4j_client import neo4j_client  # noqa: E402
+from app.graph.person_identity import holders_from_snapshots, resolve_identities  # noqa: E402
 from app.graph.temporal import edge_history, replay, write_timeline  # noqa: E402
 from app.utils.logging import setup_logging  # noqa: E402
 
@@ -44,6 +45,27 @@ CHUNKS_DIR = ROOT / "backend" / "data" / "chunks"
 MANIFEST_PATH = ROOT / "data" / "metadata" / "manifest.json"
 GRAPH_STATE_PATH = ROOT / "data" / "metadata" / "graph_state.json"
 SNAPSHOTS_PATH = ROOT / "data" / "metadata" / "leadership_snapshots.json"
+IDENTITIES_PATH = ROOT / "data" / "metadata" / "person_identities.json"
+
+
+def _filing_texts(manifest: list[dict]):
+    """ticker → that company's filings as (document id, running text), read once when first asked for."""
+    from app.ingestion.pdf_loader import load_htm
+    from app.ingestion.sections import reading_order
+
+    loaded: dict[str, list[tuple[str, str]]] = {}
+
+    def texts(ticker: str) -> list[tuple[str, str]]:
+        if ticker not in loaded:
+            loaded[ticker] = []
+            # proxies first: a director's biography is where the other boards are listed
+            for m in sorted((m for m in manifest if m["ticker"].upper() == ticker),
+                            key=lambda m: (m["filing_type"] == "10-K", m["filing_date"]), reverse=False):
+                pages = load_htm(m["local_path"], m["document_id"], m["filing_type"], m["company"]).pages
+                loaded[ticker].append((m["document_id"], reading_order(pages)[0]))
+        return loaded[ticker]
+
+    return texts
 
 
 async def _release_ollama_memory() -> None:
@@ -81,9 +103,10 @@ async def main() -> None:
     parser.add_argument("--docs", nargs="*", help="Only these document IDs (default: all in the manifest)")
     parser.add_argument("--force", action="store_true", help="Ignore cached chunk answers")
     parser.add_argument("--replay-only", action="store_true", help="Use cached answers only; no LLM calls")
-    parser.add_argument("--rosters", action="store_true",
-                        help="Also read each filing's own director and officer lists (board_roster.py) and "
-                             "check the board against the count the proxy states")
+    parser.add_argument("--rosters", action=argparse.BooleanOptionalAction, default=True,
+                        help="Read each filing's own director and officer lists (board_roster.py) and check the "
+                             "board against the count the proxy states. On by default: without it a proxy with "
+                             "five names found ends the tenure of everyone else (--no-rosters, the old rule)")
     parser.add_argument(
         "--skip-tickers", nargs="*", default=[],
         help="Leave these companies out and clear their leadership edges (e.g. AMAT while its "
@@ -108,6 +131,7 @@ async def main() -> None:
     print(f"{len(filings)} filings, {total_chunks} leadership chunks selected", flush=True)
 
     rosters: dict[str, dict] = {}
+    left_board: dict[str, list[str]] = {}       # ticker → directors its earlier proxies said were leaving
     built: dict[str, tuple] = {}
     snapshots: list[FilingSnapshot] = []
     # Stored snapshots of filings outside a partial build: earlier executives of the same company
@@ -143,8 +167,13 @@ async def main() -> None:
         roster = None
         if args.rosters:
             roster = await extract_rosters(chunk_dir, m["company"], m["filing_type"], force=args.force,
-                                           llm=_NoLLM() if args.replay_only else None)
+                                           llm=_NoLLM() if args.replay_only else None,
+                                           known_leavers=left_board.get(m["ticker"], []) + [
+                                               n for s in earlier_stored
+                                               if s.ticker == m["ticker"] and s.filing_date < m["filing_date"]
+                                               for n in s.directors_not_standing])
             rosters[doc_id] = roster
+            left_board.setdefault(m["ticker"], []).extend(roster.get("not_standing") or [])
         company_ref = companies.get(m["ticker"].upper())
         snap = build_snapshot(
             chunk_people, doc_id, m["ticker"], m["filing_type"], m["filing_date"],
@@ -191,22 +220,39 @@ async def main() -> None:
                 stated = (rosters.get(s.document_id) or {}).get("stated") or {}
                 print(f"ROSTER {s.document_id}: stated nominees={stated.get('nominees')} board={stated.get('board')} "
                       f"classified={stated.get('classified')} expected={s.stated_directors} "
-                      f"extracted={len(s.directors)} complete={s.directors_complete}", flush=True)
+                      f"extracted={len(s.directors)} complete={s.directors_complete}"
+                      + (f" not-standing={s.directors_not_standing}" if s.directors_not_standing else ""), flush=True)
 
     # A partial build (--docs) keeps the stored snapshots of every other filing, and replays the
     # full history of the companies it touched — not just the filings named on the command line
     stored = []
     if args.docs and SNAPSHOTS_PATH.exists():
         stored = json.loads(SNAPSHOTS_PATH.read_text(encoding="utf-8"))
-    all_snapshots, to_replay = merge_snapshots(stored, snapshots)
+    all_snapshots, _ = merge_snapshots(stored, snapshots)
     SNAPSHOTS_PATH.write_text(
         json.dumps([s.__dict__ for s in all_snapshots], indent=1, ensure_ascii=False), encoding="utf-8"
     )
 
+    # Who is the same person across companies is decided over the whole corpus, so every company is
+    # replayed — a new filing can show that two companies' namesakes are, or are not, one person
+    to_replay = [s for s in all_snapshots if s.ticker.upper() not in skip]
+    identities = resolve_identities(holders_from_snapshots(to_replay), companies, _filing_texts(manifest))
+    for d in identities["decisions"]:
+        print(f"IDENTITY {'same' if d['same'] else 'different'}: {' / '.join(d['names'])} at "
+              f"{' and '.join(d['tickers'])} — {d['reason']}"
+              + (f" [{d['document_id']}: {d['quote'][:300]}]" if d.get("quote") else ""), flush=True)
+    IDENTITIES_PATH.write_text(json.dumps({
+        "rule": "People with the same name at two companies are one person only when their middle initials do "
+                "not conflict and a filing of one company names the other company in that person's passage.",
+        "decisions": identities["decisions"],
+        "node_ids": {f"{t}|{k}": node for (t, k), node in sorted(identities["ids"].items())
+                     if any(d["key"] == k for d in identities["decisions"])},
+    }, indent=1, ensure_ascii=False), encoding="utf-8")
+
     timeline = replay(to_replay)
     await neo4j_client.connect()
     try:
-        stats = await write_timeline(neo4j_client, companies, timeline, clear_tickers=skip)
+        stats = await write_timeline(neo4j_client, companies, timeline, clear_tickers=skip, identities=identities["ids"])
     finally:
         await neo4j_client.close()
     _mark_in_graph([s.document_id for s in snapshots], remove=[m["document_id"] for m in manifest if m["ticker"].upper() in skip])

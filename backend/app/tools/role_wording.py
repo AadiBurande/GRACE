@@ -117,7 +117,7 @@ def _strip_companies(question: str) -> str:
         for alias in sorted(company.aliases, key=len, reverse=True):
             if len(alias) >= 2:
                 text = re.sub(rf"(?<![\w-]){re.escape(alias)}(?:'s|’s)?(?![\w-])", "the company", text,
-                              flags=0 if alias.isupper() and len(alias) <= 5 else re.IGNORECASE)
+                              flags=company.match_flags(alias))
     return text
 
 

@@ -128,3 +128,27 @@ class TestPromptBudget:
         kept = _fit_to_context(items, fixed_chars=500, max_output_tokens=300)
         assert 0 < len(kept) < len(items)
         assert [k.evidence_id for k in kept] == [f"E{i}" for i in range(10, 10 - len(kept), -1)]
+
+
+def test_a_whole_board_reaches_the_answer_prompt():
+    """Eleven board rows are about 2,500 characters: all of them must be in the evidence the model reads."""
+    from app.agents.synthesis import _format_evidence, build_evidence_registry, whole_rows
+    from app.models.retrieval import ToolName, ToolResult
+
+    names = [f"Director Number{i:02d}" for i in range(1, 12)]
+    rows = [f"  {i}. company: Intel Corporation, person: {n}, title: Chair of the Talent and Compensation Committee, "
+            f"reported_in_filings: from 2025-03-27 to the latest filing, status: current, interim: False, "
+            f"source_document_id: DOC-INTC-DEF14A-2025" for i, n in enumerate(names, 1)]
+    content = "Found 11 result(s):\n" + "\n".join(rows)
+    assert len(content) > 2000
+    result = ToolResult(content=content, source_refs=[], raw_confidence=0.9, latency_ms=1.0,
+                        tool_name=ToolName.GRAPH_QUERY, metadata={"cypher": "MATCH (c) RETURN c"})
+    items = build_evidence_registry([result], ["sq1"])
+    block = _format_evidence(items)
+    assert all(n in block for n in names)
+
+    # a result too long to show in full is cut between rows, and says so
+    long = "Found 60 result(s):\n" + "\n".join(rows * 6)
+    cut = whole_rows(long)
+    assert len(cut) <= 3600 and cut.endswith("more rows not shown)")
+    assert all(line.endswith("DOC-INTC-DEF14A-2025") for line in cut.split("\n")[1:-1])

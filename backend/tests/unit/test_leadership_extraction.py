@@ -171,3 +171,14 @@ async def test_extraction_resumes_from_the_cache(tmp_path):
     second = await extract_filing(tmp_path, "Intel Corporation", "10-K", llm=llm)
     assert llm.calls == 1                       # second run served from leadership_cache.json
     assert first == second and first["c1"][0]["name"] == "David Zinsner"
+
+
+def test_a_name_in_the_exhibit_index_holds_no_role():
+    index = ("*10.65 Offer Letter, dated October 9, 2024 by and between Advanced Micro Devices, Inc. and Philip Carter, "
+             "filed as Exhibit 10.1 to AMD’s Current Report on Form 8-K dated November 18, 2024, is hereby incorporated "
+             "by reference. *10.66 Advanced Micro Devices, Inc. Executive Severance Plan for Executive and Senior Vice Presidents.")
+    people = [{"name": "Philip Carter", "roles": ["executive"], "title": "Chief Accounting Officer"}]
+    assert ground_people(people, index) == []
+    # the same name on the signature page is a role
+    signed = "/s/ Philip M. Carter Corporate Vice President, Chief Accounting Officer (Principal Accounting Officer) February 5, 2025"
+    assert [p["name"] for p in ground_people([{**people[0], "name": "Philip M. Carter"}], index + " " + signed)] == ["Philip M. Carter"]
