@@ -1,0 +1,101 @@
+{
+ "directors": {
+  "CH-1bb40764": [
+   "Robert A. Bruggeworth"
+  ],
+  "CH-2d556810": [],
+  "CH-0053ac13": [
+   "Christopher R. Koopmans",
+   "Alan S. Lowe",
+   "Roderick D. Nelson"
+  ],
+  "CH-1cfc2b99": [],
+  "CH-2b21cfd1": [
+   "Robert A. Bruggeworth",
+   "Judy Bruner",
+   "Richard L. Clemmer",
+   "Peter A. Feld",
+   "John R. Harding",
+   "Christopher R. Koopmans",
+   "Alan S. Lowe",
+   "Roderick D. Nelson",
+   "Dr. Walden C. Rhines",
+   "Susan L. Spradley"
+  ],
+  "CH-1d8781b6": [
+   "Roderick D. Nelson",
+   "Dr. Walden C. Rhines",
+   "Susan L. Spradley"
+  ],
+  "CH-f28f675d": [
+   "Ms. Bruner",
+   "Richard L. Clemmer",
+   "Peter A. Feld"
+  ],
+  "CH-73957d80": [
+   "Mr. Clemmer",
+   "Mr. Feld",
+   "Mr. Harding",
+   "Mr. Koopmans",
+   "Mr. Lowe",
+   "Mr. Nelson",
+   "Dr. Rhines",
+   "Ms. Bruner",
+   "Ms. Spradley"
+  ],
+  "CH-3120a7ff": [
+   "Robert A. Bruggeworth",
+   "Judy Bruner",
+   "Richard L. Clemmer",
+   "Peter A. Feld",
+   "John R. Harding",
+   "Christopher R. Koopmans",
+   "Alan S. Lowe",
+   "Roderick D. Nelson",
+   "Dr. Walden C. Rhines",
+   "Susan L. Spradley"
+  ],
+  "CH-4135ef21": [],
+  "CH-eca2a68b": [
+   "Mses. Bruner and Spradley",
+   "Mr. Nelson",
+   "Dr. Rhines"
+  ],
+  "CH-31f44340": [
+   "Ms. Bruner",
+   "Mr. Harding"
+  ]
+ },
+ "officers": {
+  "CH-12a16300": [
+   {
+    "name": "Robert A. Bruggeworth",
+    "title": "President and Chief Executive Officer"
+   },
+   {
+    "name": "Grant A. Brown",
+    "title": "Senior Vice President and Chief Financial Officer"
+   },
+   {
+    "name": "Philip J. Chesley",
+    "title": "Senior Vice President and President of High Performance Analog"
+   },
+   {
+    "name": "Steven E. Creviston",
+    "title": "Senior Vice President and President of Connectivity & Sensors"
+   },
+   {
+    "name": "Paul J. Fego",
+    "title": "Senior Vice President of Global Operations"
+   },
+   {
+    "name": "Gina B. Harrison",
+    "title": "Vice President and Corporate Controller"
+   },
+   {
+    "name": "Frank P. Stewart",
+    "title": "Senior Vice President and President of Advanced Cellular"
+   }
+  ]
+ }
+}

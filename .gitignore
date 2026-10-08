@@ -71,6 +71,7 @@ skills-lock.json
 /backend/data/chunks/**
 !/backend/data/chunks/*/
 !/backend/data/chunks/*/leadership_cache.json
+!/backend/data/chunks/*/roster_cache.json
 /backend/debug_runs/
 
 # =============================================================================

@@ -1,0 +1,89 @@
+{
+ "directors": {
+  "CH-44e8ea1a": [
+   "Rajeev Batra",
+   "Peter J. Cannone III",
+   "Gerald G. Colella",
+   "Joseph B. Donahue",
+   "Wissam G. Jabre",
+   "John T.C. Lee",
+   "Jacqueline F. Moloney",
+   "Elizabeth A. Mora",
+   "Michelle M. Warner"
+  ],
+  "CH-e814d711": [
+   "Peter J. Cannone III",
+   "Gerald G. Colella",
+   "Joseph B. Donahue"
+  ],
+  "CH-950636d5": [
+   "Dr. Lee",
+   "Dr. Moloney"
+  ],
+  "CH-b59be26b": [
+   "Wissam G. Jabre",
+   "John T.C. Lee",
+   "Jacqueline F. Moloney"
+  ],
+  "CH-575a2e07": [
+   "Ms. Mora",
+   "Mr. Cannone",
+   "Mr. Donahue",
+   "Mr. Jabre"
+  ],
+  "CH-99f97209": [
+   "John T.C. Lee",
+   "Jacqueline F. Moloney"
+  ],
+  "CH-72016c74": [
+   "John T.C. Lee",
+   "Jacqueline F. Moloney",
+   "Michelle M. Warner"
+  ],
+  "CH-bfcabf95": [
+   "Dr. Lee",
+   "Dr. Moloney"
+  ],
+  "CH-a45c5776": [
+   "Rajeev Batra",
+   "Peter J. Cannone III",
+   "Gerald G. Colella",
+   "Joseph B. Donahue",
+   "Wissam G. Jabre",
+   "Jacqueline F. Moloney",
+   "Elizabeth A. Mora",
+   "Michelle M. Warner"
+  ],
+  "CH-fd2e215b": [],
+  "CH-b4bdc4cf": [],
+  "CH-b73eef4f": []
+ },
+ "officers": {
+  "CH-4245ad54": [
+   {
+    "name": "John E. Williams",
+    "title": "Executive Vice President and General Manager, Photonics Solutions Division"
+   },
+   {
+    "name": "John T.C. Lee",
+    "title": "President and Chief Executive Officer"
+   },
+   {
+    "name": "Ramakumar Mayampurath",
+    "title": "Executive Vice President, Chief Financial Officer, and Treasurer"
+   },
+   {
+    "name": "Kathleen F. Burke",
+    "title": "Executive Vice President, General Counsel, and Secretary"
+   },
+   {
+    "name": "David P. Henry",
+    "title": "Executive Vice President, Operations and Corporate Marketing"
+   },
+   {
+    "name": "James A. Schreiner",
+    "title": "Executive Vice President and Chief Operating Officer, Materials Solutions Division"
+   }
+  ]
+ }
+}

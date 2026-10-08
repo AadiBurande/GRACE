@@ -1,0 +1,43 @@
+{
+ "directors": {},
+ "officers": {
+  "CH-83e26945": [
+   {
+    "name": "David Reeder",
+    "title": "President and Chief Executive Officer"
+   },
+   {
+    "name": "Bertrand Loy",
+    "title": "Executive Chair"
+   },
+   {
+    "name": "Linda LaGorga",
+    "title": "Senior Vice President and Chief Financial Officer"
+   },
+   {
+    "name": "Sue Rice",
+    "title": "Senior Vice President, Global Human Resources and Corporate Communications"
+   },
+   {
+    "name": "Joe Colella",
+    "title": "Senior Vice President, General Counsel, Chief Compliance Officer and Secretary"
+   },
+   {
+    "name": "Olivier Blachier",
+    "title": "Senior Vice President, Chief Strategy and Innovation Officer"
+   },
+   {
+    "name": "Clint Haris",
+    "title": "Senior Vice President and President, Advanced Purity Solutions"
+   },
+   {
+    "name": "Daniel Woodland, Ph.D",
+    "title": "Senior Vice President and President, Materials Solutions"
+   },
+   {
+    "name": "Michael D. Sauer",
+    "title": "Vice President, Controller & Chief Accounting Officer"
+   }
+  ]
+ }
+}

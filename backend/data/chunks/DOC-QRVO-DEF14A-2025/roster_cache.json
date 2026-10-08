@@ -1,0 +1,130 @@
+{
+ "directors": {
+  "CH-d0479aa0": [
+   "Robert A. Bruggeworth"
+  ],
+  "CH-f260c7a6": [
+   "Alan S. Lowe",
+   "Roderick D. Nelson",
+   "Dr. Walden C. Rhines",
+   "Susan L. Spradley"
+  ],
+  "CH-a3e56183": [
+   "Judy Bruner",
+   "Richard L. Clemmer"
+  ],
+  "CH-3433835f": [
+   "Peter A. Feld"
+  ],
+  "CH-ebd8c4a7": [
+   "Robert A. Bruggeworth",
+   "Judy Bruner",
+   "Richard L. Clemmer",
+   "Peter A. Feld",
+   "John R. Harding",
+   "Christopher R. Koopmans",
+   "Alan S. Lowe",
+   "Roderick D. Nelson",
+   "Dr. Walden C. Rhines",
+   "Susan L. Spradley"
+  ],
+  "CH-67be8564": [
+   "Robert A. Bruggeworth",
+   "Judy Bruner",
+   "Richard L. Clemmer",
+   "Peter A. Feld",
+   "John R. Harding",
+   "Christopher R. Koopmans"
+  ],
+  "CH-1dd9270b": [],
+  "CH-ac81fc60": [
+   "Mr. Feld",
+   "John R. Harding",
+   "Christopher R. Koopmans",
+   "Alan S. Lowe"
+  ],
+  "CH-87b483bd": [
+   "Susan L. Spradley"
+  ],
+  "CH-3c7049d4": [],
+  "CH-a6151df1": [
+   "Dr. Rhines",
+   "Mr. Clemmer",
+   "Mr. Lowe",
+   "Ms. Spradley"
+  ],
+  "CH-3f090c67": [
+   "Dr. Walden C. Rhines",
+   "Mr. Clemmer",
+   "Mr. Feld",
+   "Mr. Harding",
+   "Mr. Koopmans",
+   "Mr. Lowe",
+   "Mr. Nelson",
+   "Ms. Bruner",
+   "Ms. Spradley"
+  ]
+ },
+ "officers": {
+  "CH-46a29f0d": [
+   {
+    "name": "Robert A. Bruggeworth",
+    "title": "President and Chief Executive Officer"
+   },
+   {
+    "name": "Grant A. Brown",
+    "title": "Senior Vice President and Chief Financial Officer"
+   },
+   {
+    "name": "Philip J. Chesley",
+    "title": "Senior Vice President and President of High Performance Analog"
+   },
+   {
+    "name": "Steven E. Creviston",
+    "title": "Senior Vice President and President of Connectivity & Sensors"
+   },
+   {
+    "name": "Paul J. Fego",
+    "title": "Senior Vice President of Global Operations"
+   },
+   {
+    "name": "Gina B. Harrison",
+    "title": "Vice President and Corporate Controller"
+   },
+   {
+    "name": "Frank P. Stewart",
+    "title": "Senior Vice President and President of Advanced Cellular"
+   }
+  ],
+  "CH-2fb8cc22": [
+   {
+    "name": "Robert A. Bruggeworth",
+    "title": "President and Chief Executive Officer"
+   },
+   {
+    "name": "Grant A. Brown",
+    "title": "Senior Vice President and Chief Financial Officer"
+   },
+   {
+    "name": "Philip J. Chesley",
+    "title": "Senior Vice President and President of High Performance Analog"
+   },
+   {
+    "name": "Steven E. Creviston",
+    "title": "Senior Vice President and President of Connectivity & Sensors"
+   },
+   {
+    "name": "Paul J. Fego",
+    "title": "Senior Vice President of Global Operations"
+   },
+   {
+    "name": "Gina B. Harrison",
+    "title": "Vice President and Corporate Controller"
+   },
+   {
+    "name": "Frank P. Stewart",
+    "title": "Senior Vice President and President of Advanced Cellular"
+   }
+  ]
+ }
+}
