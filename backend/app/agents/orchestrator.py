@@ -33,6 +33,7 @@ from app.models.retrieval import (
     ToolName,
     ToolResult,
 )
+from app.tools.company_status import with_coverage_note
 from app.tools.company_resolver import (
     Resolution, clarification_answer, resolve_implicit_company, rewrite_question,
 )
@@ -700,6 +701,10 @@ async def synthesize_node(state: Dict[str, Any]) -> Dict[str, Any]:
             emit(state.get("query_id"), {"type": "answer_path", "path": "baseline_fallback",
                                          "reason": state["fallback_reason"]})
             return state
+        # A company whose filings stop at a known event (a merger): say through when it is covered
+        state["final_answer"] = with_coverage_note(
+            state["final_answer"], state.get("working_question") or state["user_question"],
+            [e.get("document_id") for e in state["evidence_registry"]])
         for claim in state["claims"]:
             emit(state.get("query_id"), {"type": "claim", "claim": claim})
 
@@ -730,7 +735,7 @@ async def baseline_answer_node(state: Dict[str, Any]) -> Dict[str, Any]:
         if resolved and resolved.get("ticker"):
             why = f" — {resolved['reason'].rstrip('.')}" if resolved.get("reason") else ""
             answer = f"Interpreting \"the company\" as {resolved['name']}{why}.\n\n{answer}"
-        state["final_answer"] = answer
+        state["final_answer"] = with_coverage_note(answer, question, [m.get("document_id") for m in result.context_meta])
         state["claims"] = []
         state["evidence_registry"] = [
             EvidenceItem(evidence_id=f"E{i + 1}", document_id=m.get("document_id") or "",

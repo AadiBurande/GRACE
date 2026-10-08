@@ -64,6 +64,8 @@ export interface SourceReference {
   rows?: Record<string, string>[];
   valid_from?: string | null;
   valid_to?: string | null;
+  /** Set instead of valid_to for a company whose filings stop at a known event (e.g. a merger). */
+  valid_through?: string | null;
   // chart
   asset_id?: string | null;
   image_url?: string | null;

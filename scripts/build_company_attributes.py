@@ -160,11 +160,22 @@ async def _business(rec: dict) -> Dict[str, object]:
             passages.append(text)
             chunk_ids.append(cid)
     excerpt = "\n\n".join(passages[:5])[:3500]
-    biz = await get_llm_provider().generate_structured(
-        prompt=(f"Excerpts from {rec['company']}'s annual report:\n\n{excerpt}\n\n"
-                f"Using ONLY these excerpts, give {rec['company']}'s industry (3-8 words), its main products or "
-                f"platforms, and the markets it serves. Copy terms exactly as the excerpts write them."),
-        output_model=_Business, temperature=0.0, max_tokens=300)
+    prompt = (f"Excerpts from {rec['company']}'s annual report:\n\n{excerpt}\n\n"
+              f"Using ONLY these excerpts, give {rec['company']}'s industry (3-8 words), its main products or "
+              f"platforms, and the markets it serves. Copy terms exactly as the excerpts write them.")
+    try:
+        biz = await get_llm_provider().generate_structured(
+            prompt=prompt, output_model=_Business, temperature=0.0, max_tokens=300)
+    except ValueError:
+        # Greedy decoding repeats a malformed output on every retry (seen: the JSON schema echoed back);
+        # the answer model's normal seeded sampling lets the retries differ
+        try:
+            biz = await get_llm_provider().generate_structured(
+                prompt=prompt, output_model=_Business, temperature=settings.llm_temperature, max_tokens=300)
+        except ValueError as e:
+            # No usable output: leave the business attributes empty (the coverage report flags it)
+            print(f"{rec['ticker']}: business attributes not extracted ({str(e)[:80]})", flush=True)
+            biz = _Business(industry="")
     out: Dict[str, object] = {
         "products": supported_terms(biz.products, excerpt)[:12],
         "markets": supported_terms(biz.markets, excerpt)[:8],
@@ -206,6 +217,8 @@ async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--write-graph", action="store_true", help="Also set the attributes on the Company nodes")
     parser.add_argument("--graph-only", action="store_true", help="Write the existing JSON to the graph")
+    parser.add_argument("--tickers", nargs="*",
+                        help="Build only these companies and keep the others' stored attributes (new filings)")
     args = parser.parse_args()
     if args.graph_only:
         await write_graph(json.loads(OUT.read_text(encoding="utf-8")))
@@ -215,8 +228,11 @@ async def main() -> None:
 
     chroma_client.connect()
     profiles = json.loads(PROFILES.read_text(encoding="utf-8")) if PROFILES.exists() else {}
-    attributes: Dict[str, dict] = {}
+    only = {t.upper() for t in args.tickers or []}
+    attributes: Dict[str, dict] = json.loads(OUT.read_text(encoding="utf-8")) if only and OUT.exists() else {}
     for ticker, rec in sorted(_latest_10k().items()):
+        if only and ticker not in only:
+            continue
         attributes[ticker] = {
             "name": rec["company"],
             "hq": _cover_page(rec["document_id"]),
@@ -226,10 +242,11 @@ async def main() -> None:
         hq, biz = attributes[ticker]["hq"] or {}, attributes[ticker]["business"]
         print(f"{ticker}: HQ {hq.get('city')}, {hq.get('state')} | industry: {biz.get('industry')} | "
               f"products: {', '.join(biz.get('products', [])[:5])}", flush=True)
+    attributes = dict(sorted(attributes.items()))
     OUT.write_text(json.dumps(attributes, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {OUT}")
     if args.write_graph:
-        await write_graph(attributes)
+        await write_graph({t: a for t, a in attributes.items() if not only or t in only})
 
 
 if __name__ == "__main__":

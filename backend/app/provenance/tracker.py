@@ -27,8 +27,9 @@ _SOURCE_TYPE_BY_TOOL = {
 _ROW_PREFIX = re.compile(r"^\s*\d+\.\s*")
 _ROW_FIELD = re.compile(r"(\w+): (.*?)(?=, \w+: |$)")
 # First relationship type in a Cypher pattern: -[:SUPPLIES]-> or -[r:HAS_CEO|BOARD_MEMBER]-
-# "from 2025-01-31 to 2025-03-27" / "from 2025-03-27 to the latest filing" (graph evidence text)
-_FILING_DATES = re.compile(r"from (\S+)(?: to (.+))?$")
+# "from 2025-01-31 to 2025-03-27" / "from 2025-03-27 to the latest filing" (graph evidence text);
+# "from 2025-03-28 through 2026-04-03" for a company whose filings stop at a known event
+_FILING_DATES = re.compile(r"from (\S+)(?: (to|through) (.+))?$")
 _CYPHER_REL = re.compile(r"\[\s*\w*\s*:\s*([A-Z_][A-Z0-9_|]*)")
 
 
@@ -103,8 +104,12 @@ def build_source_records(evidence_registry: List[Dict[str, Any]]) -> List[Dict[s
             dates = _FILING_DATES.match(row.get("reported_in_filings", ""))
             if dates:
                 record["valid_from"] = _null_to_none(dates.group(1))
-                until = _null_to_none(dates.group(2))
-                record["valid_to"] = None if until and until.startswith("the latest filing") else until
+                until = _null_to_none(dates.group(3))
+                if dates.group(2) == "through":
+                    # still reported in the company's last filing: open, with the date it is known through
+                    record["valid_to"], record["valid_through"] = None, until
+                else:
+                    record["valid_to"] = None if until and until.startswith("the latest filing") else until
             elif "valid_from" in row:
                 record["valid_from"] = _null_to_none(row.get("valid_from"))
                 record["valid_to"] = _null_to_none(row.get("valid_to"))

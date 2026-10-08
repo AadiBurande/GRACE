@@ -277,7 +277,10 @@ function CypherPathView({ record }: { record: SourceReference }) {
 
       {hasTemporal && (
         <p className="evidence-graph__temporal">
-          Reported in filings from {record.valid_from ?? '?'} to {record.valid_to ?? 'the latest filing'}
+          Reported in filings from {record.valid_from ?? '?'}{' '}
+          {record.valid_through
+            ? `through ${record.valid_through}`
+            : `to ${record.valid_to ?? 'the latest filing'}`}
         </p>
       )}
 

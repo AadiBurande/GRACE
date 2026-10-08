@@ -1,0 +1,8 @@
+{
+  "SWKS": {
+    "event": "only its filings from before its merger with Qorvo, which closed on 2026-10-05, are in the corpus"
+  },
+  "QRVO": {
+    "event": "only its filings from before its merger with Skyworks, which closed on 2026-10-05 and made Qorvo a Skyworks subsidiary, are in the corpus"
+  }
+}

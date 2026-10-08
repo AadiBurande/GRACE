@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 from app.graph.entity_resolution import load_companies  # noqa: E402
 from app.graph.leadership import (  # noqa: E402
-    FilingSnapshot, build_snapshot, extract_filing, officers_named_in_text, select_chunks,
+    FilingSnapshot, build_snapshot, extract_filing, merge_snapshots, officers_named_in_text, select_chunks,
 )
 from app.graph.neo4j_client import neo4j_client  # noqa: E402
 from app.graph.temporal import edge_history, replay, write_timeline  # noqa: E402
@@ -104,6 +104,11 @@ async def main() -> None:
     print(f"{len(filings)} filings, {total_chunks} leadership chunks selected", flush=True)
 
     snapshots: list[FilingSnapshot] = []
+    # Stored snapshots of filings outside a partial build: earlier executives of the same company
+    earlier_stored: list[FilingSnapshot] = []
+    if args.docs and SNAPSHOTS_PATH.exists():
+        earlier_stored = [FilingSnapshot(**d) for d in json.loads(SNAPSHOTS_PATH.read_text(encoding="utf-8"))
+                          if d["document_id"] not in args.docs]
     started = time.time()
     done_chunks = 0
     for i, m in enumerate(filings, 1):
@@ -136,7 +141,7 @@ async def main() -> None:
         )
         if not snap.is_proxy:
             # Earlier executives this 10-K's extraction missed but its text still names as officers
-            earlier = {n for s in snapshots if s.ticker == snap.ticker for n in s.executives}
+            earlier = {n for s in snapshots + earlier_stored if s.ticker == snap.ticker for n in s.executives}
             missing = sorted(earlier - set(snap.executives) - set(snap.ceo))
             if missing:
                 chunks = json.loads((chunk_dir / "chunks.json").read_text(encoding="utf-8"))
@@ -152,11 +157,17 @@ async def main() -> None:
             flush=True,
         )
 
+    # A partial build (--docs) keeps the stored snapshots of every other filing, and replays the
+    # full history of the companies it touched — not just the filings named on the command line
+    stored = []
+    if args.docs and SNAPSHOTS_PATH.exists():
+        stored = json.loads(SNAPSHOTS_PATH.read_text(encoding="utf-8"))
+    all_snapshots, to_replay = merge_snapshots(stored, snapshots)
     SNAPSHOTS_PATH.write_text(
-        json.dumps([s.__dict__ for s in snapshots], indent=1, ensure_ascii=False), encoding="utf-8"
+        json.dumps([s.__dict__ for s in all_snapshots], indent=1, ensure_ascii=False), encoding="utf-8"
     )
 
-    timeline = replay(snapshots)
+    timeline = replay(to_replay)
     await neo4j_client.connect()
     try:
         stats = await write_timeline(neo4j_client, companies, timeline, clear_tickers=skip)

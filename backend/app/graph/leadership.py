@@ -22,7 +22,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterable, List, Literal, Optional
+from typing import Any, Callable, Dict, Iterable, List, Literal, Optional, Tuple
 
 from pydantic import BaseModel, Field
 
@@ -280,6 +280,21 @@ class FilingSnapshot:
     @property
     def is_proxy(self) -> bool:
         return self.filing_type.upper().startswith("DEF")
+
+
+def merge_snapshots(stored: List[Dict[str, Any]], new: List[FilingSnapshot]) -> Tuple[List[FilingSnapshot], List[FilingSnapshot]]:
+    """Combine the stored snapshots with a partial build's new ones (incremental build, --docs).
+
+    Returns (all snapshots, the snapshots to replay). A new snapshot replaces the stored one of
+    the same filing. The replay set is every snapshot — stored and new — of the companies the
+    build touched, so adding one filing extends its company's history without rewriting it
+    from that filing alone; other companies are left as they are in the graph.
+    """
+    fresh = {s.document_id for s in new}
+    kept = [FilingSnapshot(**d) for d in stored if d["document_id"] not in fresh]
+    everything = sorted(kept + list(new), key=lambda s: (s.ticker, s.filing_date, s.document_id))
+    touched = {s.ticker for s in new}
+    return everything, [s for s in everything if s.ticker in touched]
 
 
 _FORMER_MARKERS = ("former", "retired", "departed", "previously", "emeritus")

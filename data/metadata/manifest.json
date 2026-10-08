@@ -10,7 +10,8 @@
     "accession_number": "0001045810-26-000036",
     "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1045810\\000104581026000036\\nvda-20260512.htm",
-    "downloaded_at": "2026-09-05T12:02:16.226403"
+    "downloaded_at": "2026-09-05T12:02:16.226403",
+    "period_of_report": "2026-06-24"
   },
   {
     "document_id": "DOC-NVDA-10-K-2026",
@@ -37,7 +38,8 @@
     "accession_number": "0001045810-25-000095",
     "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000095/nvda-20250512.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1045810\\000104581025000095\\nvda-20250512.htm",
-    "downloaded_at": "2026-09-05T12:02:16.570665"
+    "downloaded_at": "2026-09-05T12:02:16.570665",
+    "period_of_report": "2025-06-25"
   },
   {
     "document_id": "DOC-NVDA-10-K-2025",
@@ -64,7 +66,8 @@
     "accession_number": "0001193125-26-129057",
     "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\2488\\000119312526129057\\d85856ddef14a.htm",
-    "downloaded_at": "2026-09-05T12:02:17.075846"
+    "downloaded_at": "2026-09-05T12:02:17.075846",
+    "period_of_report": "2026-05-13"
   },
   {
     "document_id": "DOC-AMD-10-K-2026",
@@ -91,7 +94,8 @@
     "accession_number": "0001193125-25-067170",
     "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000119312525067170/d869673ddef14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\2488\\000119312525067170\\d869673ddef14a.htm",
-    "downloaded_at": "2026-09-05T12:02:17.648803"
+    "downloaded_at": "2026-09-05T12:02:17.648803",
+    "period_of_report": "2025-05-14"
   },
   {
     "document_id": "DOC-AMD-10-K-2025",
@@ -118,7 +122,8 @@
     "accession_number": "0000050863-26-000061",
     "source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000061/proxy2026.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\50863\\000005086326000061\\proxy2026.htm",
-    "downloaded_at": "2026-09-05T12:02:18.349140"
+    "downloaded_at": "2026-09-05T12:02:18.349140",
+    "period_of_report": "2026-05-13"
   },
   {
     "document_id": "DOC-INTC-10-K-2026",
@@ -145,7 +150,8 @@
     "accession_number": "0000050863-25-000054",
     "source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000054/intc-20250327.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\50863\\000005086325000054\\intc-20250327.htm",
-    "downloaded_at": "2026-09-05T12:02:18.664197"
+    "downloaded_at": "2026-09-05T12:02:18.664197",
+    "period_of_report": "2025-03-27"
   },
   {
     "document_id": "DOC-INTC-10-K-2025",
@@ -172,7 +178,8 @@
     "accession_number": "0001104659-26-005781",
     "source_url": "https://www.sec.gov/Archives/edgar/data/804328/000110465926005781/tm2528704-1_def14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\804328\\000110465926005781\\tm2528704-1_def14a.htm",
-    "downloaded_at": "2026-09-05T12:02:19.412336"
+    "downloaded_at": "2026-09-05T12:02:19.412336",
+    "period_of_report": "2026-03-17"
   },
   {
     "document_id": "DOC-QCOM-10-K-2025",
@@ -199,7 +206,8 @@
     "accession_number": "0001104659-25-005602",
     "source_url": "https://www.sec.gov/Archives/edgar/data/804328/000110465925005602/tm2430012d3_def14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\804328\\000110465925005602\\tm2430012d3_def14a.htm",
-    "downloaded_at": "2026-09-05T12:02:19.754967"
+    "downloaded_at": "2026-09-05T12:02:19.754967",
+    "period_of_report": "2025-03-18"
   },
   {
     "document_id": "DOC-QCOM-10-K-2024",
@@ -226,7 +234,8 @@
     "accession_number": "0001193125-26-085691",
     "source_url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526085691/d49254ddef14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1730168\\000119312526085691\\d49254ddef14a.htm",
-    "downloaded_at": "2026-09-05T12:02:20.252188"
+    "downloaded_at": "2026-09-05T12:02:20.252188",
+    "period_of_report": "2026-04-20"
   },
   {
     "document_id": "DOC-AVGO-10-K-2025",
@@ -253,7 +262,8 @@
     "accession_number": "0001193125-25-044112",
     "source_url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312525044112/d861439ddef14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1730168\\000119312525044112\\d861439ddef14a.htm",
-    "downloaded_at": "2026-09-05T12:02:20.583338"
+    "downloaded_at": "2026-09-05T12:02:20.583338",
+    "period_of_report": "2025-04-21"
   },
   {
     "document_id": "DOC-AVGO-10-K-2024",
@@ -280,7 +290,8 @@
     "accession_number": "0000097476-26-000078",
     "source_url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000078/txn-20260303.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\97476\\000009747626000078\\txn-20260303.htm",
-    "downloaded_at": "2026-09-05T12:02:21.368370"
+    "downloaded_at": "2026-09-05T12:02:21.368370",
+    "period_of_report": "2026-04-16"
   },
   {
     "document_id": "DOC-TXN-10-K-2026",
@@ -307,7 +318,8 @@
     "accession_number": "0000097476-25-000017",
     "source_url": "https://www.sec.gov/Archives/edgar/data/97476/000009747625000017/txn-20250305.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\97476\\000009747625000017\\txn-20250305.htm",
-    "downloaded_at": "2026-09-05T12:02:21.682834"
+    "downloaded_at": "2026-09-05T12:02:21.682834",
+    "period_of_report": "2025-04-17"
   },
   {
     "document_id": "DOC-TXN-10-K-2025",
@@ -334,7 +346,8 @@
     "accession_number": "0000723125-25-000038",
     "source_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312525000038/mu-20251125.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\723125\\000072312525000038\\mu-20251125.htm",
-    "downloaded_at": "2026-09-05T12:02:22.486913"
+    "downloaded_at": "2026-09-05T12:02:22.486913",
+    "period_of_report": "2026-01-15"
   },
   {
     "document_id": "DOC-MU-10-K-2025",
@@ -361,7 +374,8 @@
     "accession_number": "0000723125-24-000039",
     "source_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312524000039/mu-20241126.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\723125\\000072312524000039\\mu-20241126.htm",
-    "downloaded_at": "2026-09-05T12:02:22.819520"
+    "downloaded_at": "2026-09-05T12:02:22.819520",
+    "period_of_report": "2025-01-16"
   },
   {
     "document_id": "DOC-MU-10-K-2024",
@@ -402,7 +416,8 @@
     "accession_number": "0001140361-25-036012",
     "source_url": "https://www.sec.gov/Archives/edgar/data/707549/000114036125036012/ny20050572x2_def14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\707549\\000114036125036012\\ny20050572x2_def14a.htm",
-    "downloaded_at": "2026-09-05T12:02:24.927938"
+    "downloaded_at": "2026-09-05T12:02:24.927938",
+    "period_of_report": "2025-11-04"
   },
   {
     "document_id": "DOC-LRCX-10-K-2025",
@@ -429,7 +444,8 @@
     "accession_number": "0001140361-24-041891",
     "source_url": "https://www.sec.gov/Archives/edgar/data/707549/000114036124041891/ny20031746x1_def14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\707549\\000114036124041891\\ny20031746x1_def14a.htm",
-    "downloaded_at": "2026-09-05T12:02:25.476464"
+    "downloaded_at": "2026-09-05T12:02:25.476464",
+    "period_of_report": "2024-11-05"
   },
   {
     "document_id": "DOC-KLAC-10-K-2026",
@@ -456,7 +472,8 @@
     "accession_number": "0001193125-25-213294",
     "source_url": "https://www.sec.gov/Archives/edgar/data/319201/000119312525213294/d913108ddef14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\319201\\000119312525213294\\d913108ddef14a.htm",
-    "downloaded_at": "2026-09-05T12:02:26.184019"
+    "downloaded_at": "2026-09-05T12:02:26.184019",
+    "period_of_report": "2025-11-05"
   },
   {
     "document_id": "DOC-KLAC-10-K-2025",
@@ -483,7 +500,8 @@
     "accession_number": "0001193125-24-224794",
     "source_url": "https://www.sec.gov/Archives/edgar/data/319201/000119312524224794/d849367ddef14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\319201\\000119312524224794\\d849367ddef14a.htm",
-    "downloaded_at": "2026-09-05T12:02:26.528124"
+    "downloaded_at": "2026-09-05T12:02:26.528124",
+    "period_of_report": "2024-11-06"
   },
   {
     "document_id": "DOC-AMAT-DEF14A-2026",
@@ -496,7 +514,8 @@
     "accession_number": "0001193125-26-027307",
     "source_url": "https://www.sec.gov/Archives/edgar/data/6951/000119312526027307/d71992ddef14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\6951\\000119312526027307\\d71992ddef14a.htm",
-    "downloaded_at": "2026-09-29T12:24:00.683818"
+    "downloaded_at": "2026-09-29T12:24:00.683818",
+    "period_of_report": "2026-03-12"
   },
   {
     "document_id": "DOC-AMAT-10-K-2025",
@@ -523,7 +542,8 @@
     "accession_number": "0001193125-25-010409",
     "source_url": "https://www.sec.gov/Archives/edgar/data/6951/000119312525010409/d885312ddef14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\6951\\000119312525010409\\d885312ddef14a.htm",
-    "downloaded_at": "2026-09-29T12:24:01.222569"
+    "downloaded_at": "2026-09-29T12:24:01.222569",
+    "period_of_report": "2025-03-06"
   },
   {
     "document_id": "DOC-AMAT-10-K-2024",
@@ -550,7 +570,8 @@
     "accession_number": "0000707549-26-000047",
     "source_url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000047/lrcx-20260924.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\707549\\000070754926000047\\lrcx-20260924.htm",
-    "downloaded_at": "2026-09-29T12:24:02.154367"
+    "downloaded_at": "2026-09-29T12:24:02.154367",
+    "period_of_report": "2026-11-03"
   },
   {
     "document_id": "DOC-KLAC-DEF14A-2026",
@@ -563,6 +584,511 @@
     "accession_number": "0001193125-26-397898",
     "source_url": "https://www.sec.gov/Archives/edgar/data/319201/000119312526397898/d83268ddef14a.htm",
     "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\319201\\000119312526397898\\d83268ddef14a.htm",
-    "downloaded_at": "2026-09-29T12:24:02.793973"
+    "downloaded_at": "2026-09-29T12:24:02.793973",
+    "period_of_report": "2026-11-04"
+  },
+  {
+    "document_id": "DOC-ADI-DEF14A-2026",
+    "company": "Analog Devices",
+    "ticker": "ADI",
+    "cik": "6281",
+    "filing_type": "DEF-14A",
+    "filing_date": "2026-01-23",
+    "fiscal_year": "2026",
+    "accession_number": "0000006281-26-000010",
+    "period_of_report": "2026-03-11",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/6281/000000628126000010/adi-20260122.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\6281\\000000628126000010\\adi-20260122.htm",
+    "downloaded_at": "2026-10-07T23:43:51.192943"
+  },
+  {
+    "document_id": "DOC-ADI-10-K-2025",
+    "company": "Analog Devices",
+    "ticker": "ADI",
+    "cik": "6281",
+    "filing_type": "10-K",
+    "filing_date": "2025-11-25",
+    "fiscal_year": "2025",
+    "accession_number": "0000006281-25-000153",
+    "period_of_report": "2025-11-01",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/6281/000000628125000153/adi-20251101.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\6281\\000000628125000153\\adi-20251101.htm",
+    "downloaded_at": "2026-10-07T23:43:51.396632"
+  },
+  {
+    "document_id": "DOC-ADI-DEF14A-2025",
+    "company": "Analog Devices",
+    "ticker": "ADI",
+    "cik": "6281",
+    "filing_type": "DEF-14A",
+    "filing_date": "2025-01-27",
+    "fiscal_year": "2025",
+    "accession_number": "0000006281-25-000016",
+    "period_of_report": "2025-03-12",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/6281/000000628125000016/adi-20250123.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\6281\\000000628125000016\\adi-20250123.htm",
+    "downloaded_at": "2026-10-07T23:43:51.857802"
+  },
+  {
+    "document_id": "DOC-MCHP-DEF14A-2026",
+    "company": "Microchip Technology",
+    "ticker": "MCHP",
+    "cik": "827054",
+    "filing_type": "DEF-14A",
+    "filing_date": "2026-07-06",
+    "fiscal_year": "2026",
+    "accession_number": "0000827054-26-000026",
+    "period_of_report": "2026-08-18",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/827054/000082705426000026/mchp-20260701.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\827054\\000082705426000026\\mchp-20260701.htm",
+    "downloaded_at": "2026-10-07T23:43:52.722060"
+  },
+  {
+    "document_id": "DOC-MCHP-10-K-2026",
+    "company": "Microchip Technology",
+    "ticker": "MCHP",
+    "cik": "827054",
+    "filing_type": "10-K",
+    "filing_date": "2026-05-21",
+    "fiscal_year": "2026",
+    "accession_number": "0000827054-26-000016",
+    "period_of_report": "2026-03-31",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/827054/000082705426000016/mchp-20260331.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\827054\\000082705426000016\\mchp-20260331.htm",
+    "downloaded_at": "2026-10-07T23:43:52.929680"
+  },
+  {
+    "document_id": "DOC-MCHP-DEF14A-2025",
+    "company": "Microchip Technology",
+    "ticker": "MCHP",
+    "cik": "827054",
+    "filing_type": "DEF-14A",
+    "filing_date": "2025-07-07",
+    "fiscal_year": "2025",
+    "accession_number": "0000827054-25-000099",
+    "period_of_report": "2025-08-19",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/827054/000082705425000099/mchp-20250702.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\827054\\000082705425000099\\mchp-20250702.htm",
+    "downloaded_at": "2026-10-07T23:43:53.362734"
+  },
+  {
+    "document_id": "DOC-ON-DEF14A-2026",
+    "company": "ON Semiconductor",
+    "ticker": "ON",
+    "cik": "1097864",
+    "filing_type": "DEF-14A",
+    "filing_date": "2026-04-02",
+    "fiscal_year": "2026",
+    "accession_number": "0001097864-26-000010",
+    "period_of_report": "2026-05-14",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1097864/000109786426000010/on-20260401.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1097864\\000109786426000010\\on-20260401.htm",
+    "downloaded_at": "2026-10-07T23:43:53.952475"
+  },
+  {
+    "document_id": "DOC-ON-10-K-2026",
+    "company": "ON Semiconductor",
+    "ticker": "ON",
+    "cik": "1097864",
+    "filing_type": "10-K",
+    "filing_date": "2026-02-09",
+    "fiscal_year": "2026",
+    "accession_number": "0001097864-26-000006",
+    "period_of_report": "2025-12-31",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1097864/000109786426000006/on-20251231.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1097864\\000109786426000006\\on-20251231.htm",
+    "downloaded_at": "2026-10-07T23:43:54.146414"
+  },
+  {
+    "document_id": "DOC-ON-DEF14A-2025",
+    "company": "ON Semiconductor",
+    "ticker": "ON",
+    "cik": "1097864",
+    "filing_type": "DEF-14A",
+    "filing_date": "2025-04-03",
+    "fiscal_year": "2025",
+    "accession_number": "0001097864-25-000008",
+    "period_of_report": "2025-05-15",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1097864/000109786425000008/on-20250403.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1097864\\000109786425000008\\on-20250403.htm",
+    "downloaded_at": "2026-10-07T23:43:54.328964"
+  },
+  {
+    "document_id": "DOC-MRVL-DEF14A-2026",
+    "company": "Marvell Technology",
+    "ticker": "MRVL",
+    "cik": "1835632",
+    "filing_type": "DEF-14A",
+    "filing_date": "2026-05-13",
+    "fiscal_year": "2026",
+    "accession_number": "0001104659-26-060253",
+    "period_of_report": "2026-06-25",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926060253/tm261486-1_def14a.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1835632\\000110465926060253\\tm261486-1_def14a.htm",
+    "downloaded_at": "2026-10-07T23:43:55.566674"
+  },
+  {
+    "document_id": "DOC-MRVL-10-K-2026",
+    "company": "Marvell Technology",
+    "ticker": "MRVL",
+    "cik": "1835632",
+    "filing_type": "10-K",
+    "filing_date": "2026-03-11",
+    "fiscal_year": "2026",
+    "accession_number": "0001835632-26-000011",
+    "period_of_report": "2026-01-31",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1835632\\000183563226000011\\mrvl-20260131.htm",
+    "downloaded_at": "2026-10-07T23:43:55.766859"
+  },
+  {
+    "document_id": "DOC-MRVL-DEF14A-2025",
+    "company": "Marvell Technology",
+    "ticker": "MRVL",
+    "cik": "1835632",
+    "filing_type": "DEF-14A",
+    "filing_date": "2025-05-01",
+    "fiscal_year": "2025",
+    "accession_number": "0001104659-25-043088",
+    "period_of_report": "2025-06-13",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465925043088/tm252448-4_def14a.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1835632\\000110465925043088\\tm252448-4_def14a.htm",
+    "downloaded_at": "2026-10-07T23:43:56.247850"
+  },
+  {
+    "document_id": "DOC-MPWR-DEF14A-2026",
+    "company": "Monolithic Power Systems",
+    "ticker": "MPWR",
+    "cik": "1280452",
+    "filing_type": "DEF-14A",
+    "filing_date": "2026-04-30",
+    "fiscal_year": "2026",
+    "accession_number": "0001437749-26-014084",
+    "period_of_report": "2026-06-11",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1280452/000143774926014084/mpwr20260403_def14a.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1280452\\000143774926014084\\mpwr20260403_def14a.htm",
+    "downloaded_at": "2026-10-07T23:43:57.145909"
+  },
+  {
+    "document_id": "DOC-MPWR-10-K-2026",
+    "company": "Monolithic Power Systems",
+    "ticker": "MPWR",
+    "cik": "1280452",
+    "filing_type": "10-K",
+    "filing_date": "2026-02-27",
+    "fiscal_year": "2026",
+    "accession_number": "0001437749-26-006113",
+    "period_of_report": "2025-12-31",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1280452/000143774926006113/mpwr20251231_10k.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1280452\\000143774926006113\\mpwr20251231_10k.htm",
+    "downloaded_at": "2026-10-07T23:43:57.350207"
+  },
+  {
+    "document_id": "DOC-MPWR-DEF14A-2025",
+    "company": "Monolithic Power Systems",
+    "ticker": "MPWR",
+    "cik": "1280452",
+    "filing_type": "DEF-14A",
+    "filing_date": "2025-04-30",
+    "fiscal_year": "2025",
+    "accession_number": "0001437749-25-013745",
+    "period_of_report": "2025-06-12",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1280452/000143774925013745/mpwr20250418_def14a.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1280452\\000143774925013745\\mpwr20250418_def14a.htm",
+    "downloaded_at": "2026-10-07T23:43:57.786931"
+  },
+  {
+    "document_id": "DOC-TER-DEF14A-2026",
+    "company": "Teradyne",
+    "ticker": "TER",
+    "cik": "97210",
+    "filing_type": "DEF-14A",
+    "filing_date": "2026-03-27",
+    "fiscal_year": "2026",
+    "accession_number": "0001193125-26-127504",
+    "period_of_report": "2026-03-25",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/97210/000119312526127504/ter-20260325.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\97210\\000119312526127504\\ter-20260325.htm",
+    "downloaded_at": "2026-10-07T23:43:58.697193"
+  },
+  {
+    "document_id": "DOC-TER-10-K-2026",
+    "company": "Teradyne",
+    "ticker": "TER",
+    "cik": "97210",
+    "filing_type": "10-K",
+    "filing_date": "2026-02-19",
+    "fiscal_year": "2026",
+    "accession_number": "0001193125-26-059002",
+    "period_of_report": "2025-12-31",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/97210/000119312526059002/ter-20251231.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\97210\\000119312526059002\\ter-20251231.htm",
+    "downloaded_at": "2026-10-07T23:43:58.935708"
+  },
+  {
+    "document_id": "DOC-TER-DEF14A-2025",
+    "company": "Teradyne",
+    "ticker": "TER",
+    "cik": "97210",
+    "filing_type": "DEF-14A",
+    "filing_date": "2025-03-28",
+    "fiscal_year": "2025",
+    "accession_number": "0000950170-25-046345",
+    "period_of_report": "2025-03-27",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/97210/000095017025046345/ter-20250326.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\97210\\000095017025046345\\ter-20250326.htm",
+    "downloaded_at": "2026-10-07T23:43:59.413540"
+  },
+  {
+    "document_id": "DOC-ENTG-DEF14A-2026",
+    "company": "Entegris",
+    "ticker": "ENTG",
+    "cik": "1101302",
+    "filing_type": "DEF-14A",
+    "filing_date": "2026-03-23",
+    "fiscal_year": "2026",
+    "accession_number": "0001101302-26-000054",
+    "period_of_report": "2026-03-23",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1101302/000110130226000054/entg-20260323.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1101302\\000110130226000054\\entg-20260323.htm",
+    "downloaded_at": "2026-10-07T23:44:00.400609"
+  },
+  {
+    "document_id": "DOC-ENTG-10-K-2026",
+    "company": "Entegris",
+    "ticker": "ENTG",
+    "cik": "1101302",
+    "filing_type": "10-K",
+    "filing_date": "2026-02-11",
+    "fiscal_year": "2026",
+    "accession_number": "0001101302-26-000012",
+    "period_of_report": "2025-12-31",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1101302/000110130226000012/entg-20251231.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1101302\\000110130226000012\\entg-20251231.htm",
+    "downloaded_at": "2026-10-07T23:44:00.594582"
+  },
+  {
+    "document_id": "DOC-ENTG-DEF14A-2025",
+    "company": "Entegris",
+    "ticker": "ENTG",
+    "cik": "1101302",
+    "filing_type": "DEF-14A",
+    "filing_date": "2025-03-17",
+    "fiscal_year": "2025",
+    "accession_number": "0001101302-25-000037",
+    "period_of_report": "2025-03-14",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1101302/000110130225000037/entg-20250314.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1101302\\000110130225000037\\entg-20250314.htm",
+    "downloaded_at": "2026-10-07T23:44:01.026620"
+  },
+  {
+    "document_id": "DOC-MKSI-DEF14A-2026",
+    "company": "MKS Inc.",
+    "ticker": "MKSI",
+    "cik": "1049502",
+    "filing_type": "DEF-14A",
+    "filing_date": "2026-03-31",
+    "fiscal_year": "2026",
+    "accession_number": "0001193125-26-133378",
+    "period_of_report": "2026-05-11",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1049502/000119312526133378/mksi-20260331.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1049502\\000119312526133378\\mksi-20260331.htm",
+    "downloaded_at": "2026-10-07T23:44:02.387866"
+  },
+  {
+    "document_id": "DOC-MKSI-10-K-2026",
+    "company": "MKS Inc.",
+    "ticker": "MKSI",
+    "cik": "1049502",
+    "filing_type": "10-K",
+    "filing_date": "2026-02-24",
+    "fiscal_year": "2026",
+    "accession_number": "0001193125-26-066820",
+    "period_of_report": "2025-12-31",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1049502/000119312526066820/mksi-20251231.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1049502\\000119312526066820\\mksi-20251231.htm",
+    "downloaded_at": "2026-10-07T23:44:02.621791"
+  },
+  {
+    "document_id": "DOC-MKSI-DEF14A-2025",
+    "company": "MKS Inc.",
+    "ticker": "MKSI",
+    "cik": "1049502",
+    "filing_type": "DEF-14A",
+    "filing_date": "2025-04-01",
+    "fiscal_year": "2025",
+    "accession_number": "0001193125-25-069811",
+    "period_of_report": "2025-05-12",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1049502/000119312525069811/d884344ddef14a.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1049502\\000119312525069811\\d884344ddef14a.htm",
+    "downloaded_at": "2026-10-07T23:44:03.085304"
+  },
+  {
+    "document_id": "DOC-SNPS-DEF14A-2026",
+    "company": "Synopsys",
+    "ticker": "SNPS",
+    "cik": "883241",
+    "filing_type": "DEF-14A",
+    "filing_date": "2026-02-19",
+    "fiscal_year": "2026",
+    "accession_number": "0000883241-26-000007",
+    "period_of_report": "2026-04-16",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000007/snps-20260219.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\883241\\000088324126000007\\snps-20260219.htm",
+    "downloaded_at": "2026-10-07T23:44:03.957006"
+  },
+  {
+    "document_id": "DOC-SNPS-10-K-2025",
+    "company": "Synopsys",
+    "ticker": "SNPS",
+    "cik": "883241",
+    "filing_type": "10-K",
+    "filing_date": "2025-12-22",
+    "fiscal_year": "2025",
+    "accession_number": "0000883241-25-000028",
+    "period_of_report": "2025-10-31",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\883241\\000088324125000028\\snps-20251031.htm",
+    "downloaded_at": "2026-10-07T23:44:04.151867"
+  },
+  {
+    "document_id": "DOC-SNPS-DEF14A-2025",
+    "company": "Synopsys",
+    "ticker": "SNPS",
+    "cik": "883241",
+    "filing_type": "DEF-14A",
+    "filing_date": "2025-02-14",
+    "fiscal_year": "2025",
+    "accession_number": "0000883241-25-000008",
+    "period_of_report": "2025-04-10",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000008/snps-20250214.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\883241\\000088324125000008\\snps-20250214.htm",
+    "downloaded_at": "2026-10-07T23:44:04.610301"
+  },
+  {
+    "document_id": "DOC-CDNS-DEF14A-2026",
+    "company": "Cadence Design Systems",
+    "ticker": "CDNS",
+    "cik": "813672",
+    "filing_type": "DEF-14A",
+    "filing_date": "2026-03-25",
+    "fiscal_year": "2026",
+    "accession_number": "0001193125-26-124264",
+    "period_of_report": "2026-05-07",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/813672/000119312526124264/d932644ddef14a.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\813672\\000119312526124264\\d932644ddef14a.htm",
+    "downloaded_at": "2026-10-07T23:44:05.487869"
+  },
+  {
+    "document_id": "DOC-CDNS-10-K-2026",
+    "company": "Cadence Design Systems",
+    "ticker": "CDNS",
+    "cik": "813672",
+    "filing_type": "10-K",
+    "filing_date": "2026-02-19",
+    "fiscal_year": "2026",
+    "accession_number": "0000813672-26-000016",
+    "period_of_report": "2025-12-31",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000016/cdns-20251231.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\813672\\000081367226000016\\cdns-20251231.htm",
+    "downloaded_at": "2026-10-07T23:44:05.686760"
+  },
+  {
+    "document_id": "DOC-CDNS-DEF14A-2025",
+    "company": "Cadence Design Systems",
+    "ticker": "CDNS",
+    "cik": "813672",
+    "filing_type": "DEF-14A",
+    "filing_date": "2025-03-25",
+    "fiscal_year": "2025",
+    "accession_number": "0001193125-25-062605",
+    "period_of_report": "2025-05-21",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/813672/000119312525062605/d877390ddef14a.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\813672\\000119312525062605\\d877390ddef14a.htm",
+    "downloaded_at": "2026-10-07T23:44:06.123437"
+  },
+  {
+    "document_id": "DOC-SWKS-DEF14A-2026",
+    "company": "Skyworks Solutions",
+    "ticker": "SWKS",
+    "cik": "4127",
+    "filing_type": "DEF-14A",
+    "filing_date": "2026-04-03",
+    "fiscal_year": "2026",
+    "accession_number": "0001104659-26-039476",
+    "period_of_report": "2026-05-13",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/4127/000110465926039476/tm261577-5_def14a.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\4127\\000110465926039476\\tm261577-5_def14a.htm",
+    "downloaded_at": "2026-10-07T23:44:07.010434"
+  },
+  {
+    "document_id": "DOC-SWKS-10-K-2025",
+    "company": "Skyworks Solutions",
+    "ticker": "SWKS",
+    "cik": "4127",
+    "filing_type": "10-K",
+    "filing_date": "2025-11-07",
+    "fiscal_year": "2025",
+    "accession_number": "0000004127-25-000085",
+    "period_of_report": "2025-10-03",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/4127/000000412725000085/swks-20251003.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\4127\\000000412725000085\\swks-20251003.htm",
+    "downloaded_at": "2026-10-07T23:44:07.195652"
+  },
+  {
+    "document_id": "DOC-SWKS-DEF14A-2025",
+    "company": "Skyworks Solutions",
+    "ticker": "SWKS",
+    "cik": "4127",
+    "filing_type": "DEF-14A",
+    "filing_date": "2025-03-28",
+    "fiscal_year": "2025",
+    "accession_number": "0001104659-25-029381",
+    "period_of_report": "2025-05-14",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/4127/000110465925029381/tm252990-4_def14a.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\4127\\000110465925029381\\tm252990-4_def14a.htm",
+    "downloaded_at": "2026-10-07T23:44:07.660539"
+  },
+  {
+    "document_id": "DOC-QRVO-DEF14A-2026",
+    "company": "Qorvo",
+    "ticker": "QRVO",
+    "cik": "1604778",
+    "filing_type": "DEF-14A",
+    "filing_date": "2026-06-26",
+    "fiscal_year": "2026",
+    "accession_number": "0001193125-26-285512",
+    "period_of_report": "2026-08-11",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1604778/000119312526285512/d22973ddef14a.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1604778\\000119312526285512\\d22973ddef14a.htm",
+    "downloaded_at": "2026-10-07T23:44:08.227750"
+  },
+  {
+    "document_id": "DOC-QRVO-10-K-2026",
+    "company": "Qorvo",
+    "ticker": "QRVO",
+    "cik": "1604778",
+    "filing_type": "10-K",
+    "filing_date": "2026-05-08",
+    "fiscal_year": "2026",
+    "accession_number": "0001628280-26-032873",
+    "period_of_report": "2026-03-28",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1604778/000162828026032873/rfmd-20260328.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1604778\\000162828026032873\\rfmd-20260328.htm",
+    "downloaded_at": "2026-10-07T23:44:08.411876"
+  },
+  {
+    "document_id": "DOC-QRVO-DEF14A-2025",
+    "company": "Qorvo",
+    "ticker": "QRVO",
+    "cik": "1604778",
+    "filing_type": "DEF-14A",
+    "filing_date": "2025-06-26",
+    "fiscal_year": "2025",
+    "accession_number": "0001193125-25-148924",
+    "period_of_report": "2025-08-13",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1604778/000119312525148924/d799121ddef14a.htm",
+    "local_path": "D:\\B-Tech\\Major Project\\GRACE\\multimodal-agentic-graphrag\\data\\raw\\1604778\\000119312525148924\\d799121ddef14a.htm",
+    "downloaded_at": "2026-10-07T23:44:08.599554"
   }
 ]

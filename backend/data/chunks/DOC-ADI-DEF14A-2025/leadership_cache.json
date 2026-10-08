@@ -1,0 +1,387 @@
+{
+ "CH-6a79365b": [
+  {
+   "name": "Mr. Roche",
+   "roles": [
+    "ceo",
+    "chair"
+   ],
+   "title": "CEO and Chair"
+  }
+ ],
+ "CH-29322e13": [],
+ "CH-43328eb4": [
+  {
+   "name": "André Andonian",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Edward H. Frank",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Laurie H. Glimcher",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Karen M. Golz",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Peter B. Henry",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Mercedes Johnson",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Ray Stata",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Andrea F. Wainer",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Susie Wee",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-fb1b0ec2": [
+  {
+   "name": "Vincent Roche",
+   "roles": [
+    "chair"
+   ],
+   "title": "Chief Executive Officer and Chair of the Board of Directors"
+  },
+  {
+   "name": "Stephen M. Jennings",
+   "roles": [
+    "director"
+   ],
+   "title": "Lead Independent Director"
+  }
+ ],
+ "CH-a273c0d6": [
+  {
+   "name": "JANENE ASGEIRSSON",
+   "roles": [
+    "director"
+   ],
+   "title": "Chief Legal Officer and Secretary"
+  }
+ ],
+ "CH-88332c0e": [
+  {
+   "name": "Vincent Roche",
+   "roles": [
+    "ceo"
+   ],
+   "title": "Chief Executive Officer and Chair of the Board of Directors"
+  },
+  {
+   "name": "Stephen M. Jennings",
+   "roles": [
+    "director"
+   ],
+   "title": "Lead Independent Director"
+  },
+  {
+   "name": "André Andonian",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Edward H. Frank",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Laurie H. Glimcher",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Karen M. Golz",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Peter B. Henry",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Mercedes Johnson",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Ray Stata",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Andrea F. Wainer",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  },
+  {
+   "name": "Susie Wee",
+   "roles": [
+    "director"
+   ],
+   "title": "Director"
+  }
+ ],
+ "CH-cfc70196": [
+  {
+   "name": "VINCENT ROCHE",
+   "roles": [
+    "chair"
+   ],
+   "title": "Chief Executive Officer and Chair of the Board of Directors"
+  },
+  {
+   "name": "STEPHEN M. JENNINGS",
+   "roles": [
+    "director"
+   ],
+   "title": "Lead Independent Director"
+  },
+  {
+   "name": "ANDRÉ ANDONIAN",
+   "roles": [
+    "director"
+   ],
+   "title": "Chief Executive Officer of Andonian Advisory Pte. Ltd., Chair of Asia Pacific and Strategic Advisor at Flagship Pioneering, and Senior Advisor – Senior Partner Emeritus at McKinsey & Company"
+  },
+  {
+   "name": "EDWARD H. FRANK, Ph.D.",
+   "roles": [
+    "director"
+   ],
+   "title": "Executive Chair of Gradient Technologies"
+  },
+  {
+   "name": "LAURIE H. GLIMCHER, M.D.",
+   "roles": [
+    "director"
+   ],
+   "title": "Professor of Medicine at Harvard Medical School and President Emerita of Dana-Farber Cancer Institute"
+  },
+  {
+   "name": "KAREN M. GOLZ",
+   "roles": [
+    "director"
+   ],
+   "title": "Former Global Vice Chair of Ernst & Young LLP"
+  },
+  {
+   "name": "PETER B. HENRY, Ph.D.",
+   "roles": [
+    "director"
+   ],
+   "title": "Class of 1984 Senior Fellow at Stanford University's Hoover Institution and Senior Fellow at Stanford's Freeman Spogli Institute for International Studies"
+  },
+  {
+   "name": "MERCEDES JOHNSON",
+   "roles": [
+    "director"
+   ],
+   "title": "Former Chief Financial Officer of Avago Technologies (now Broadcom)"
+  },
+  {
+   "name": "RAY STATA",
+   "roles": [
+    "director"
+   ],
+   "title": "Co-Founder and Former Chair of the Board of Directors of Analog Devices, Inc."
+  },
+  {
+   "name": "ANDREA F. WAINER",
+   "roles": [
+    "director"
+   ],
+   "title": "Executive Vice President, Rapid and Molecular Diagnostics, Abbott Laboratories"
+  },
+  {
+   "name": "SUSIE WEE, Ph.D.",
+   "roles": [
+    "director"
+   ],
+   "title": "Co-Founder and Chief Executive Officer of DevAI"
+  }
+ ],
+ "CH-915d4e5a": [
+  {
+   "name": "Ray Stata",
+   "roles": [
+    "co-founder",
+    "former_ceo",
+    "former_chair",
+    "chair"
+   ],
+   "title": "co-foun der"
+  }
+ ],
+ "CH-d65f37e2": [
+  {
+   "name": "Mr. Roche",
+   "roles": [
+    "ceo"
+   ],
+   "title": "CEO"
+  },
+  {
+   "name": "Mr. Stata",
+   "roles": [
+    "chair"
+   ],
+   "title": "former Chair"
+  }
+ ],
+ "CH-bec79c12": [],
+ "CH-c83d1f8f": [
+  {
+   "name": "Edward H. Frank",
+   "roles": [
+    "chair"
+   ],
+   "title": ""
+  },
+  {
+   "name": "James A. Champy",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Andrea F. Wainer",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  },
+  {
+   "name": "Susie Wee",
+   "roles": [
+    "director"
+   ],
+   "title": ""
+  }
+ ],
+ "CH-b93d911a": [],
+ "CH-e85ffde4": [],
+ "CH-a421f40d": [],
+ "CH-e01b9c75": [
+  {
+   "name": "Stephen M. Jennings",
+   "roles": [
+    "chair"
+   ],
+   "title": "Chair of the Board of Directors"
+  },
+  {
+   "name": "Mr. Roche",
+   "roles": [
+    "director"
+   ],
+   "title": "employee director"
+  }
+ ],
+ "CH-af4eb6ed": [],
+ "CH-224b601b": [
+  {
+   "name": "Stephen M. Jennings",
+   "roles": [
+    "director"
+   ],
+   "title": "Lead Independent Director"
+  }
+ ],
+ "CH-59766941": [
+  {
+   "name": "Vincent Roche",
+   "roles": [
+    "ceo",
+    "chair"
+   ],
+   "title": "Chief Executive Officer and Chair of the Board of Directors"
+  },
+  {
+   "name": "Richard C. Puccio, Jr.",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President and Chief Financial Officer"
+  },
+  {
+   "name": "Gregory Bryant",
+   "roles": [
+    "executive"
+   ],
+   "title": "Former Executive Vice President and President of Business Units"
+  },
+  {
+   "name": "Vivek Jain",
+   "roles": [
+    "executive"
+   ],
+   "title": "Executive Vice President of Global Operations and Technology"
+  },
+  {
+   "name": "Anelise Sacks",
+   "roles": [
+    "executive"
+   ],
+   "title": "Former Executive Vice President and Chief Customer Officer"
+  }
+ ]
+}

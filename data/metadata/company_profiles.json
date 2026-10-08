@@ -1,4 +1,9 @@
 {
+ "ADI": {
+  "name": "Analog Devices",
+  "document_id": "DOC-ADI-10-K-2025",
+  "profile": "Analog Devices develops high-performance precision analog, mixed-signal, power management, radio frequency, and edge processing ICs alongside data converters and sensors to enable intelligent systems. These technologies serve diverse industries including industrial, automotive, communications, consumer, and healthcare sectors by addressing challenges related to sensing, processing, and connectivity."
+ },
  "AMAT": {
   "name": "Applied Materials",
   "document_id": "DOC-AMAT-10-K-2025",
@@ -13,6 +18,16 @@
   "name": "Broadcom Inc.",
   "document_id": "DOC-AVGO-10-K-2025",
   "profile": "Broadcom Inc. offers mission-critical fiber channel storage area networking products and related software, as well as a broad range of semiconductor and infrastructure software solutions, serving leading business and government customers through a comprehensive suite of innovative technology products."
+ },
+ "CDNS": {
+  "name": "Cadence Design Systems",
+  "document_id": "DOC-CDNS-10-K-2026",
+  "profile": "Cadence Design Systems provides semiconductor design tools, cloud-based solutions, and acquired IP portfolios (including protocol, memory interface, SerDes, and embedded security) that enable customers to design digital, analog, RF, mixed-signal, and system-level chips while optimizing productivity, cost, power, and performance. These offerings support a diverse range of vertical sectors including consumer electronics, hyperscale computing, 5G communications, mobile, automotive, aerospace and defense, industrial applications, and life science."
+ },
+ "ENTG": {
+  "name": "Entegris",
+  "document_id": "DOC-ENTG-10-K-2026",
+  "profile": "Entegris provides electronic materials and purity solutions—including chemical vapor deposition materials, CMP slurries, specialty gases, filtration systems, and contamination-control technologies—that enable semiconductor manufacturers to improve device performance, accelerate time to yield, and lower total cost of ownership. Its primary market is the semiconductor industry, where its integrated capabilities support customers' technology roadmaps, while it also selectively develops product extensions for adjacent industries requiring materials integrity management and high-purity fluids."
  },
  "INTC": {
   "name": "Intel Corporation",
@@ -29,6 +44,26 @@
   "document_id": "DOC-LRCX-10-K-2026",
   "profile": "Lam Research is a global supplier of innovative wafer fabrication equipment and services to the semiconductor industry, serving primary markets including memory, foundry, and logic/integrated device manufacturing. Its products and services enable the production of smaller and better-performing devices used in various electronic products."
  },
+ "MCHP": {
+  "name": "Microchip Technology",
+  "document_id": "DOC-MCHP-10-K-2026",
+  "profile": "Microchip Technology develops, manufactures, and sells smart, connected, and secure embedded control solutions including microcontrollers, microprocessors, analog chips, FPGAs, data center networking products, and memory. These Total System Solutions serve a wide range of end markets such as automotive, aerospace and defense, communications, consumer appliances, data centers, computing, industrial applications, E-mobility, AI/ML, edge computing, and IoT."
+ },
+ "MKSI": {
+  "name": "MKS Inc.",
+  "document_id": "DOC-MKSI-10-K-2026",
+  "profile": "MKS Inc. provides foundational technology solutions such as lasers, photonics, optics, precision motion control, vibration control, and specialty chemicals for semiconductor manufacturing, electronics, packaging, and specialty industrial applications. Its instruments and subsystems are critical to major processing steps like deposition, etching, cleaning, lithography, metrology, and inspection, serving the global semiconductor capital equipment market while addressing challenges in advanced device manufacturing and specialized industries."
+ },
+ "MPWR": {
+  "name": "Monolithic Power Systems",
+  "document_id": "DOC-MPWR-10-K-2026",
+  "profile": "Monolithic Power Systems provides high-performance, semiconductor-based power electronics solutions designed to reduce energy and material consumption. These products serve global markets with a mission to improve quality of life and create a sustainable future."
+ },
+ "MRVL": {
+  "name": "Marvell Technology",
+  "document_id": "DOC-MRVL-10-K-2026",
+  "profile": "Marvell Technology develops custom semiconductor solutions and a comprehensive portfolio of high-speed interconnect chips—including ASICs, PCIe and CXL switches, PAM, coherent DSPs, silicon photonics, and co-packaged optics—tailored for next-generation artificial intelligence, data center, compute, networking, carrier, storage, aerospace, and defense applications."
+ },
  "MU": {
   "name": "Micron Technology",
   "document_id": "DOC-MU-10-K-2025",
@@ -39,10 +74,35 @@
   "document_id": "DOC-NVDA-10-K-2026",
   "profile": "NVIDIA Corporation develops and sells platforms for scientific computing, AI, data science, autonomous vehicles, robotics, and digital twins, as well as GPUs for gaming and enterprise workstations. These platforms serve the Data Center, Gaming, Professional Visualization, and Automotive markets, providing accelerated computing solutions for a variety of applications."
  },
+ "ON": {
+  "name": "ON Semiconductor",
+  "document_id": "DOC-ON-10-K-2026",
+  "profile": "ON Semiconductor develops intelligent power and sensing technologies designed to manage AI data center energy demands, electrify the automotive industry with efficient charging and vehicle power systems, and optimize solar and industrial applications. These innovations serve large multinational companies and regional original equipment manufacturers (OEMs) operating in these specific markets."
+ },
  "QCOM": {
   "name": "Qualcomm Incorporated",
   "document_id": "DOC-QCOM-10-K-2025",
   "profile": "Qualcomm Incorporated primarily develops and supplies integrated circuit platforms and system software for mobile devices, automotive systems, and IoT devices through its QCT segment, while also licensing its intellectual property portfolio through QTL to support the manufacture and sale of wireless products. The company serves the mobile, automotive, and IoT markets, as well as makes strategic investments through its QSI segment."
+ },
+ "QRVO": {
+  "name": "Qorvo",
+  "document_id": "DOC-QRVO-10-K-2026",
+  "profile": "Qorvo designs, develops, manufactures, and markets RF, analog mixed signal, power management, connectivity, and advanced cellular solutions across three operating segments: HPA, CSG, and ACG. These technologies serve leading OEMs and ODMs in wireless, wired, and power markets, including applications for consumer wearables, automotive systems (such as V2X and UWB), industrial appliances, and mobile devices like smartphones and laptops."
+ },
+ "SNPS": {
+  "name": "Synopsys",
+  "document_id": "DOC-SNPS-10-K-2025",
+  "profile": "Synopsys provides software, hardware, technical services, and a broad portfolio of silicon-proven semiconductor IP solutions—including logic libraries, embedded memories, and processors—to support the design, validation, and manufacturing of analog chips and electronic systems. These offerings serve global markets across industries such as high-tech, aerospace and defense, automotive, energy, healthcare, and consumer products by enabling faster, more efficient, and cost-conscious product development from concept to deployment."
+ },
+ "SWKS": {
+  "name": "Skyworks Solutions",
+  "document_id": "DOC-SWKS-10-K-2025",
+  "profile": "Skyworks Solutions provides next-generation analog systems design platforms, including TC-SAW and BAW filters, MIMO modules, timing devices, and digital power isolators that facilitate end-to-end 5G connectivity and IoT solutions. These technologies enable high-growth market segments such as electric and hybrid vehicles, industrial motor control, power supply, 5G wireless infrastructure, optical data communication, automotive, smart home, and data center applications."
+ },
+ "TER": {
+  "name": "Teradyne",
+  "document_id": "DOC-TER-10-K-2026",
+  "profile": "Teradyne provides automated test equipment, robotics solutions (including collaborative robotic arms and autonomous mobile robots), and high-performance test systems to support industries such as semiconductor manufacturing, consumer electronics, automotive, industrial applications, defense/aerospace, and data centers. Their offerings cover specific platforms like semiconductor test systems, product test systems for circuit boards and wireless devices, and specialized instrumentation for silicon photonics and defense."
  },
  "TXN": {
   "name": "Texas Instruments",

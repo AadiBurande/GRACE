@@ -46,8 +46,12 @@ async def main() -> None:
     chroma_client.connect()
     collection = chroma_client.get_or_create_collection()
     llm = get_llm_provider()
-    profiles = {}
+    # --tickers A B: build only these companies and keep the others' stored profiles (new filings)
+    only = {t.upper() for t in sys.argv[sys.argv.index("--tickers") + 1:]} if "--tickers" in sys.argv else set()
+    profiles = json.loads(OUT.read_text(encoding="utf-8")) if only and OUT.exists() else {}
     for ticker, rec in sorted(latest.items()):
+        if only and ticker not in only:
+            continue
         query = (f"{settings.embed_query_prefix}{rec['company']} business overview: what the company does, "
                  f"its products, platforms and the markets it serves")
         embedding = (await get_embedder().embed([query]))[0]
@@ -71,6 +75,7 @@ async def main() -> None:
         profiles[ticker] = {"name": rec["company"], "document_id": rec["document_id"], "profile": profile}
         print(f"{ticker}: {profile[:140]}…", flush=True)
 
+    profiles = dict(sorted(profiles.items()))
     OUT.write_text(json.dumps(profiles, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {OUT}")
 

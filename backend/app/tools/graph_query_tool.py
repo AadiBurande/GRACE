@@ -14,6 +14,7 @@ from typing import Any, Dict, List, Optional
 from app.graph.neo4j_client import neo4j_client
 from app.llm.provider import get_llm_provider
 from app.models.retrieval import SourceReference, ToolName, ToolResult
+from app.tools.company_status import filings_through
 from app.tools.leadership_query import companies_in, detect_intent, leadership_cypher
 from app.tools.schema_tool import fetch_live_schema, format_schema_for_prompt
 from app.utils.logging import get_logger
@@ -383,6 +384,9 @@ def _build_cypher_prompt(question: str, schema_text: str, context: str = "") -> 
 # person started or left ("served from 2025-01-31 to 2025-03-27" was judged wrong, rightly).
 # One field per row carries both: "reported_in_filings: from 2025-01-31 to 2025-03-27", followed by
 # "status: current" or "status: earlier" so a "then vs now" question needs no date arithmetic.
+# A company whose filings stop at a known event (company_status.py: Skyworks and Qorvo, merged
+# 2026-10-05) has no "latest filing" that stands for the present: its open facts read
+# "from 2025-03-28 through 2026-04-03", the date of its last filing in the corpus.
 VALIDITY_KEYS = ("valid_from", "valid_to")
 LATEST_FILING = "the latest filing"
 FILING_DATES_NOTE = (
@@ -393,6 +397,10 @@ FILING_DATES_NOTE = (
 def _filing_dates(record: Dict[str, Any]) -> List[str]:
     """The row's validity columns as evidence text: when filings reported the fact, and whether they still do."""
     start, end = record.get("valid_from"), record.get("valid_to")
+    through = filings_through(record.get("company")) if end is None else None
+    if through and "valid_from" in record and "valid_to" in record:
+        return [f"reported_in_filings: from {start} through {through}",
+                f"status: reported through {through} (the company's last filing in the corpus)"]
     if "valid_from" in record and "valid_to" in record:
         return [f"reported_in_filings: from {start} to {end if end is not None else LATEST_FILING}",
                 "status: current" if end is None else "status: earlier (no longer reported)"]

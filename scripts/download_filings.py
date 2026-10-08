@@ -6,7 +6,15 @@ Respects SEC rate limits (10 req/s max), uses proper User-Agent header,
 and writes full document metadata on every downloaded file.
 
 Usage:
-    poetry run python scripts/download_filings.py
+    poetry run python scripts/download_filings.py                       # the original ten companies
+    poetry run python scripts/download_filings.py --group phase5 --filed-through 2026-09-24
+    poetry run python scripts/download_filings.py --tickers ADI ON --dry-run
+    poetry run python scripts/download_filings.py --backfill-periods    # period_of_report for older records
+
+Selection rule for the Phase 5 companies (backend/eval/ANALYSIS.md): US-listed
+semiconductor, semiconductor-equipment or EDA companies that file both a 10-K
+and a DEF 14A; per company the latest 10-K, the latest DEF 14A and the previous
+year's DEF 14A, inside the filing-date window of the existing corpus.
 
 Output:
     data/raw/{CIK}/{accession_number}/{document.pdf or .htm}
@@ -67,6 +75,29 @@ SEMICONDUCTOR_COMPANIES = [
     {"name": "KLA Corporation",           "ticker": "KLAC", "cik": "319201"},
 ]
 
+# ── Phase 5 additions (CIKs verified on EDGAR, 2026-10-08) ───────────────────
+# Per company: the latest 10-K, the latest DEF 14A and the previous year's DEF 14A.
+PHASE5_FILINGS = {"10-K": 1, "DEF 14A": 2}
+PHASE5_COMPANIES = [
+    {"name": "Analog Devices",            "ticker": "ADI",  "cik": "6281"},
+    {"name": "Microchip Technology",      "ticker": "MCHP", "cik": "827054"},
+    {"name": "ON Semiconductor",          "ticker": "ON",   "cik": "1097864"},
+    {"name": "Marvell Technology",        "ticker": "MRVL", "cik": "1835632"},
+    {"name": "Monolithic Power Systems",  "ticker": "MPWR", "cik": "1280452"},
+    {"name": "Teradyne",                  "ticker": "TER",  "cik": "97210"},
+    {"name": "Entegris",                  "ticker": "ENTG", "cik": "1101302"},
+    {"name": "MKS Inc.",                  "ticker": "MKSI", "cik": "1049502"},
+    {"name": "Synopsys",                  "ticker": "SNPS", "cik": "883241"},
+    {"name": "Cadence Design Systems",    "ticker": "CDNS", "cik": "813672"},
+    # Skyworks and Qorvo merged on 2026-10-05 (Qorvo is now a Skyworks subsidiary):
+    # pre-merger filings only — see data/metadata/company_status.json
+    {"name": "Skyworks Solutions",        "ticker": "SWKS", "cik": "4127"},
+    {"name": "Qorvo",                     "ticker": "QRVO", "cik": "1604778"},
+]
+for _c in PHASE5_COMPANIES:
+    _c["filings"] = PHASE5_FILINGS
+GROUPS = {"original": SEMICONDUCTOR_COMPANIES, "phase5": PHASE5_COMPANIES}
+
 # ── Filing types to download ─────────────────────────────────────────────────
 FILING_TYPES = ["10-K", "DEF 14A"]
 
@@ -101,9 +132,15 @@ async def get_company_submissions(
 def extract_recent_filings(
     submissions: dict[str, Any],
     filing_types: list[str],
-    max_per_type: int = 2,
+    max_per_type: int | dict[str, int] = 2,
+    filed_through: str | None = None,
 ) -> list[dict[str, Any]]:
-    """Extract the most recent filings of each type from submission data."""
+    """Extract the most recent filings of each type from submission data.
+
+    max_per_type may give a number per form ({"10-K": 1, "DEF 14A": 2});
+    filed_through (ISO date) ignores anything filed later. Amendments (10-K/A)
+    are never matched.
+    """
     filings = []
     recent = submissions.get("filings", {}).get("recent", {})
 
@@ -111,6 +148,7 @@ def extract_recent_filings(
     dates = recent.get("filingDate", [])
     accessions = recent.get("accessionNumber", [])
     primary_docs = recent.get("primaryDocument", [])
+    report_dates = recent.get("reportDate", [])
 
     counts: dict[str, int] = {}
 
@@ -121,7 +159,10 @@ def extract_recent_filings(
             continue
 
         filing_type_key = normalized
-        if counts.get(filing_type_key, 0) >= max_per_type:
+        limit = max_per_type.get(filing_type_key, 0) if isinstance(max_per_type, dict) else max_per_type
+        if counts.get(filing_type_key, 0) >= limit:
+            continue
+        if filed_through and i < len(dates) and dates[i] > filed_through:
             continue
 
         accession = accessions[i].replace("-", "")
@@ -133,6 +174,8 @@ def extract_recent_filings(
             "accession_number": accessions[i],
             "accession_clean": accession,
             "primary_document": primary_docs[i] if i < len(primary_docs) else "",
+            # EDGAR's "period of report": the fiscal-period end for a 10-K, the meeting date for a DEF 14A
+            "report_date": report_dates[i] if i < len(report_dates) else "",
             "cik": cik,
         })
         counts[filing_type_key] = counts.get(filing_type_key, 0) + 1
@@ -198,20 +241,41 @@ def save_manifest(manifest: list[dict[str, Any]]) -> None:
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2, default=str))
 
 
-async def download_all() -> None:
-    """Download 10-K and DEF-14A filings for all target companies."""
+async def backfill_periods() -> None:
+    """Add EDGAR's period of report to manifest records that lack it (metadata only)."""
+    manifest = load_manifest()
+    todo = [m for m in manifest if not m.get("period_of_report")]
+    async with httpx.AsyncClient(timeout=httpx.Timeout(30.0)) as client:
+        for cik in sorted({m["cik"] for m in todo}):
+            await asyncio.sleep(SEC_RATE_LIMIT_DELAY)
+            recent = (await get_company_submissions(client, cik)).get("filings", {}).get("recent", {})
+            by_accession = dict(zip(recent.get("accessionNumber", []), recent.get("reportDate", [])))
+            for m in todo:
+                if m["cik"] == cik and by_accession.get(m["accession_number"]):
+                    m["period_of_report"] = by_accession[m["accession_number"]]
+                    print(f"   {m['document_id']}: period of report {m['period_of_report']}")
+    save_manifest(manifest)
+    missing = [m["document_id"] for m in manifest if not m.get("period_of_report")]
+    print(f"period_of_report present on {len(manifest) - len(missing)} of {len(manifest)} records; missing: {missing}")
+
+
+async def download_all(companies: list[dict[str, Any]] | None = None, filed_through: str | None = None,
+                       dry_run: bool = False) -> None:
+    """Download 10-K and DEF-14A filings for the given companies (default: the original ten)."""
     manifest = load_manifest()
     existing_accessions = {m["accession_number"] for m in manifest}
 
     async with httpx.AsyncClient(timeout=httpx.Timeout(30.0)) as client:
-        for company in tqdm(SEMICONDUCTOR_COMPANIES, desc="Companies"):
+        for company in tqdm(companies or SEMICONDUCTOR_COMPANIES, desc="Companies"):
             print(f"\n📋 {company['name']} (CIK: {company['cik']})")
 
             try:
                 # Rate limit
                 await asyncio.sleep(SEC_RATE_LIMIT_DELAY)
                 submissions = await get_company_submissions(client, company["cik"])
-                filings = extract_recent_filings(submissions, FILING_TYPES, max_per_type=2)
+                filings = extract_recent_filings(submissions, FILING_TYPES,
+                                                 max_per_type=company.get("filings", 2),
+                                                 filed_through=filed_through)
 
                 if not filings:
                     print(f"   ⚠ No filings found for {company['name']}")
@@ -223,6 +287,10 @@ async def download_all() -> None:
                         print(f"   ✓ Already have {filing['form']} {acc}")
                         continue
 
+                    if dry_run:
+                        print(f"   would download {filing['form']} filed {filing['filing_date']} "
+                              f"(period {filing['report_date']}) {acc} {filing['primary_document']}")
+                        continue
                     print(f"   → Downloading {filing['form']} ({filing['filing_date']})...")
 
                     # Determine destination
@@ -250,6 +318,7 @@ async def download_all() -> None:
                                 "filing_date": filing["filing_date"],
                                 "fiscal_year": filing["filing_date"][:4],
                                 "accession_number": acc,
+                                "period_of_report": filing["report_date"],
                                 "source_url": f"https://www.sec.gov/Archives/edgar/data/{company['cik']}/{filing['accession_clean']}/{primary}",
                                 "local_path": str(dest_file),
                                 "downloaded_at": datetime.utcnow().isoformat(),
@@ -294,10 +363,25 @@ if __name__ == "__main__":
     print("=" * 60)
     print("  EDGAR Filing Downloader — Semiconductor Sector")
     print("=" * 60)
-    print(f"  User-Agent: {USER_AGENT}")
     print(f"  Output:     {RAW_DIR}")
     print(f"  Manifest:   {MANIFEST_PATH}")
     print("=" * 60)
 
-    asyncio.run(download_all())
-    print_manifest_summary()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--group", choices=list(GROUPS), default="original")
+    parser.add_argument("--tickers", nargs="*", help="Only these tickers (from either group)")
+    parser.add_argument("--filed-through", help="Ignore filings filed after this ISO date")
+    parser.add_argument("--dry-run", action="store_true", help="List what would be downloaded")
+    parser.add_argument("--backfill-periods", action="store_true",
+                        help="Only add period_of_report to records that lack it")
+    args = parser.parse_args()
+    if args.backfill_periods:
+        asyncio.run(backfill_periods())
+    else:
+        selected = GROUPS[args.group]
+        if args.tickers:
+            wanted = {t.upper() for t in args.tickers}
+            selected = [c for g in GROUPS.values() for c in g if c["ticker"] in wanted]
+        asyncio.run(download_all(selected, filed_through=args.filed_through, dry_run=args.dry_run))
+        print_manifest_summary()

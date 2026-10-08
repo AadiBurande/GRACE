@@ -42,6 +42,19 @@ COMPANY_NAMES = {
     "NVDA": ["nvidia"],
     "QCOM": ["qualcomm"],
     "TXN": ["texas instruments", "ti"],
+    # Phase 5 additions
+    "ADI": ["analog devices", "adi"],
+    "MCHP": ["microchip"],
+    "ON": ["on semiconductor", "onsemi"],
+    "MRVL": ["marvell"],
+    "MPWR": ["monolithic power", "mps"],
+    "TER": ["teradyne"],
+    "ENTG": ["entegris"],
+    "MKSI": ["mks"],
+    "SNPS": ["synopsys"],
+    "CDNS": ["cadence"],
+    "SWKS": ["skyworks"],
+    "QRVO": ["qorvo"],
 }
 # Other large filers a wrong CIK could point at
 OTHER_NAMES = {n: [n] for n in ["adobe", "apple", "microsoft", "amazon", "alphabet", "oracle", "cisco", "salesforce", "ibm"]}

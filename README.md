@@ -204,7 +204,7 @@ docs/           assumptions.md, architecture_decisions.md
 
 ## Limitations (current)
 - **Vision:** charts are the images the HTML filings embed (129 across 38 filings). A 3B vision model picks up series names and the dominant line reliably, but its values are approximate: it misreads overlapping lines and dense pay-versus-performance charts. Answers label chart values as approximate, and pay charts escalate to the proxy's text table.
-- **Graph coverage:** leadership (CEO, executives, directors) is versioned for all 42 filings; supplier / competitor / customer relationships come from an early generic extraction of three 10-Ks and are sparse.
+- **Graph coverage:** leadership (CEO, executives, directors) is versioned for all 78 filings (22 companies since Phase 5; every reported evaluation ran on the earlier 42-filing corpus, tag `v2-phase4-corpus`). Per-company coverage and thin extractions: `backend/eval/PHASE5_REPORT.md`. Skyworks and Qorvo merged on 2026-10-05: only their earlier filings are indexed, and answers about them say "reported in filings through …"; supplier / competitor / customer relationships come from an early generic extraction of three 10-Ks and are sparse.
 - **Local 7B model:** summaries occasionally overstate ("does not disclose" vs. "not found in the retrieved evidence"); the claims underneath are validated against their sources.
 
 MIT License
