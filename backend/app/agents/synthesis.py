@@ -152,6 +152,23 @@ def build_evidence_registry(
                         tool=tool_name,
                         text=tool_content[:1000],
                     ))
+        elif ev.metadata and ev.metadata.get("fact_lookup"):
+            # Sourced facts (SEC XBRL figures, auditors of record): one evidence item per row, each
+            # citing its own filing — two companies' figures come from two filings
+            fact_refs = iter(ev.source_refs)
+            section = "SEC XBRL facts" if ev.metadata["fact_lookup"] == "financial" else "Auditor of record"
+            for line in ev.content.split("\n"):
+                row = line.strip()
+                if not row[:1].isdigit() or ". " not in row[:5]:
+                    continue                     # the "Found …" and "Note: …" lines
+                ref = next(fact_refs, None) if ", source: " in row else None    # comparison rows have no source
+                items.append(EvidenceItem(
+                    evidence_id=f"E{counter}",
+                    document_id=(ref.document_id if ref and ref.document_id else "Knowledge Graph"),
+                    section=section, similarity=0.95, tool="graph", text=row.split(". ", 1)[1],
+                    source_ref=ref, cypher=_graph_cypher(ev),
+                ))
+                counter += 1
         else:
             # Non-merged content — original parsing logic
             chunks = _parse_chunks_from_content(ev.content, ev.source_refs, ev.tool_name.value)
@@ -349,9 +366,11 @@ _SYNTHESIS_SYSTEM = (
     "State only facts that are written in the evidence you are given — names, figures, dates, products, "
     "risk descriptions. Never add facts from memory, never round or convert figures, never fabricate. "
     "If the evidence does not answer the question, say so instead of answering a different question. "
-    "Never state a date, year or figure that is not written in the evidence. Dates from the knowledge "
-    "graph are filing dates: if you state one, keep the evidence's own wording ('reported in filings "
-    "from <date> to <date>') and never say a person started, served or left on those dates. "
+    "Never state a date, year or figure that is not written in the evidence. Leadership dates from the "
+    "knowledge graph (rows marked 'reported_in_filings') are filing dates: if you state one, keep the "
+    "evidence's own wording ('reported in filings from <date> to <date>') and never say a person started, "
+    "served or left on those dates. A financial figure's 'period' is the fiscal year it covers: name the "
+    "fiscal year, copy the figure and its change as written, and add no filing dates. "
     "You MUST cite evidence using the exact IDs shown (e.g., E1, E2). "
     "You MUST respond with valid JSON matching the requested schema."
 )

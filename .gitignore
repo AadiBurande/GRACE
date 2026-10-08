@@ -108,3 +108,6 @@ htmlcov/
 # Evaluation outputs ARE committed (records.jsonl, evaluation_results.json/.csv,
 # ANALYSIS.md per run) so reported numbers stay reproducible; only the large
 # per-run trace logs (*_logs.jsonl, above) are left out.
+
+# SEC XBRL company facts (raw API responses; rebuilt by scripts/build_financial_facts.py)
+/data/xbrl/

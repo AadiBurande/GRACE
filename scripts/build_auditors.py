@@ -35,10 +35,21 @@ from app.graph.auditors import find_auditor  # noqa: E402
 MANIFEST = ROOT / "data" / "metadata" / "manifest.json"
 CHUNKS = ROOT / "backend" / "data" / "chunks"
 OUT = ROOT / "data" / "metadata" / "auditors.json"
+FINANCIAL_FACTS = ROOT / "data" / "metadata" / "financial_facts.json"
+
+
+def fiscal_years_by_accession() -> Dict[str, int]:
+    """10-K accession number → the fiscal year that filing declares (from the SEC XBRL facts, when built)."""
+    try:
+        facts = json.loads(FINANCIAL_FACTS.read_text(encoding="utf-8"))["facts"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    return {f["accession_number"]: f["fiscal_year"] for f in facts if not f.get("amended")}
 
 
 def build() -> List[Dict[str, Any]]:
     facts = []
+    declared = fiscal_years_by_accession()
     for rec in sorted(json.loads(MANIFEST.read_text(encoding="utf-8")), key=lambda r: (r["ticker"], r["filing_date"])):
         if rec["filing_type"] != "10-K":
             continue
@@ -49,8 +60,9 @@ def build() -> List[Dict[str, Any]]:
             "ticker": rec["ticker"], "company": rec["company"],
             "source_document_id": rec["document_id"], "accession_number": rec["accession_number"],
             "filing_date": rec["filing_date"],
-            # the fiscal year the report covers: the year its period ends in
-            "fiscal_year": period[:4] or None, "period": period or None,
+            # the company's own fiscal year, as its 10-K declares it; else the year the period ends in
+            "fiscal_year": declared.get(rec["accession_number"]) or (int(period[:4]) if period else None),
+            "period": period or None,
         }
         if found:
             fact.update(auditor=found["name"], auditor_since=found["auditor_since"], pcaob_id=found["pcaob_id"],
@@ -70,9 +82,9 @@ async def write_graph(facts: List[Dict[str, Any]]) -> None:
 
     await neo4j_client.connect()
     try:
-        removed = await neo4j_client.execute_write(
-            "MATCH ()-[r:AUDITED_BY]->() WHERE r.accession_number IS NULL DELETE r RETURN count(r) AS n")
-        print(f"graph: removed {removed[0]['n'] if removed else 0} unsourced AUDITED_BY edges", flush=True)
+        # every AUDITED_BY edge comes from this script: replace them all
+        removed = await neo4j_client.execute_write("MATCH ()-[r:AUDITED_BY]->() DELETE r RETURN count(r) AS n")
+        print(f"graph: replaced {removed[0]['n'] if removed else 0} earlier AUDITED_BY edges", flush=True)
         for f in facts:
             if not f.get("auditor"):
                 continue

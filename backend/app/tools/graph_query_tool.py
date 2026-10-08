@@ -15,6 +15,7 @@ from app.graph.neo4j_client import neo4j_client
 from app.llm.provider import get_llm_provider
 from app.models.retrieval import SourceReference, ToolName, ToolResult
 from app.tools.company_status import filings_through
+from app.tools.fact_lookup import detect_fact_intent, fact_query, fact_records
 from app.tools.leadership_query import companies_in, detect_intent, leadership_cypher
 from app.tools.schema_tool import fetch_live_schema, format_schema_for_prompt
 from app.utils.logging import get_logger
@@ -479,6 +480,27 @@ def _extract_source_refs(
     return refs
 
 
+# What the rows of a fact lookup are, said once above them (like FILING_DATES_NOTE for leadership rows)
+FACT_NOTES = {
+    "financial": ("Note: annual figures from SEC XBRL for the company's own fiscal year; 'period' is the fiscal "
+                  "year covered. Every figure, change and percentage was computed in code: copy them as written."),
+    "auditor": "Note: the auditor of record of each fiscal year, from the signature of the 10-K's audit report.",
+}
+
+
+def _fact_source_refs(records: List[Dict[str, Any]], rel_type: str) -> List[SourceReference]:
+    """One reference per fact row: the filing it comes from (when it is in the corpus) and what it states."""
+    refs = []
+    for record in records:
+        subject = record.get("metric") or record.get("auditor")
+        if not subject:
+            continue                         # a comparison or summary row made from the rows above
+        refs.append(SourceReference(
+            source_type="graph_relationship", document_id=str(record.get("source_document_id") or ""),
+            node_ids=[str(record.get("company")), str(subject)], relationship=rel_type))
+    return refs
+
+
 # ── Main Tool Entry Point ────────────────────────────────────────────────────
 
 async def run_graph_query(
@@ -506,6 +528,28 @@ async def run_graph_query(
         if schema_text is None:
             _schema_obj = await fetch_live_schema()
             schema_text = format_schema_for_prompt(_schema_obj)
+
+        # 2a. A figure from the SEC XBRL facts, or an auditor of record: a fixed query over the
+        #     sourced facts. Every number in the evidence is formatted in code (fact_lookup.py);
+        #     nothing is generated. "Who …" questions about people stay with the leadership path.
+        fact = detect_fact_intent(question, context)
+        if fact and fact.rel_type in schema_text and (
+                fact.kind == "auditor" or not re.search(r"\bwho\b", question, re.IGNORECASE)):
+            fact_cypher, params = fact_query(fact)
+            records = fact_records(await neo4j_client.execute_read(fact_cypher, params), fact)
+            logger.info("fact_lookup", kind=fact.kind, tickers=fact.tickers, concepts=fact.concepts,
+                        years=fact.years, span=fact.span, rows=len(records))
+            if records:
+                head, _, rows = _records_to_text(records).partition("\n")
+                return ToolResult(
+                    content=f"{head}\n{FACT_NOTES[fact.kind]}\n{rows}",
+                    source_refs=_fact_source_refs(records, fact.rel_type),
+                    raw_confidence=0.9,
+                    latency_ms=(time.time() - start_time) * 1000,
+                    tool_name=ToolName.GRAPH_QUERY,
+                    metadata={"cypher": " ".join(fact_cypher.split()), "result_count": len(records),
+                              "fact_lookup": fact.kind},
+                )
 
         # 2. Leadership questions about a known company use a tested template over
         #    the temporal graph; everything else gets LLM-generated Cypher

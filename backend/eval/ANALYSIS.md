@@ -157,6 +157,59 @@ Same questions, settings, seed (42) and judge as the `*_ollama040-check` runs on
 - **Not yet used in answers:** a live check answered "Who audits Qorvo?" from text, and did not name KPMG for Lam Research. Auditor questions are still planned as text searches; routing them to these facts belongs with the structured-fact lookup of Step 1.
 - **Revenue:** the old generic extractor (`scripts/build_graph.py`) was not run on more filings. Its facts for the three filings it covered are wrong (NVIDIA fiscal 2026 revenue recorded as $31.0B; the filing says $215.9 billion), and Step 1 replaces text-extracted revenue with SEC XBRL values.
 
+## Phase 6 Step 1 (2026-10-08): financial facts from SEC XBRL
+
+Coverage report: `results/phase6_financial_coverage.md` (generated). Facts: `data/metadata/financial_facts.json`. Held-out v4 was not run or looked at; the step was checked on the old sets and on practice questions that are not in v4.
+
+### What was loaded
+
+- **Source:** the SEC Company Facts API (`data.sec.gov/api/xbrl/companyfacts`), fetched with the `SEC_USER_AGENT` contact header at 5 requests a second and cached locally (`data/xbrl/`, not committed). Selection and every calculation are in code (`app/financials/xbrl.py`, `scripts/build_financial_facts.py`); no model reads or computes a figure.
+- **Facts:** 1,417 for the 22 companies — annual 10-K values of revenue, gross profit, operating income, net income, R&D expense, operating cash flow and total assets for 6 fiscal years each (5 for Marvell), plus the derived metrics. Facts stop at each company's latest 10-K in the corpus, so figures and indexed text describe the same filings (and Skyworks and Qorvo stay pre-merger).
+- **Each fact stores** its XBRL tag, unit, fiscal year, period start and end, accession number, form and filing date, and the corpus document when that 10-K is indexed.
+- **Fiscal year:** the company's own — the fiscal year declared by the 10-K whose period it is (NVIDIA's fiscal 2026 ends 2026-01-25; Micron's fiscal 2025 ends 2025-08-28). A period seen again as a comparative in a later 10-K is not a second fact.
+- **Original values:** taken from the original 10-K for the period. No value was changed by a 10-K/A. **13 values were restated in a later 10-K** (Synopsys fiscal 2022–2023 after a divestiture, Monolithic Power fiscal 2024 net income and assets, Entegris and Intel operating cash flow); the original is kept and the restated value stored next to it. Differences under $1 million are treated as rounding (MKS moved from thousands to millions).
+- **Tag variations:** revenue is `RevenueFromContractWithCustomerExcludingAssessedTax` for 17 companies and `Revenues` for 5 (NVIDIA, Qualcomm, Qorvo, Skyworks, Teradyne); net income is `ProfitLoss` for Broadcom; R&D uses three tags (Cadence: `ResearchAndDevelopmentExpenseSoftwareExcludingAcquiredInProcessCost`).
+- **Derived metrics, computed in code and stored with formula and inputs:** year-over-year change of every concept; gross, operating and net margin and R&D as a share of revenue, with their change in percentage points. Growth compares against the prior year **as the same 10-K reports it** (like-for-like after a restatement — Synopsys's fiscal 2024 growth is measured against the recast fiscal 2023, as its own filing does), otherwise against the prior year's original value.
+
+### Coverage and missing tags
+
+| | Companies with a value in every fiscal year kept |
+|---|---|
+| Revenue, net income, R&D expense, operating cash flow, total assets | 22 of 22 |
+| Gross profit | 21 of 22 — **Cadence tags neither gross profit nor a single cost of revenue**; KLA and Qualcomm tag no gross profit and it is derived as revenue − cost of revenue (marked derived) |
+| Operating income | 21 of 22 — **KLA tags no operating income** (its income statement has no such subtotal) |
+
+- **Cross-check:** every value whose 10-K is in the corpus (217 values) is also printed in that filing's own text, in thousands or millions.
+
+### How questions use the facts
+
+- A question or sub-question that asks for one of these figures about named companies is answered by a **fixed query** over the facts (`app/tools/fact_lookup.py`), inside the graph tool: no generated Cypher, and every number in the evidence — value in millions and billions, change from the prior year, margin — is formatted in code. The planner routes such questions there (`keep_fact_lookup_whole`, `ground_in_schema`); a comparison of several companies gets a ranking made in code.
+- **Left to the filing text:** questions that ask why, and figures for part of the business (a segment, a customer, a region) — the XBRL facts loaded are consolidated.
+- **Auditor questions** use the same lookup over the `AUDITED_BY` facts, and state a change of auditor.
+- **Removed:** the 322 `REPORTED_REVENUE` / `REPORTED_METRIC` edges of the old generic text extraction (with 498 orphaned metric nodes), which had no source and wrong values. Graph backup before the change: `../snapshots/v4-before-step1/neo4j.dump`.
+- Each fact row is its own evidence item citing its own filing, so a two-company answer cites both filings.
+
+### Check on the old sets (mode D, seed 42, one run each)
+
+Compared with the run on the same 78-filing corpus before the repairs and this step (`*_corpus78`); runs `*_evaluation_step1`, `*_heldout_step1`, tables in `results/step1_eval_comparison.md` and `results/step1_heldout_comparison.md`. Mode A does not use the graph and was not re-run.
+
+| Set (n) | D before | D after Step 1 | Verdicts improved / regressed |
+|---|---|---|---|
+| eval (50) | 0.85 | 0.94 | 7 / 0 |
+| held-out v1 (25) | 0.96 | 0.96 | 0 / 0 |
+
+- **financial_metric (n = 7): 0.79 → 1.00.** The fact lookup answered 18 sub-questions on the eval set.
+- **Fixed by the facts:** EV-20 and EV-22 (revenue), EV-32 (Lam Research's change of auditor, wrong on the larger corpus before), EV-17 (auditors of Micron and Texas Instruments).
+- **Not attributable to this step:** EV-35 and EV-43 also improved; they do not use the facts, and one run cannot separate that from run-to-run variation (the synthesis system prompt changed by one sentence).
+- **Still partial:** EV-11 (the CFO of the company led by Gary Dickerson).
+
+### Limits
+
+- Consolidated annual figures only: no segment, customer, geographic or quarterly values.
+- Cadence gross profit and KLA operating income are absent; their margins cannot be computed.
+- A question that names no company ("the chipmaker based in Boise") reaches the facts only after the company has been identified.
+- The fiscal year is the one the filer declares in XBRL; it was not checked against wording in every older 10-K outside the corpus.
+
 ## How the temporal graph's dates are reported
 
 Leadership edges carry `valid_from` and `valid_to`. Both are **filing dates**: the date of the first filing that reported the fact and of the first filing that no longer did. Answers, evidence text and the UI word them as "reported in filings from … to …" (or "to the latest filing" while still reported) — never as the dates a person started, served or left. Phase 3 found the earlier wording was graded wrong, correctly (EV-27).

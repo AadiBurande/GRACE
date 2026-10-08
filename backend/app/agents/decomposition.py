@@ -341,6 +341,12 @@ def ground_in_schema(sub_questions: List[SubQuestion], schema_text: str) -> List
         q = sq.question.lower()
         needed = _needed_relationships(sq.question)
         if sq.preferred_tool == ToolName.VECTOR_SEARCH:
+            fact = _fact_lookup(sq.question)
+            if fact is not None and usable(sq.question, {fact.rel_type}):
+                logger.info("decomposition_routed_to_graph_by_schema", sq_id=sq.id, question=sq.question[:80],
+                            relationships=[fact.rel_type], fact=fact.kind)
+                sq.preferred_tool = ToolName.GRAPH_QUERY
+                continue
             leadership = usable(sq.question, needed & _LEADERSHIP_RELS)
             if leadership and _WHO_LOOKUP.search(q) and not _NARRATIVE.search(q):
                 logger.info(
@@ -363,6 +369,74 @@ def ground_in_schema(sub_questions: List[SubQuestion], schema_text: str) -> List
             )
             sq.preferred_tool = ToolName.VECTOR_SEARCH
     return sub_questions
+
+
+def _fact_lookup(question: str):
+    """The structured fact (a figure from the XBRL facts, an auditor of record) a question asks for.
+
+    None for a "who …" question about people, a chart question, or one that asks why — the
+    figure is in the facts, the explanation is in the filing text.
+    """
+    from app.tools.fact_lookup import NARRATIVE, detect_fact_intent
+    from app.tools.vision_analysis_tool import is_chart_question
+
+    q = question.lower()
+    fact = detect_fact_intent(question)
+    if fact is None or is_chart_question(question) or NARRATIVE.search(q) or _SAYS_ABOUT.search(q):
+        return None
+    if fact.kind == "financial" and re.search(r"\bwho\b", q):
+        return None
+    return fact
+
+
+# "What does X say about … revenue": a passage is asked for, not a figure
+_SAYS_ABOUT = re.compile(r"\b(?:say|says|said|state|states|describe|describes|discuss|discusses|mention|mentions)\b")
+
+
+def _every_clause_asks_for_a_figure(question: str, fact) -> bool:
+    """No part of the question asks for something else ("…, and what are its main products?").
+
+    Clauses are split at "and" / ";" — after "research and development" and a pair of company
+    names ("AMD and NVIDIA") have been set aside. Each must name a figure, a change or a share.
+    """
+    from app.tools.fact_lookup import _AUDITOR, _CONCEPT_CUES, _GROWTH, _SHARE_OF_REVENUE
+    from app.tools.role_wording import _strip_companies
+
+    if fact.kind == "auditor":
+        cues = [_AUDITOR.pattern, r"\bfirm\b|\bchang\w+|\bsince\b|\bswitch\w*"]
+    else:
+        cues = [cue for _, cue in _CONCEPT_CUES] + [_GROWTH.pattern, _SHARE_OF_REVENUE.pattern]
+    text = _strip_companies(question).lower()
+    text = re.sub(r"research (?:and|&) development", "r&d", text)
+    text = re.sub(r"the company(?:\s*,\s*and\s+|\s+and\s+|\s+or\s+|\s*,\s*)the company", "the companies", text)
+    clauses = [c for c in re.split(r"\band\b|;", text) if c.strip(" ,?.")]
+    return all(any(re.search(cue, clause) for cue in cues) for clause in clauses)
+
+
+def keep_fact_lookup_whole(
+    question: str, sub_questions: List[SubQuestion], schema_text: str
+) -> List[SubQuestion]:
+    """One graph sub-question, worded as asked, for a figure or auditor lookup.
+
+    "How much did X spend on R&D in fiscal 2025, and what share of revenue was that?" is one
+    lookup over the XBRL facts (the share is computed in code and stored next to the figure);
+    so is a comparison of two companies' figures. Split by the model, the parts were reworded
+    into text searches ("What do X's SEC filings disclose about …") and the stored figure was
+    never read. A question that also asks why, or about a segment or a customer, is left to
+    the decomposer: its figure part is routed here by ground_in_schema.
+    """
+    fact = _fact_lookup(question)
+    rel_types = schema_relationship_types(schema_text)
+    if fact is None or rel_types is None or question.count("?") > 1 or not _every_clause_asks_for_a_figure(question, fact):
+        return sub_questions
+    if not _usable_relationships(question, {fact.rel_type}, rel_types, schema_relationship_coverage(schema_text)):
+        return sub_questions
+    if len(sub_questions) == 1 and sub_questions[0].question == question \
+            and sub_questions[0].preferred_tool == ToolName.GRAPH_QUERY:
+        return sub_questions
+    logger.info("decomposition_fact_lookup_single", question=question[:80], replaced=len(sub_questions),
+                kind=fact.kind, concepts=fact.concepts, years=fact.years)
+    return [SubQuestion(question=question, preferred_tool=ToolName.GRAPH_QUERY, order=0, status="pending")]
 
 
 def _single_clause(question: str, overlap: bool = False) -> bool:
@@ -610,6 +684,7 @@ async def decompose_question(
 
             sub_questions = drop_leaked_sub_questions(question, sub_questions)
             sub_questions = keep_role_lookup_whole(question, sub_questions, schema_text)
+            sub_questions = keep_fact_lookup_whole(question, sub_questions, schema_text)
             sub_questions = keep_narrative_whole(question, sub_questions, schema_text)
             sub_questions = ground_in_schema(sub_questions, schema_text)
             if not settings.vision_enabled:
@@ -642,7 +717,9 @@ async def decompose_question(
             logger.warning("decomposition_fallback", question=question[:80])
             whole = [SubQuestion(question=question, preferred_tool=ToolName.VECTOR_SEARCH, dependencies=[],
                                  order=0, status="pending")]
-            return ground_in_schema(keep_role_lookup_whole(question, whole, schema_text), schema_text)
+            return ground_in_schema(
+                keep_fact_lookup_whole(question, keep_role_lookup_whole(question, whole, schema_text), schema_text),
+                schema_text)
 
     # Should not reach here
     return [
