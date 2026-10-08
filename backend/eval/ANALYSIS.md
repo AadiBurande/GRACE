@@ -106,6 +106,56 @@ Full report: `PHASE5_REPORT.md`; per-company coverage: `results/phase5_coverage.
 - **Extraction model:** the new filings' leadership facts were extracted with the fixed configuration (`qwen3.5:4b`). The original 42 filings' cached extractions are older and were not redone.
 - **Skyworks and Qorvo:** graph facts read "reported in filings from … through 2026-04-03" (Skyworks) or "… through 2026-06-26" (Qorvo), and answers about either carry a note with that date (`app/tools/company_status.py`, `data/metadata/company_status.json`).
 
+## Before Phase 6 (2026-10-08): the old sets on the 78-filing corpus, and three repairs
+
+Done at the user's request before Phase 6 started. The graph state the re-run measured is saved as `../snapshots/v3-phase5-corpus/neo4j.dump` (SHA-256 `4c16780ca099367462aa052db9d42fb3c367b0a0f4c491e1b17cc594526fbccd`); the code is commit `0c6fed5`.
+
+### Old question sets on the enlarged corpus
+
+Same questions, settings, seed (42) and judge as the `*_ollama040-check` runs on the 42-filing corpus; runs `*_evaluation_corpus78` and `*_heldout_corpus78`, tables in `results/corpus78_eval_comparison.md` and `results/corpus78_heldout_comparison.md`. One run each, so single-question changes are within run-to-run noise.
+
+| Set (n) | A, 42 filings | A, 78 filings | D, 42 filings | D, 78 filings |
+|---|---|---|---|---|
+| eval (50) | 0.73 | 0.70 | 0.91 | 0.85 |
+| held-out v1 (25) | 0.82 | 0.74 | 0.90 | 0.96 |
+| both (75) | 0.76 | 0.71 | 0.91 | 0.89 |
+
+- **GRACE roughly holds on the larger corpus; the baseline loses more.** On the eval set 6 D verdicts fell and 2 rose; on held-out v1 none fell and 2 rose. 47 of the 100 eval answers are word-for-word the same as before.
+- **Two D regressions are effects of the new companies:** EV-11 answered a question about Applied Materials' CFO with Synopsys's CFO, and EV-32 named PricewaterhouseCoopers as Lam Research's new auditor (it is KPMG).
+- **Two are the judge marking down a correct figure given with extra detail** (EV-20, EV-22). EV-31 and EV-43 changed with the retrieved passages.
+- Held-out v3 was not re-run.
+
+### Repairs to the Phase 5 extractions
+
+- **Headquarters.** The cover-page parser missed three layouts (a longer marker with the telephone number, the ZIP flattened before the city, an all-capitals page). Fixed and tested; all 22 companies now have a headquarters (ON Scottsdale, Synopsys Sunnyvale, Skyworks Irvine, Teradyne North Reading added; the other 18 unchanged).
+- **Boards and officers of the 12 Phase 5 companies** (`app/graph/board_roster.py`, `build_leadership_graph.py --rosters`). The cause of the thin boards was the general leadership prompt, not the model: on a table of nine directors it returned one name, while the question "who is on the board here?" returns all nine from every roster passage tried. The roster pass asks that narrower question, and checks the board against the number of nominees the proxy itself states:
+
+  | Proxy | Stated | Extracted | Complete |
+  |---|---|---|---|
+  | ADI 2025 / 2026 | 11 / 10 | 11 / 10 | yes / yes |
+  | CDNS 2025 / 2026 | 10 / 11 | 10 / 11 | yes / yes |
+  | ENTG 2025 / 2026 | 8 / 8 | 8 / 8 | yes / yes |
+  | MCHP 2025 / 2026 | 6 / 7 | 5 / 7 | **no** / yes |
+  | MKSI 2025 / 2026 | none (classified board) | 8 / 8 | **no** / **no** |
+  | MPWR 2025 / 2026 | 7 / 7 | 7 / 7 | yes / yes |
+  | MRVL 2025 / 2026 | 8 / 8 | 8 / 8 | yes / yes |
+  | ON 2025 / 2026 | 8 / 7 | 9 / 7 | **no** / yes |
+  | QRVO 2025 / 2026 | 10 / 10 | 10 / 10 | yes / yes |
+  | SNPS 2025 / 2026 | 9 / 10 | 10 / 10 | **no** / yes |
+  | SWKS 2025 / 2026 | 9 / 9 | 9 / 9 | yes / yes |
+  | TER 2025 / 2026 | 7 / 9 | 7 / 9 | yes / yes |
+
+  20 of 24 proxies are complete, and the latest proxy of 11 of the 12 companies. **Only a complete board ends a director's tenure**; an incomplete one may add seats. Skyworks now has its 9 directors (was 3), Entegris 8 and Cadence 11, with none closed wrongly. The four incomplete proxies are listed, not forced: MKS states no board size, and in the other three a person outside the nominee list is named as often as a nominee (typically a director not standing again).
+- **Officers** come from the filing's own executive-officer table: the 10-K's, or the proxy's where the 10-K incorporates it by reference (Teradyne, Qorvo). MKS has no such table in either filing; its officers come from the proxy's list of named executive officers, which can add officers but ends no tenure. Monolithic Power now has 5 officers (was 1), ON 4 (was 2), Teradyne 6 (was 1), MKS 7 (was 1).
+- **The 42 older filings were not re-read**; their snapshots keep the earlier rule. Phase 6 Step 3 extends the roster check to them and addresses person matching.
+- **Cadence's industry attribute** is now filled, but weakly: the label ("semiconductor and systems companies developing products") describes Cadence's customers.
+
+### Auditor facts; the old revenue extraction was not run
+
+- **Auditors** (`app/graph/auditors.py`, `scripts/build_auditors.py`): read from the signature of each 10-K's audit report by patterns, no model. All 32 annual reports yield an auditor, with the "auditor since" year, the filing, accession number, fiscal year, period and the quoted sentence; where the filing prints a PCAOB firm ID (28 of 32) it matches the firm. 32 `AUDITED_BY` edges for 22 companies replace 5 unsourced edges of the old generic extraction, 4 of which were wrong. Lam Research's change from Ernst & Young (fiscal 2025) to KPMG (fiscal 2026) is recorded.
+- **Not yet used in answers:** a live check answered "Who audits Qorvo?" from text, and did not name KPMG for Lam Research. Auditor questions are still planned as text searches; routing them to these facts belongs with the structured-fact lookup of Step 1.
+- **Revenue:** the old generic extractor (`scripts/build_graph.py`) was not run on more filings. Its facts for the three filings it covered are wrong (NVIDIA fiscal 2026 revenue recorded as $31.0B; the filing says $215.9 billion), and Step 1 replaces text-extracted revenue with SEC XBRL values.
+
 ## How the temporal graph's dates are reported
 
 Leadership edges carry `valid_from` and `valid_to`. Both are **filing dates**: the date of the first filing that reported the fact and of the first filing that no longer did. Answers, evidence text and the UI word them as "reported in filings from … to …" (or "to the latest filing" while still reported) — never as the dates a person started, served or left. Phase 3 found the earlier wording was graded wrong, correctly (EV-27).

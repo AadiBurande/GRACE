@@ -13,7 +13,6 @@
    "Andrea F. Wainer",
    "André Andonian",
    "Edward H. Frank",
-   "James A. Champy",
    "Karen M. Golz",
    "Laurie H. Glimcher",
    "Mercedes Johnson",
@@ -39,7 +38,11 @@
    "Richard C. Puccio": "Executive Vice President and Chief Financial Officer",
    "Vivek Jain": "Executive Vice President of Global Operations and Technology"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 11,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-ADI-10-K-2025",
@@ -69,7 +72,11 @@
    "Andrea F. Wainer": "Director",
    "Susie Wee": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-ADI-DEF14A-2026",
@@ -85,15 +92,11 @@
    "Andrea F. Wainer",
    "André Andonian",
    "Edward H. Frank",
-   "James A. Champy",
    "Karen M. Golz",
-   "Laurie H. Glimcher",
    "Mercedes Johnson",
    "Peter B. Henry",
    "Ray Stata",
    "Stephen M. Jennings",
-   "Stephen M. Roche",
-   "Susie Wee",
    "Vincent Roche",
    "Yoky Matsuoka"
   ],
@@ -109,7 +112,11 @@
    "Vivek Jain": "Executive Vice President, Global Operations and Technology",
    "Katsu Nakamura": "Senior Vice President and Chief Customer Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 10,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-AMAT-10-K-2024",
@@ -139,7 +146,11 @@
    "Adam Sanders": "Vice President, Corporate Controller and Chief Accounting Officer (Principal Accounting Officer)",
    "Thomas J. Iannotti": "Chairman of the Board"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-AMAT-DEF14A-2025",
@@ -175,7 +186,11 @@
    "Omkaram Nalamasu": "Senior Vice President, Chief Technology Officer",
    "Timothy M. Deane": "Group Vice President, Applied Global Services"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-AMAT-10-K-2025",
@@ -205,7 +220,11 @@
    "Omkaram Nalamasu": "Senior Vice President, Chief Technology Officer",
    "Timothy J. Hill": "Senior Vice President and Chief Financial Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-AMAT-DEF14A-2026",
@@ -242,7 +261,11 @@
    "Prabu G. Raja": "President, Semiconductor Products Group",
    "Teri A. Little": "Senior Vice President, Chief Legal Officer and Corporate Secretary"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-AMD-10-K-2025",
@@ -265,7 +288,11 @@
    "Nora M. Denzel": "Lead Independent Director",
    "Mark Durcan": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-AMD-DEF14A-2025",
@@ -293,7 +320,11 @@
    "Nora M. Denzel": "Lead Independent Director",
    "Jon A. Olson": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-AMD-10-K-2026",
@@ -312,7 +343,11 @@
   },
   "executives_still_named": [
    "Jean Hu"
-  ]
+  ],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-AMD-DEF14A-2026",
@@ -343,7 +378,11 @@
    "Nora M. Denzel": "Lead Independent Director",
    "Su Lisa M": "Chair, President and Chief Executive Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-AVGO-10-K-2024",
@@ -368,7 +407,11 @@
    "Henry Samueli": "Chairman of the Board of Directors",
    "Eddy W. Hartenstein": "Lead Independent Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-AVGO-DEF14A-2025",
@@ -400,7 +443,11 @@
    "Mark D. Brazeal": "Chief Legal and Corporate Affairs Officer",
    "Charlie B. Kawwas": "President, Semiconductor Solutions Group"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-AVGO-10-K-2025",
@@ -426,7 +473,11 @@
    "Eddy W. Hartenstein": "Lead Independent Director",
    "Diane M. Bryant": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-AVGO-DEF14A-2026",
@@ -456,7 +507,11 @@
    "Charlie B. Kawwas": "President, Semiconductor Solutions Group",
    "Eddy W. Hartenstein": "lead independent director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-CDNS-DEF14A-2025",
@@ -485,7 +540,11 @@
    "ML Krakauer": "Board Chair",
    "Lip-Bu Tan": "Executive Chair"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 10,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-CDNS-10-K-2026",
@@ -512,7 +571,11 @@
    "Marc Taxay": "Senior Vice President, General Counsel and Corporate Secretary",
    "Chin-Chi Teng": "Senior Vice President and General Manager of the Digital and Signoff Group"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": true,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-CDNS-DEF14A-2026",
@@ -526,10 +589,16 @@
   "executives": [],
   "directors": [
    "Alberto Sangiovanni-Vincentelli",
+   "Anirudh Devgan",
    "Ita Brennan",
    "James D. Plummer",
+   "Julia Liuson",
    "Lewis Chew",
-   "Luc Van den hove"
+   "Luc Van den hove",
+   "ML Krakauer",
+   "Mark W. Adams",
+   "Moshe Gavrielov",
+   "Young K. Sohn"
   ],
   "titles": {
    "John M. Wall": "Senior Vice President and Chief Financial Officer",
@@ -537,7 +606,11 @@
    "Luc Van den hove": "President and Chief Executive Officer, imec",
    "Anirudh Devgan": "President and Chief Executive Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 11,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-ENTG-DEF14A-2025",
@@ -552,13 +625,11 @@
   "directors": [
    "Azita Saleki-Gerhardt",
    "Bertrand Loy",
-   "Daniel Woodland",
+   "David Reeder",
    "James F. Gentilcore",
    "James P. Lederer",
-   "James R. Anderson",
    "Mary Puma",
    "Rodney Clark",
-   "Susan Rice",
    "Yvette Kanouff"
   ],
   "titles": {
@@ -569,7 +640,11 @@
    "Joseph Colella": "Senior Vice President, General Counsel, Chief Compliance Officer and Secretary",
    "David Reeder": "Chief Financial Officer, Chewy, Inc."
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 8,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-ENTG-10-K-2026",
@@ -581,6 +656,7 @@
   ],
   "interim_ceo": false,
   "executives": [
+   "Bertrand Loy",
    "Clint Haris",
    "Daniel Woodland",
    "Joe Colella",
@@ -607,7 +683,11 @@
    "Mary G. Puma": "Director",
    "Azita Saleki-Gerhardt": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": true,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-ENTG-DEF14A-2026",
@@ -620,10 +700,13 @@
   "interim_ceo": false,
   "executives": [],
   "directors": [
+   "Azita Saleki-Gerhardt",
    "Bertrand Loy",
+   "David Reeder",
    "James F. Gentilcore",
    "James P. Lederer",
    "Mary Puma",
+   "Rodney Clark",
    "Yvette Kanouff"
   ],
   "titles": {
@@ -635,7 +718,11 @@
    "Daniel Woodland": "Senior Vice President and President, Materials Solutions",
    "Yvette Kanouff": "Chair"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 8,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-INTC-10-K-2025",
@@ -670,7 +757,11 @@
    "Steve Sanghi": "Director",
    "Stacy J. Smith": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-INTC-DEF14A-2025",
@@ -706,7 +797,11 @@
    "Stacy J. Smith": "Executive Chairman at Kioxia",
    "Dion J. Weisler": "Chairman of the Talent and Compensation Committee"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-INTC-10-K-2026",
@@ -732,7 +827,11 @@
    "Scott Gawel": "Corporate Vice President and Chief Accounting Officer (Principal Accounting Officer)",
    "Frank D. Yeary": "Chair of the Board and Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-INTC-DEF14A-2026",
@@ -771,7 +870,11 @@
    "Nagasubramaniyan Chandrasekaran": "Executive Vice President, Chief Technology and Operations Officer and General Manager, Intel Foundry",
    "David A. Zinsner": "Executive Vice President and Chief Financial Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-KLAC-DEF14A-2024",
@@ -810,7 +913,11 @@
    "Marie Myers": "Executive Vice President and Chief Financial Officer",
    "Mary Beth Wilkinson": "Executive Vice President, Chief Legal Officer and Corporate Secretary"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-KLAC-10-K-2025",
@@ -840,7 +947,11 @@
    "Jamie E. Samath": "Director",
    "Susan J.S. Taylor": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-KLAC-DEF14A-2025",
@@ -876,7 +987,11 @@
    "S. M. Khan": "Executive Vice President and President, Global Sales and Marketing",
    "Brian Lorig": "Executive Vice President, KLA Global Services"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-KLAC-10-K-2026",
@@ -906,7 +1021,11 @@
    "Jamie E. Samath": "Director",
    "Susan J.S. Taylor": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-KLAC-DEF14A-2026",
@@ -941,7 +1060,11 @@
    "Jeneanne Hanley": "Director",
    "Tracy Embree": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-LRCX-DEF14A-2024",
@@ -980,7 +1103,11 @@
    "Patrick J. Lord": "Executive Vice President, Chief Operating Officer",
    "Seshasayee Varadarajan": "Senior Vice President, Global Products Group"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-LRCX-10-K-2025",
@@ -1004,7 +1131,11 @@
    "Christina C. Correia": "Group Vice President and Chief Accounting Officer",
    "Abhijit Y. Talwalkar": "Chairman"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-LRCX-DEF14A-2025",
@@ -1037,7 +1168,11 @@
    "Ava A. Harter": "Senior Vice President, Chief Legal Officer and Secretary",
    "Douglas R. Bettinger": "Executive Vice President, Chief Financial Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-LRCX-10-K-2026",
@@ -1069,7 +1204,11 @@
   },
   "executives_still_named": [
    "Christina C. Correia"
-  ]
+  ],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-LRCX-DEF14A-2026",
@@ -1103,7 +1242,11 @@
    "Neil J. Fernandes": "Senior Vice President, Global Customer Operations",
    "Vahid Vahedi": "Senior Vice President, Chief Technology and Sustainability Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MCHP-DEF14A-2025",
@@ -1117,14 +1260,9 @@
   "executives": [],
   "directors": [
    "Ellen L. Barker",
-   "J. Eric Bjornholt",
-   "Joseph R. Krawczyk",
    "Karen M. Rapp",
-   "Mathew B. Bunker",
    "Matthew W. Chapman",
-   "Richard J. Simoncic",
    "Rick Cassidy",
-   "Steve Sanghi",
    "Victor Peng"
   ],
   "titles": {
@@ -1135,7 +1273,11 @@
    "Mathew B. Bunker": "Senior VP, Operations",
    "Joseph R. Krawczyk": "Senior VP, Worldwide Client Engagement"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 6,
+  "directors_complete": false,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MCHP-10-K-2026",
@@ -1160,7 +1302,11 @@
    "Mathew B. Bunker": "Senior Corporate VP, Operations",
    "Joseph R. Krawczyk": "Senior Corporate VP, Worldwide Client Engagement"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": true,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MCHP-DEF14A-2026",
@@ -1174,12 +1320,9 @@
   "executives": [],
   "directors": [
    "Ellen L. Barker",
-   "J. Eric Bjornholt",
-   "Joseph R. Krawczyk",
    "Karen M. Rapp",
    "Matthew W. Chapman",
    "Mitch Little",
-   "Richard J. Simoncic",
    "Rick Cassidy",
    "Steve Sanghi",
    "Victor Peng"
@@ -1192,7 +1335,11 @@
    "Joseph R. Krawczyk": "Senior Corporate VP, Worldwide Client Engagement",
    "Steve Sanghi": "Chair of the Board, CEO and President"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 7,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MKSI-DEF14A-2025",
@@ -1203,7 +1350,13 @@
    "John T.C. Lee"
   ],
   "interim_ceo": false,
-  "executives": [],
+  "executives": [
+   "David P. Henry",
+   "James A. Schreiner",
+   "John E. Williams",
+   "Kathleen F. Burke",
+   "Ramakumar Mayampurath"
+  ],
   "directors": [
    "Elizabeth A. Mora",
    "Gerald G. Colella",
@@ -1212,15 +1365,22 @@
    "Joseph B. Donahue",
    "Michelle M. Warner",
    "Peter J. Cannone",
-   "Rajeev Batra",
    "Wissam G. Jabre"
   ],
   "titles": {
-   "John T.C. Lee": "Director, President and CEO",
+   "John T.C. Lee": "President and Chief Executive Officer",
    "Michelle M. Warner": "Chair Member",
-   "Kathleen F. Burke": "Executive Vice President, General Counsel, and Secretary"
+   "Kathleen F. Burke": "Executive Vice President, General Counsel, and Secretary",
+   "John E. Williams": "Executive Vice President and General Manager, Photonics Solutions Division",
+   "Ramakumar Mayampurath": "Executive Vice President, Chief Financial Officer, and Treasurer",
+   "David P. Henry": "Executive Vice President, Operations and Corporate Marketing",
+   "James A. Schreiner": "Executive Vice President and Chief Operating Officer, Materials Solutions Division"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": false,
+  "executives_complete": false,
+  "executives_from_proxy": true
  },
  {
   "document_id": "DOC-MKSI-10-K-2026",
@@ -1232,7 +1392,11 @@
   "executives": [],
   "directors": [],
   "titles": {},
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MKSI-DEF14A-2026",
@@ -1243,11 +1407,22 @@
    "John T.C. Lee"
   ],
   "interim_ceo": false,
-  "executives": [],
+  "executives": [
+   "David P. Henry",
+   "Eric R. Taranto",
+   "James A. Schreiner",
+   "John E. Williams",
+   "Kathleen F. Burke",
+   "Ramakumar Mayampurath"
+  ],
   "directors": [
    "Elizabeth A. Mora",
+   "Gerald G. Colella",
    "Jacqueline F. Moloney",
+   "John T.C. Lee",
    "Joseph B. Donahue",
+   "Peter J. Cannone",
+   "Rajeev Batra",
    "Wissam G. Jabre"
   ],
   "titles": {
@@ -1257,9 +1432,15 @@
    "Kathleen F. Burke": "Executive Vice President, General Counsel, and Secretary",
    "David P. Henry": "Executive Vice President, Global Strategic Marketing, and General Manager, Materials Solutions Division",
    "James A. Schreiner": "Executive Vice President and Chief Operating Officer",
-   "Elizabeth A. Mora": "Director"
+   "Elizabeth A. Mora": "Director",
+   "Eric R. Taranto": "Executive Vice President and General Manager, Vacuum Solutions Division",
+   "John E. Williams": "Executive Vice President and General Manager, Photonics Solutions Division"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": false,
+  "executives_complete": false,
+  "executives_from_proxy": true
  },
  {
   "document_id": "DOC-MPWR-DEF14A-2025",
@@ -1293,7 +1474,11 @@
    "Victor K. Lee": "Director",
    "Jeff Zhou": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 7,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MPWR-10-K-2026",
@@ -1302,10 +1487,26 @@
   "filing_date": "2026-02-27",
   "ceo": [],
   "interim_ceo": false,
-  "executives": [],
+  "executives": [
+   "Bernie Blegen",
+   "Deming Xiao",
+   "Maurice Sciammas",
+   "Michael Hsing",
+   "Saria Tseng"
+  ],
   "directors": [],
-  "titles": {},
-  "executives_still_named": []
+  "titles": {
+   "Michael Hsing": "President, Chief Executive Officer and Director",
+   "Bernie Blegen": "Executive Vice President, Chief Financial Officer",
+   "Deming Xiao": "Executive Vice President, Global Operations",
+   "Maurice Sciammas": "Executive Vice President, Worldwide Sales and Marketing",
+   "Saria Tseng": "Executive Vice President, Strategic Corporate Development, General Counsel and Corporate Secretary"
+  },
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": true,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MPWR-DEF14A-2026",
@@ -1338,7 +1539,11 @@
    "Deming Xiao": "Executive Vice President, Global Operations",
    "Maurice Sciammas": "Executive Vice President, Worldwide Sales and Marketing"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 7,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MRVL-DEF14A-2025",
@@ -1355,10 +1560,8 @@
    "Daniel Durn",
    "Marachel L. Knight",
    "Matthew J. Murphy",
-   "Michael Strachan",
    "Rebecca House",
    "Richard P. Wallace",
-   "Robert Switz",
    "Sara Andrews",
    "Tudor Brown"
   ],
@@ -1379,7 +1582,11 @@
    "Ashish Saran": "Sr. Vice President, Investor Relations",
    "Robert Switz": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 8,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MRVL-10-K-2026",
@@ -1402,7 +1609,11 @@
    "Willem Meintjes": "Chief Financial Officer",
    "Christopher Koopmans": "President and Chief Operating Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MRVL-DEF14A-2026",
@@ -1422,8 +1633,7 @@
    "Rajiv Ramaswami",
    "Rebecca House",
    "Richard P. Wallace",
-   "Sara Andrews",
-   "Tudor Brown"
+   "Sara Andrews"
   ],
   "titles": {
    "Matthew J. Murphy": "Board Chairman and Chief Executive Officer",
@@ -1439,7 +1649,11 @@
    "Christopher Koopmans": "President and Chief Operating Officer",
    "Mark Casper": "Chief Legal Officer and Secretary"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 8,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MU-10-K-2024",
@@ -1469,7 +1683,11 @@
    "Mark J. Murphy": "Executive Vice President and Chief Financial Officer",
    "Robert E. Switz": "Chair of the Board"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MU-DEF14A-2024",
@@ -1502,7 +1720,11 @@
    "Sumit Sadana": "Executive Vice President and Chief Business Officer",
    "Scott DeBoer": "Executive Vice President, Chief Technology and Products Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MU-10-K-2025",
@@ -1531,7 +1753,11 @@
    "Manish Bhatia": "Executive Vice President, Global Operations",
    "Michael D. Cordano": "Executive Vice President, Worldwide Sales"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-MU-DEF14A-2025",
@@ -1567,7 +1793,11 @@
    "Scott DeBoer": "Executive Vice President, Chief Technology and Products Officer",
    "Sumit Sadana": "Executive Vice President and Chief Business Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-NVDA-10-K-2025",
@@ -1594,7 +1824,11 @@
    "Timothy S. Teter": "Executive Vice President and General Counsel",
    "Donald Robertson": "Vice President and Chief Accounting Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-NVDA-DEF14A-2025",
@@ -1631,7 +1865,11 @@
    "Colette M. Kress": "EVP and CFO",
    "Timothy S. Teter": "EVP, General Counsel and Secretary"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-NVDA-10-K-2026",
@@ -1658,7 +1896,11 @@
    "Timothy S. Teter": "Executive Vice President and General Counsel",
    "Donald Robertson": "Vice President and Chief Accounting Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-NVDA-DEF14A-2026",
@@ -1692,7 +1934,11 @@
    "Colette M. Kress": "EVP and CFO",
    "Timothy S. Teter": "EVP, General Counsel and Secretary"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-ON-DEF14A-2025",
@@ -1706,7 +1952,11 @@
   "executives": [],
   "directors": [
    "Alan Campbell",
+   "Bruce Kiddoo",
+   "Christina Lampe-Önnerud",
    "Christine Y. Yan",
+   "Gregory L. Waters",
+   "Hassane El-Khoury",
    "Paul A. Mascarenas",
    "Susan K. Carter",
    "Thomas L. Deitrich"
@@ -1719,7 +1969,11 @@
    "Simon Keeton": "Group President, Power Solutions Group",
    "Sudhir Gopalswamy": "Group President, Analog and Mixed-Signal Group and Intelligent Sensing Group"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 8,
+  "directors_complete": false,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-ON-10-K-2026",
@@ -1731,6 +1985,8 @@
   ],
   "interim_ceo": false,
   "executives": [
+   "Simon Keeton",
+   "Sudhir Gopalswamy",
    "Thad Trent"
   ],
   "directors": [],
@@ -1742,9 +1998,15 @@
    "Thomas L. Deitrich": "Director",
    "Bruce E. Kiddoo": "Director",
    "Paul A. Mascarenas": "Director",
-   "Gregory L. Waters": "Director"
+   "Gregory L. Waters": "Director",
+   "Simon Keeton": "Group President, PSG",
+   "Sudhir Gopalswamy": "Group President, ISG and AMG"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": true,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-ON-DEF14A-2026",
@@ -1757,15 +2019,11 @@
   "interim_ceo": false,
   "executives": [],
   "directors": [
-   "Alan Campbell",
-   "Bruce E. Kiddo",
    "Bruce E. Kiddoo",
-   "Christina Lampe-Önnerud",
    "Christine Y. Yan",
    "Gregory L. Waters",
    "Hassane El-Khoury",
    "Paul A. Mascarenas",
-   "Simon Keeton",
    "Susan K. Carter",
    "Thomas L. Deitrich"
   ],
@@ -1779,7 +2037,11 @@
    "Alan Campbell": "(retiring)",
    "Thad Trent": "Executive Vice President and Chief Financial Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 7,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-QCOM-10-K-2024",
@@ -1806,7 +2068,11 @@
    "Alexander H. Rogers": "President, QTL and Global Affairs",
    "James H. Thompson": "Chief Technology Officer, QTI"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-QCOM-DEF14A-2025",
@@ -1842,7 +2108,11 @@
    "Akash Palkhiwala": "COO",
    "Neil Smit": "INDEPENDENT DIRECTOR"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-QCOM-10-K-2025",
@@ -1871,7 +2141,11 @@
    "Alexander H. Rogers": "President, QTL and Global Affairs",
    "Patricia Y. Grech": "Senior Vice President and Chief Accounting Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-QCOM-DEF14A-2026",
@@ -1908,7 +2182,11 @@
    "Baaziz Achour": "Executive Vice President, Chief Technology Officer",
    "Ann Chaplin": "Executive Vice President, General Counsel and Corporate Secretary"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-QRVO-DEF14A-2025",
@@ -1919,8 +2197,23 @@
    "Robert A. Bruggeworth"
   ],
   "interim_ceo": false,
-  "executives": [],
+  "executives": [
+   "Frank P. Stewart",
+   "Gina B. Harrison",
+   "Grant A. Brown",
+   "Paul J. Fego",
+   "Philip J. Chesley",
+   "Steven E. Creviston"
+  ],
   "directors": [
+   "Alan S. Lowe",
+   "Christopher R. Koopmans",
+   "John R. Harding",
+   "Judy Bruner",
+   "Peter A. Feld",
+   "Richard L. Clemmer",
+   "Robert A. Bruggeworth",
+   "Roderick D. Nelson",
    "Susan L. Spradley",
    "Walden C. Rhines"
   ],
@@ -1934,7 +2227,11 @@
    "Frank P. Stewart": "Senior Vice President and President of Advanced Cellular",
    "A. Brown": "Senior Vice President and Chief Financial Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 10,
+  "directors_complete": true,
+  "executives_complete": true,
+  "executives_from_proxy": true
  },
  {
   "document_id": "DOC-QRVO-10-K-2026",
@@ -1964,7 +2261,11 @@
    "Roderick D. Nelson": "Director",
    "Susan L. Spradley": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-QRVO-DEF14A-2026",
@@ -1975,7 +2276,14 @@
    "Robert A. Bruggeworth"
   ],
   "interim_ceo": false,
-  "executives": [],
+  "executives": [
+   "Frank P. Stewart",
+   "Gina B. Harrison",
+   "Grant A. Brown",
+   "Paul J. Fego",
+   "Philip J. Chesley",
+   "Steven E. Creviston"
+  ],
   "directors": [
    "Alan S. Lowe",
    "Christopher R. Koopmans",
@@ -1990,15 +2298,19 @@
   ],
   "titles": {
    "Walden C. Rhines": "Chair of the Board and our Lead Independent Director",
-   "Robert A. Bruggeworth": "President and Chief Executive Officer (\"CEO\")",
+   "Robert A. Bruggeworth": "President and Chief Executive Officer",
    "Grant A. Brown": "Senior Vice President and Chief Financial Officer",
    "Philip J. Chesley": "Senior Vice President and President of High Performance Analog",
    "Steven E. Creviston": "Senior Vice President and President of Connectivity & Sensors",
-   "Paul J. Fego": "Senior Vice President and President of Global Operations",
+   "Paul J. Fego": "Senior Vice President of Global Operations",
    "Gina B. Harrison": "Vice President and Corporate Controller",
    "Frank P. Stewart": "Senior Vice President and President of Advanced Cellular"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 10,
+  "directors_complete": true,
+  "executives_complete": true,
+  "executives_from_proxy": true
  },
  {
   "document_id": "DOC-SNPS-DEF14A-2025",
@@ -2012,11 +2324,15 @@
   "executives": [],
   "directors": [
    "Aart J. de Geus",
+   "Bruce R. Chizen",
+   "Janice D. Chaffin",
    "Jeannine P. Sargent",
    "John G. Schwarz",
    "Luis Borgen",
    "Mercedes Johnson",
-   "Roy Vallee"
+   "Robert G. Painter",
+   "Roy Vallee",
+   "Sassine Ghazi"
   ],
   "titles": {
    "Aart J. de Geus": "Executive Chair of the Board of Directors",
@@ -2027,7 +2343,11 @@
    "Rick Mahoney": "Chief Revenue Officer",
    "John F. Runkel": "General Counsel and Corporate Secretary"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 9,
+  "directors_complete": false,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-SNPS-10-K-2025",
@@ -2039,15 +2359,16 @@
   ],
   "interim_ceo": false,
   "executives": [
+   "Aart J. de Geus",
    "Janet Lee",
    "Mike Ellow",
    "Shelagh Glaser"
   ],
   "directors": [],
   "titles": {
-   "Sassine Ghazi": "President, Chief Executive Officer (Principal Executive Officer) and Director",
+   "Sassine Ghazi": "President and Chief Executive Officer",
    "Aart J. de Geus": "Executive Chair of the Board of Directors",
-   "Shelagh Glaser": "Chief Financial Officer (Principal Financial Officer)",
+   "Shelagh Glaser": "Chief Financial Officer",
    "Mike Ellow": "Chief Revenue Officer",
    "Janet Lee": "General Counsel and Corporate Secretary",
    "Sudhindra Kankanwadi": "Chief Accounting Officer (Principal Accounting Officer)",
@@ -2061,7 +2382,11 @@
    "John G. Schwarz": "Director",
    "Ravi Vijayaraghavan": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": true,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-SNPS-DEF14A-2026",
@@ -2075,14 +2400,12 @@
   "executives": [],
   "directors": [
    "Aart J. de Geus",
-   "Ajei Gopal",
    "Bruce R. Chizen",
    "Janice D. Chaffin",
    "Jeannine P. Sargent",
    "John G. Schwarz",
    "Luis Borgen",
    "Mercedes Johnson",
-   "Peter A. Shimer",
    "Ravi Vijayaraghavan",
    "Robert G. Painter",
    "Sassine Ghazi"
@@ -2104,7 +2427,11 @@
    "Peter A. Shimer": "Director",
    "Ravi Vijayaraghavan": "Director"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 10,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-SWKS-DEF14A-2025",
@@ -2118,9 +2445,15 @@
   "interim_ceo": false,
   "executives": [],
   "directors": [
+   "Alan S. Batey",
    "Christine King",
-   "Liam K. Griffin",
-   "Philip G. Brace"
+   "David P. McGlade",
+   "Eric J. Guerin",
+   "Kevin L. Beebe",
+   "Maryann Turcke",
+   "Philip G. Brace",
+   "Robert A. Schriesheim",
+   "Suzanne E. McBride"
   ],
   "titles": {
    "Philip G. Brace": "Chief Executive Officer and President",
@@ -2131,7 +2464,11 @@
    "Robert J. Terry": "Senior Vice President, General Counsel and Secretary",
    "Christine King": "Chairman of the Board"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 9,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-SWKS-10-K-2025",
@@ -2152,7 +2489,11 @@
    "Todd Lepinski": "Senior Vice President, Sales and Marketing",
    "Philip Carter": "Senior Vice President and Chief Financial Officer"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-SWKS-DEF14A-2026",
@@ -2165,14 +2506,26 @@
   "interim_ceo": false,
   "executives": [],
   "directors": [
-   "Christine King"
+   "Alan S. Batey",
+   "Christine King",
+   "David P. McGlade",
+   "Eric J. Guerin",
+   "Kevin L. Beebe",
+   "Maryann Turcke",
+   "Philip G. Brace",
+   "Robert A. Schriesheim",
+   "Suzanne E. McBride"
   ],
   "titles": {
    "Philip G. Brace": "Chief Executive Officer and President",
    "Christine King": "Chairman of the Board",
    "Robert J. Terry": "Senior Vice President, General Counsel and Secretary"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 9,
+  "directors_complete": true,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-TER-DEF14A-2025",
@@ -2183,11 +2536,16 @@
    "Gregory S. Smith"
   ],
   "interim_ceo": false,
-  "executives": [],
+  "executives": [
+   "John F. Wood",
+   "Richard J. Burns",
+   "Ryan Driscoll",
+   "Sanjay Mehta",
+   "Ujjwal Kumar"
+  ],
   "directors": [
    "Bridget van Kralingen",
    "Ernest E. Maddock",
-   "Ernest E. Maddock Ford",
    "Gregory S. Smith",
    "Marilyn Matz",
    "Mercedes Johnson",
@@ -2196,17 +2554,22 @@
   ],
   "titles": {
    "Gregory S. Smith": "President, Chief Executive Officer and a director of Teradyne",
-   "Sanjay Mehta": "Vice President, Chief Financial Officer, and Treasurer",
+   "Sanjay Mehta": "Vice President, Chief Financial Officer and Treasurer",
    "Ryan Driscoll": "Vice President, General Counsel and Secretary",
    "Richard J. Burns": "President, Semiconductor Test",
-   "Ujjwal Kumar": "Executive Vice President",
+   "Ujjwal Kumar": "President, Robotics",
    "Peter Herweck": "Independent",
    "Marilyn Matz": "Independent",
    "Paul J. Tufano": "Independent Chair of the Board Director",
    "Mercedes Johnson": "Independent",
-   "Ernest E. Maddock": "Independent"
+   "Ernest E. Maddock": "Independent",
+   "John F. Wood": "President, Systems Test Group"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 7,
+  "directors_complete": true,
+  "executives_complete": true,
+  "executives_from_proxy": true
  },
  {
   "document_id": "DOC-TER-10-K-2026",
@@ -2218,7 +2581,11 @@
   "executives": [],
   "directors": [],
   "titles": {},
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": false,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-TER-DEF14A-2026",
@@ -2229,13 +2596,20 @@
    "Gregory S. Smith"
   ],
   "interim_ceo": false,
-  "executives": [],
+  "executives": [
+   "Jean Pierre Hathout",
+   "Michelle Turner",
+   "Regan Mills",
+   "Ryan Driscoll",
+   "Shannon Poulin"
+  ],
   "directors": [
+   "Andrew \"Drew\" C. Henry",
    "Bridget van Kralingen",
-   "Drew Henry",
    "Ernest E. Maddock",
    "Gregory S. Smith",
    "Marilyn Matz",
+   "Mercedes Johnson",
    "Necip Sayiner",
    "Paul J. Tufano",
    "Peter Herweck"
@@ -2246,11 +2620,15 @@
    "Sanjay Mehta": "Chief Financial Officer",
    "Michelle Turner": "Vice President, Chief Financial Officer and Treasurer",
    "Ryan Driscoll": "Vice President, General Counsel and Secretary",
-   "Shannon Poulin": "Executive Vice President, Global Technology",
-   "Regan Mills": "President, Semiconductor Test",
+   "Shannon Poulin": "President, Semiconductor Test",
+   "Regan Mills": "President, Product Test",
    "Jean Pierre Hathout": "President, Robotics"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": 9,
+  "directors_complete": true,
+  "executives_complete": true,
+  "executives_from_proxy": true
  },
  {
   "document_id": "DOC-TXN-10-K-2025",
@@ -2277,7 +2655,11 @@
    "Richard Templeton": "Senior Vice President",
    "Mohammad Yunus": "Senior Vice President"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-TXN-DEF14A-2025",
@@ -2311,7 +2693,11 @@
    "Richard Templeton": "Chairman of Texas Instruments Incorporated",
    "Amichai Ron": "Senior Vice President"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-TXN-10-K-2026",
@@ -2347,7 +2733,11 @@
   },
   "executives_still_named": [
    "Mark Roberts"
-  ]
+  ],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  },
  {
   "document_id": "DOC-TXN-DEF14A-2026",
@@ -2392,6 +2782,10 @@
    "Pamela Patsley": "Nominee",
    "Robert Sanchez": "Nominee"
   },
-  "executives_still_named": []
+  "executives_still_named": [],
+  "stated_directors": null,
+  "directors_complete": null,
+  "executives_complete": null,
+  "executives_from_proxy": false
  }
 ]

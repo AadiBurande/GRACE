@@ -31,6 +31,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")  # low-RAM machines crash on 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 
+from app.graph.board_roster import extract_rosters  # noqa: E402
 from app.graph.entity_resolution import load_companies  # noqa: E402
 from app.graph.leadership import (  # noqa: E402
     FilingSnapshot, build_snapshot, extract_filing, merge_snapshots, officers_named_in_text, select_chunks,
@@ -80,6 +81,9 @@ async def main() -> None:
     parser.add_argument("--docs", nargs="*", help="Only these document IDs (default: all in the manifest)")
     parser.add_argument("--force", action="store_true", help="Ignore cached chunk answers")
     parser.add_argument("--replay-only", action="store_true", help="Use cached answers only; no LLM calls")
+    parser.add_argument("--rosters", action="store_true",
+                        help="Also read each filing's own director and officer lists (board_roster.py) and "
+                             "check the board against the count the proxy states")
     parser.add_argument(
         "--skip-tickers", nargs="*", default=[],
         help="Leave these companies out and clear their leadership edges (e.g. AMAT while its "
@@ -103,6 +107,8 @@ async def main() -> None:
         total_chunks += len(select_chunks(chunks, m["filing_type"]))
     print(f"{len(filings)} filings, {total_chunks} leadership chunks selected", flush=True)
 
+    rosters: dict[str, dict] = {}
+    built: dict[str, tuple] = {}
     snapshots: list[FilingSnapshot] = []
     # Stored snapshots of filings outside a partial build: earlier executives of the same company
     earlier_stored: list[FilingSnapshot] = []
@@ -134,11 +140,18 @@ async def main() -> None:
             chunk_dir, m["company"], m["filing_type"], force=args.force, progress=progress,
             llm=_NoLLM() if args.replay_only else None,
         )
+        roster = None
+        if args.rosters:
+            roster = await extract_rosters(chunk_dir, m["company"], m["filing_type"], force=args.force,
+                                           llm=_NoLLM() if args.replay_only else None)
+            rosters[doc_id] = roster
         company_ref = companies.get(m["ticker"].upper())
         snap = build_snapshot(
             chunk_people, doc_id, m["ticker"], m["filing_type"], m["filing_date"],
             company_aliases=company_ref.aliases if company_ref else [m["company"]],
+            roster=roster,
         )
+        built[doc_id] = (chunk_people, m, company_ref)
         if not snap.is_proxy:
             # Earlier executives this 10-K's extraction missed but its text still names as officers
             earlier = {n for s in snapshots + earlier_stored if s.ticker == snap.ticker for n in s.executives}
@@ -156,6 +169,29 @@ async def main() -> None:
             + (f" still-named={snap.executives_still_named}" if snap.executives_still_named else ""),
             flush=True,
         )
+
+    if args.rosters:
+        # A company whose 10-Ks give no executive-officer list (the section is incorporated by
+        # reference) takes its officers from the proxies' executive-officer table instead
+        for ticker in sorted({s.ticker for s in snapshots}):
+            own = [s for s in snapshots + earlier_stored if s.ticker == ticker]
+            if any(s.executives_complete for s in own if not s.is_proxy):
+                continue                                   # a 10-K gave the executive-officer table
+            for i, s in enumerate(snapshots):
+                if s.ticker == ticker and s.is_proxy and (rosters.get(s.document_id) or {}).get("officers"):
+                    chunk_people, m, company_ref = built[s.document_id]
+                    snapshots[i] = build_snapshot(
+                        chunk_people, s.document_id, s.ticker, s.filing_type, s.filing_date,
+                        company_aliases=company_ref.aliases if company_ref else [m["company"]],
+                        roster=rosters[s.document_id], use_proxy_officers=True)
+                    print(f"OFFICERS {s.document_id}: {len(snapshots[i].executives)} from the proxy's "
+                          f"{rosters[s.document_id].get('officers_basis')} (no table in the 10-K)", flush=True)
+        for s in snapshots:
+            if s.is_proxy:
+                stated = (rosters.get(s.document_id) or {}).get("stated") or {}
+                print(f"ROSTER {s.document_id}: stated nominees={stated.get('nominees')} board={stated.get('board')} "
+                      f"classified={stated.get('classified')} expected={s.stated_directors} "
+                      f"extracted={len(s.directors)} complete={s.directors_complete}", flush=True)
 
     # A partial build (--docs) keeps the stored snapshots of every other filing, and replays the
     # full history of the companies it touched — not just the filings named on the command line

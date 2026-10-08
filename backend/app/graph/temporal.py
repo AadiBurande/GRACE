@@ -54,11 +54,24 @@ def is_authoritative(snapshot: FilingSnapshot, rel_type: str) -> bool:
     if rel_type == "HAS_CEO":
         return bool(people)                       # any filing naming a CEO states who it is now
     if rel_type == "BOARD_MEMBER":
-        return snapshot.is_proxy and len(people) >= MIN_BOARD_SIZE_TO_CLOSE
+        if not snapshot.is_proxy:
+            return False
+        # Roster check: a director is gone only when the proxy's own list was read in full
+        # (as many directors as it states) and the person is not on it
+        complete = getattr(snapshot, "directors_complete", None)
+        if complete is not None:
+            return bool(complete)
+        return len(people) >= MIN_BOARD_SIZE_TO_CLOSE     # snapshots from before the roster check
     if rel_type == "HAS_EXECUTIVE":
         # 10-Ks carry the "Information About Our Executive Officers" list;
-        # proxies discuss named executive officers, including departed ones.
-        return not snapshot.is_proxy and len(people) >= 2
+        # proxies discuss named executive officers, including departed ones. A proxy's own
+        # Roster check: only a filing's own executive-officer table, read as such, ends a tenure —
+        # the 10-K's, or the proxy's when the 10-K incorporates it by reference. A 10-K without the
+        # table names officers in passing, and a proxy's named-executive-officers list is partial.
+        complete = getattr(snapshot, "executives_complete", None)
+        if complete is not None:
+            return bool(complete)
+        return not snapshot.is_proxy and len(people) >= 2      # snapshots from before the roster check
     return False
 
 

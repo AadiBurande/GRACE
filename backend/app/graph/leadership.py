@@ -26,6 +26,7 @@ from typing import Any, Callable, Dict, Iterable, List, Literal, Optional, Tuple
 
 from pydantic import BaseModel, Field
 
+from app.graph.board_roster import OFFICER_TABLE
 from app.graph.entity_resolution import clean_person_name, is_full_name, person_key, resolve_surnames
 from app.ingestion.entity_extractor import is_informative_chunk
 from app.llm.provider import get_llm_provider
@@ -276,6 +277,17 @@ class FilingSnapshot:
     # Earlier executives the extraction missed but the filing text still names next
     # to an officer title (e.g. on the signature page): not a departure
     executives_still_named: List[str] = field(default_factory=list)
+    # Roster check (board_roster.py). None on snapshots built before it existed.
+    # stated_directors: the number of directors the proxy itself states; directors_complete:
+    # a roster passage yielded exactly that many, so a missing name is a departure
+    stated_directors: Optional[int] = None
+    directors_complete: Optional[bool] = None
+    # executives_complete: the executives are the filing's own executive-officer table, so a missing
+    # name is a departure; False when they are not (general prompt only, or a proxy's list of
+    # named executive officers, which is not the whole officer group)
+    executives_complete: Optional[bool] = None
+    # executives taken from a proxy's officer table or list (the 10-K gives none)
+    executives_from_proxy: bool = False
 
     @property
     def is_proxy(self) -> bool:
@@ -371,8 +383,16 @@ def build_snapshot(
     filing_type: str,
     filing_date: str,
     company_aliases: Iterable[str] = (),
+    roster: Optional[Dict[str, Any]] = None,
+    use_proxy_officers: bool = False,
 ) -> FilingSnapshot:
     """Merge per-chunk answers into one snapshot for the filing.
+
+    roster (board_roster.extract_rosters) replaces what the general prompt found where the
+    filing's own lists were read: a proxy's directors come from its roster passages, with
+    the completeness check recorded; executives come from the executive-officer table when
+    the filing has one (a proxy's only with use_proxy_officers, for companies whose 10-K
+    incorporates that table by reference).
 
     company_aliases (e.g. "Applied Materials", "AMAT") lets a CEO title that names
     another organisation be recognised as a director's outside job, not a CEO role.
@@ -446,6 +466,23 @@ def build_snapshot(
             snapshot.directors.append(name)
         if key in titles:
             snapshot.titles[name] = titles[key]
+    if roster:
+        def known(name: str) -> str:
+            """The display name already used for this person in the filing, else the roster's."""
+            return canonical.get(person_key(name), name)
+
+        if snapshot.is_proxy and roster.get("directors"):
+            snapshot.directors = [known(n) for n in roster["directors"]]
+            snapshot.directors_complete = bool(roster.get("directors_complete"))
+            snapshot.stated_directors = (roster.get("stated") or {}).get("expected")
+        officers = roster.get("officers") or []
+        snapshot.executives_complete = False
+        if officers and (not snapshot.is_proxy or use_proxy_officers):
+            snapshot.executives = [known(o["name"]) for o in officers if person_key(o["name"]) not in ceo_keys]
+            snapshot.executives_from_proxy = snapshot.is_proxy
+            snapshot.executives_complete = roster.get("officers_basis") == OFFICER_TABLE
+            for o in officers:
+                snapshot.titles[known(o["name"])] = o["title"]
     snapshot.executives.sort()
     snapshot.directors.sort()
     return snapshot

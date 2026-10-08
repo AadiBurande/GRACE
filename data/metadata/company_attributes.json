@@ -195,8 +195,28 @@
    "source_chunk_id": "CH-1c52eeab"
   },
   "business": {
-   "products": [],
-   "markets": [],
+   "products": [
+    "digital SoCs",
+    "analog and RF designs",
+    "complex mixed-signal ICs",
+    "SD&A platform",
+    "Allegro X",
+    "OrCAD X",
+    "Sigrity X",
+    "AWR",
+    "Fidelity",
+    "Celsius"
+   ],
+   "markets": [
+    "consumer",
+    "hyperscale computing",
+    "5G communications",
+    "mobile",
+    "automotive",
+    "aerospace and defense",
+    "industrial",
+    "life science vertical sectors"
+   ],
    "source_document_id": "DOC-CDNS-10-K-2026",
    "source_chunk_ids": [
     "CH-943e3890",
@@ -204,7 +224,9 @@
     "CH-4eb89260",
     "CH-427aea4c",
     "CH-b5efbc9e"
-   ]
+   ],
+   "industry": "semiconductor and systems companies developing products",
+   "industry_quote": "The customers for these services primarily consist of semiconductor and systems companies developing products for the consumer, hyperscale computing, 5G communications, mobile, automotive, aerospace and defense, industrial and life science vertical sectors."
   },
   "profile": {
    "name": "Cadence Design Systems",
@@ -626,7 +648,14 @@
  },
  "ON": {
   "name": "ON Semiconductor",
-  "hq": null,
+  "hq": {
+   "city": "Scottsdale",
+   "state": "Arizona",
+   "zip": "85250",
+   "quote": "orporation or organization) (I.R.S. Employer Identification No.) 5701 N. Pima Road Scottsdale , AZ 85250 (Address of principal executive offices)",
+   "source_document_id": "DOC-ON-10-K-2026",
+   "source_chunk_id": "CH-5af204a8"
+  },
   "business": {
    "products": [
     "intelligent power technologies",
@@ -740,7 +769,14 @@
  },
  "SNPS": {
   "name": "Synopsys",
-  "hq": null,
+  "hq": {
+   "city": "Sunnyvale",
+   "state": "California",
+   "zip": "94085",
+   "quote": "organization) (I.R.S. Employer Identification No.) 675 Almanor Avenue 94085 Sunnyvale , California (Address of principal executive offices)",
+   "source_document_id": "DOC-SNPS-10-K-2025",
+   "source_chunk_id": "CH-16cc5df9"
+  },
   "business": {
    "products": [
     "design services",
@@ -784,7 +820,14 @@
  },
  "SWKS": {
   "name": "Skyworks Solutions",
-  "hq": null,
+  "hq": {
+   "city": "Irvine",
+   "state": "California",
+   "zip": "92617",
+   "quote": "nization) (I.R.S. Employer Identification No.) 5260 California Avenue 92617 Irvine , California (Address of principal executive offices)",
+   "source_document_id": "DOC-SWKS-10-K-2025",
+   "source_chunk_id": "CH-20c7fc9f"
+  },
   "business": {
    "products": [
     "5G small cell solutions",
@@ -822,7 +865,14 @@
  },
  "TER": {
   "name": "Teradyne",
-  "hq": null,
+  "hq": {
+   "city": "North Reading",
+   "state": "Massachusetts",
+   "zip": "01864",
+   "quote": "poration or organization) (I.R.S. Employer Identification Number) 600 RIVERPARK DRIVE NORTH READING , MASSACHUSETTS 01864 (Address of principal executive offices)",
+   "source_document_id": "DOC-TER-10-K-2026",
+   "source_chunk_id": "CH-a9ce4dce"
+  },
   "business": {
    "products": [
     "high-performance test systems",

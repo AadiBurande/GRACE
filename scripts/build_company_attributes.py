@@ -18,6 +18,8 @@ source_document_id), so the graph holds them with provenance.
 Usage (from backend/):
     poetry run python ../scripts/build_company_attributes.py
     poetry run python ../scripts/build_company_attributes.py --write-graph
+    poetry run python ../scripts/build_company_attributes.py --write-graph --tickers ADI ON      # new companies only
+    poetry run python ../scripts/build_company_attributes.py --write-graph --hq-only             # headquarters only
 """
 
 from __future__ import annotations
@@ -55,16 +57,23 @@ US_STATES = {
     "Wisconsin": "WI", "Wyoming": "WY", "District of Columbia": "DC",
 }
 _STATE_NAMES = {abbr: name for name, abbr in US_STATES.items()}
-_MARKER = re.compile(r"address\s+of\s+principal\s+executive\s+offices", re.IGNORECASE)
-_STATE_ALT = "|".join(sorted((re.escape(s) for s in list(US_STATES) + list(US_STATES.values())), key=len, reverse=True))
-_CITY_STATE_ZIP = re.compile(
-    rf"(?P<city>[A-Z][A-Za-z.'-]*(?:\s+[A-Z][A-Za-z.'-]*){{0,4}})\s*,\s*(?P<state>{_STATE_ALT})\s+"
-    rf"(?P<zip>\d{{5}})(?:\s*-\s*\d{{4}})?"
-)
+# "(Address of principal executive offices)" and "(Address, zip code and telephone number, including
+# area code, of principal executive offices)"
+_MARKER = re.compile(r"address\b[^()]{0,90}?\bprincipal\s+executive\s+offices", re.IGNORECASE)
+# State names in any case ("MASSACHUSETTS"); two-letter codes only in upper case ("in" is not Indiana)
+_STATE_ALT = ("(?i:" + "|".join(sorted((re.escape(s) for s in US_STATES), key=len, reverse=True)) + ")|"
+              + "|".join(sorted(US_STATES.values())))
+_CITY = r"(?P<city>[A-Z][A-Za-z.'-]*(?:\s+[A-Z][A-Za-z.'-]*){0,4})"
+_ZIP = r"(?<![\d-])(?P<zip>\d{5})(?:\s*-\s*\d{4})?(?!\d)"
+# "Santa Clara, California 95054" — the usual layout
+_CITY_STATE_ZIP = re.compile(rf"{_CITY}\s*,\s*(?P<state>{_STATE_ALT})\s+{_ZIP}")
+# "675 Almanor Avenue 94085 Sunnyvale, California (Address …) (Zip Code)" — the ZIP cell flattened before the city
+_ZIP_CITY_STATE = re.compile(rf"{_ZIP}\s+{_CITY}\s*,\s*(?P<state>{_STATE_ALT})(?![A-Za-z])")
 # Street words: the city follows the last of them ("2485 Augustine Drive Santa Clara")
 _STREET = {"drive", "dr", "avenue", "ave", "boulevard", "blvd", "parkway", "pkwy", "expressway", "way", "street",
            "st", "road", "rd", "box", "suite", "plaza", "lane", "court", "circle", "highway", "center"}
 _STOP = {"and", "the", "for", "with", "that", "from", "into", "their", "its", "of", "in", "a", "an"}
+_STATE_BY_UPPER = {**{name.upper(): name for name in US_STATES}, **_STATE_NAMES}   # "MASSACHUSETTS" / "MA" → name
 
 
 def parse_hq(text: str) -> Optional[Dict[str, str]]:
@@ -74,16 +83,18 @@ def parse_hq(text: str) -> Optional[Dict[str, str]]:
     if not m:
         return None
     window = text[max(0, m.start() - 400): m.start()]
-    found = list(_CITY_STATE_ZIP.finditer(window))
+    found = list(_CITY_STATE_ZIP.finditer(window)) or list(_ZIP_CITY_STATE.finditer(window))
     if not found:
         return None
     hit = found[-1]
     words = hit.group("city").split()
     cut = max((i + 1 for i, w in enumerate(words) if w.lower().rstrip(".") in _STREET), default=0)
     city = " ".join(words[cut:])
+    if city.isupper():                      # "NORTH READING" on an all-capitals cover page
+        city = city.title()
     state = hit.group("state")
     quote = window[max(0, hit.start() - 70): hit.end()].strip()
-    return {"city": city, "state": _STATE_NAMES.get(state, state), "zip": hit.group("zip"),
+    return {"city": city, "state": _STATE_BY_UPPER.get(state.upper(), state), "zip": hit.group("zip"),
             "quote": quote + " (Address of principal executive offices)"}
 
 
@@ -167,11 +178,13 @@ async def _business(rec: dict) -> Dict[str, object]:
         biz = await get_llm_provider().generate_structured(
             prompt=prompt, output_model=_Business, temperature=0.0, max_tokens=300)
     except ValueError:
-        # Greedy decoding repeats a malformed output on every retry (seen: the JSON schema echoed back);
-        # the answer model's normal seeded sampling lets the retries differ
+        # Seen with one filing: the model copies the JSON schema back instead of filling it, at any
+        # sampling setting. Showing the shape of the answer, as the leadership prompts do, gets it filled.
+        shaped = (prompt + '\n\nReturn JSON: {"industry": "<3-8 words>", "products": ["<product or platform>"], '
+                           '"markets": ["<market or customer group>"]}')
         try:
             biz = await get_llm_provider().generate_structured(
-                prompt=prompt, output_model=_Business, temperature=settings.llm_temperature, max_tokens=300)
+                prompt=shaped, output_model=_Business, temperature=0.0, max_tokens=300)
         except ValueError as e:
             # No usable output: leave the business attributes empty (the coverage report flags it)
             print(f"{rec['ticker']}: business attributes not extracted ({str(e)[:80]})", flush=True)
@@ -219,6 +232,9 @@ async def main() -> None:
     parser.add_argument("--graph-only", action="store_true", help="Write the existing JSON to the graph")
     parser.add_argument("--tickers", nargs="*",
                         help="Build only these companies and keep the others' stored attributes (new filings)")
+    parser.add_argument("--hq-only", action="store_true",
+                        help="Re-read only the headquarters from the cover page (no model call); "
+                             "the stored business attributes are kept")
     args = parser.parse_args()
     if args.graph_only:
         await write_graph(json.loads(OUT.read_text(encoding="utf-8")))
@@ -229,9 +245,15 @@ async def main() -> None:
     chroma_client.connect()
     profiles = json.loads(PROFILES.read_text(encoding="utf-8")) if PROFILES.exists() else {}
     only = {t.upper() for t in args.tickers or []}
-    attributes: Dict[str, dict] = json.loads(OUT.read_text(encoding="utf-8")) if only and OUT.exists() else {}
+    keep_stored = (only or args.hq_only) and OUT.exists()
+    attributes: Dict[str, dict] = json.loads(OUT.read_text(encoding="utf-8")) if keep_stored else {}
     for ticker, rec in sorted(_latest_10k().items()):
         if only and ticker not in only:
+            continue
+        if args.hq_only and ticker in attributes:
+            attributes[ticker]["hq"] = _cover_page(rec["document_id"])
+            hq = attributes[ticker]["hq"] or {}
+            print(f"{ticker}: HQ {hq.get('city')}, {hq.get('state')} {hq.get('zip')}", flush=True)
             continue
         attributes[ticker] = {
             "name": rec["company"],
