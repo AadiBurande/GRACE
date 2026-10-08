@@ -8,7 +8,8 @@ Run-by-run analyses live next to their results (`backend/eval/results/<run>/ANAL
 |---|---|---|---|
 | Eval set | `backend/data/evaluation/eval_set.json` | 50 | Development set; fixes were made while looking at it |
 | Held-out v1 | `backend/data/evaluation/heldout_set.json` | 25 | Written 2026-10-02 after the generalisation fixes. Inspected after its run (D 0.68 vs A 0.70), so it now counts as development data |
-| **Held-out v3** | `backend/eval/heldout_v3.jsonl` | 50 | **Frozen.** The only set used for the final comparison (Phase 4) |
+| **Held-out v3** | `backend/eval/heldout_v3.jsonl` | 50 | **Frozen.** Used once, for the Phase 4 comparison; seen since then, so it now counts as development data |
+| **Held-out v4** | `backend/eval/heldout_v4.jsonl` | 30 | **Frozen 2026-10-08, before Phase 6 Step 1.** Company knowledge beyond leadership, on the 78-filing corpus; the only set used for the Phase 6 comparison (Step 5) |
 
 ## Fixed configuration (chosen in Phase 2, used for every later run)
 
@@ -165,6 +166,7 @@ Leadership edges carry `valid_from` and `valid_to`. Both are **filing dates**: t
 | File | SHA-256 | Frozen | Commit / tag |
 |---|---|---|---|
 | `backend/eval/heldout_v3.jsonl` | `010032f53a0e5cf4609ea3af53cc299bc0715cca70644672948072ad2a642641` | 2026-10-02 | `eb9b00b` / `heldout-v3-frozen` |
+| `backend/eval/heldout_v4.jsonl` | `760e0cb0bf9d1f0592b410e54bf56c7868410ac3c9aa4bd70e0957a5940ab093` | 2026-10-08 | tag `heldout-v4-frozen` |
 
 **Rules:**
 - The file is never edited, and nothing is tuned against it.
@@ -191,3 +193,31 @@ Leadership edges carry `valid_from` and `valid_to`. Both are **filing dates**: t
 | change_over_time | 5 | Board and officer changes between consecutive filings |
 
 Small categories (n = 5–12) are noisy; report them with n.
+
+### How held-out v4 was built (Phase 6 Step 0)
+
+Thirty questions on what the corpus says about the companies beyond their leadership, written and frozen **before** any Phase 6 change to the system (XBRL facts, section labels, relationship extraction). The same rules apply as for v3: the file is never edited, nothing is tuned against it, the hash is verified before every run, and `test_frozen_heldout.py` fails if it changes.
+
+- **Source:** written from the filings only — the latest 10-K of each company, read from `backend/data/chunks/*/chunks.json`. GRACE was not run on these questions and no answers were inspected. Seven questions asked of the live system earlier that day (Phase 5 checks) were kept out, and so were their subjects (Qorvo's product areas, what Entegris sells).
+- **Citations:** every reference answer cites verbatim filing text with the filing's accession number (43 quotes). `scripts/verify_eval_citations.py backend/eval/heldout_v4.jsonl` reports 0 missing.
+- **Figures:** each financial figure is the filing's own, with its fiscal year stated. The 11 questions on revenue, R&D and profit also carry the matching SEC XBRL facts (`xbrl_facts`: tag, period end, value, accession number), fetched from the SEC Company Facts API. Every derived figure in a reference (growth, share of revenue, margin) was recomputed from those values.
+- **Cross-company questions (4):** H4-05 (Synopsys against Cadence), H4-08 (Texas Instruments against Monolithic Power), H4-21 (foundries NVIDIA and Qualcomm share), H4-24 (the competitor Lam Research names that is itself in the corpus).
+- **Companies:** 19 of the 22, old and new: ADI, AMD, CDNS, ENTG, INTC, KLAC, LRCX, MCHP, MKSI, MPWR, MRVL, NVDA, ON, QCOM, QRVO, SNPS, SWKS, TER, TXN.
+- **Wording:** checked against the 132 earlier questions (eval set, held-out v1 and v3, the Phase 5 live checks); the highest word overlap is 0.46, between questions about different facts.
+- **Key terms:** `a|b` means either form counts; figures are given as the filing writes them plus the usual rounded forms. Every reference answer satisfies its own key terms.
+- **`ideal_tools`:** `graph` stands for a structured fact (a figure or a relationship, wherever Phase 6 stores it), `vector` for text. No fact-lookup tool existed when the file was frozen.
+- **State at the freeze:** the 78-filing corpus; leadership, auditor and headquarters repairs described above already applied; none of Steps 1–4.
+
+| Category | n | What it tests |
+|---|---|---|
+| revenue_growth | 5 | Revenue by year and growth, including a three-year comparison and one cross-company comparison |
+| rd_spending | 3 | R&D expense, its change and its share of revenue (one cross-company) |
+| profitability | 3 | Net income, gross margin and their direction |
+| segment_revenue | 4 | Revenue by segment and what drove it |
+| customers | 3 | Major customers and their share of revenue |
+| suppliers | 3 | Foundries and assembly/test suppliers (one cross-company: shared foundries) |
+| competitors | 3 | Named competitors (one cross-company: a competitor that is in the corpus) |
+| products | 3 | Product lines, divisions and service businesses |
+| strategy | 3 | What a company says it is focusing on |
+
+Categories have 3 to 5 questions: one question moves a category by 0.20 to 0.33. Step 5 reports them with n, as mean and range over three runs each of A and D with seeds 42, 43 and 44 — the Phase 4 protocol.

@@ -28,10 +28,14 @@ CORE_CATEGORIES = (
 HELDOUT_CATEGORIES = ("implicit_company", "strategy_narrative")
 # Frozen held-out set v3 (backend/eval/heldout_v3.jsonl) — the final comparison (Phase 4)
 HELDOUT_V3_CATEGORIES = ("role_wording", "strategy_text", "chart", "board_comparison", "change_over_time")
-CATEGORIES = CORE_CATEGORIES + HELDOUT_CATEGORIES + HELDOUT_V3_CATEGORIES
+# Frozen held-out set v4 (backend/eval/heldout_v4.jsonl) — company knowledge beyond leadership (Phase 6)
+HELDOUT_V4_CATEGORIES = ("revenue_growth", "rd_spending", "profitability", "segment_revenue", "customers",
+                         "suppliers", "competitors", "products", "strategy")
+CATEGORIES = CORE_CATEGORIES + HELDOUT_CATEGORIES + HELDOUT_V3_CATEGORIES + HELDOUT_V4_CATEGORIES
 
 _EVAL_DIR = Path(__file__).resolve().parents[2] / "eval"
 HELDOUT_V3 = _EVAL_DIR / "heldout_v3.jsonl"
+HELDOUT_V4 = _EVAL_DIR / "heldout_v4.jsonl"
 
 
 class EvalItem(BaseModel):

@@ -140,9 +140,9 @@ def main() -> None:
         args.out.write_text(text, encoding="utf-8")
     print(text)
     if args.sample and args.sample_out:
-        from app.evaluation.dataset import HELDOUT_V3, default_path, load_eval_set
+        from app.evaluation.dataset import HELDOUT_V3, HELDOUT_V4, default_path, load_eval_set
 
-        path = {"heldout_v3": HELDOUT_V3, "eval": default_path(),
+        path = {"heldout_v3": HELDOUT_V3, "heldout_v4": HELDOUT_V4, "eval": default_path(),
                 "heldout": default_path().with_name("heldout_set.json")}[args.question_set]
         items = {i.id: i for i in load_eval_set(path)}
         args.sample_out.write_text(sample_for_handcheck(args.runs, args.modes, args.sample, args.sample_seed, items),

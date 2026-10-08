@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 from app.config.settings import settings  # noqa: E402
 from app.evaluation.ablations import MODES  # noqa: E402
-from app.evaluation.dataset import HELDOUT_V3, default_path, load_eval_set, verify_frozen  # noqa: E402
+from app.evaluation.dataset import HELDOUT_V3, HELDOUT_V4, default_path, load_eval_set, verify_frozen  # noqa: E402
 from app.evaluation.resources import ResourceMonitor  # noqa: E402
 from app.evaluation.runner import export, format_table, judge_records, load_records, run_one  # noqa: E402
 from app.llm.provider import describe_models  # noqa: E402
@@ -55,7 +55,9 @@ SETS = {
     "probe": (ROOT / "backend" / "eval" / "probe_set.json", "_probe"),
     # The frozen held-out set: its hash is verified before every run (Phase 4)
     "heldout_v3": (HELDOUT_V3, "_heldout_v3"),
+    "heldout_v4": (HELDOUT_V4, "_heldout_v4"),
 }
+FROZEN = {"heldout_v3": HELDOUT_V3, "heldout_v4": HELDOUT_V4}
 
 
 def _comparable(config: dict) -> dict:
@@ -115,9 +117,9 @@ async def main() -> None:
         settings.eval_judge_model = args.judge_model
     if args.seed is not None and not args.judge_only:
         settings.llm_seed = args.seed
-    if args.question_set == "heldout_v3":
+    if args.question_set in FROZEN:
         try:
-            print("held-out v3 verified, SHA-256", verify_frozen(), flush=True)
+            print(f"{args.question_set} verified, SHA-256", verify_frozen(FROZEN[args.question_set]), flush=True)
         except ValueError as e:
             sys.exit(f"Refusing to run: {e}")
 
