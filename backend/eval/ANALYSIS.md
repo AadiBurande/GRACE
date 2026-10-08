@@ -210,6 +210,71 @@ Compared with the run on the same 78-filing corpus before the repairs and this s
 - A question that names no company ("the chipmaker based in Boise") reaches the facts only after the company has been identified.
 - The fiscal year is the one the filer declares in XBRL; it was not checked against wording in every older 10-K outside the corpus.
 
+## Phase 6 Step 2 (2026-10-08): section labels for chunks, and retrieval scoped by section
+
+Per-filing table: `results/phase6_section_labels.md` (generated). Held-out v4 was not run or looked at.
+
+### Why the old labels were wrong
+
+The first labeller looked at the top of each 3,000-character slice of a filing for any mention of "Item N" or "board of directors"; a cross-reference was enough to relabel everything after it (KLA's audit report sat under "Item 12 Security Ownership"; 22 chunks of one 10-K under "Item 9 Changes in Accountants"). The chunker then grouped slices by that label, so chunks were not in reading order either. **Only 21% of 10-K chunks and 5% of proxy chunks carried the label the new method gives them.**
+
+### The new labels (`app/ingestion/sections.py`, `scripts/relabel_sections.py`)
+
+- **Method:** each filing's text is read again in reading order, one HTML text node per line (the ingestion loader; no model, no network). Headings are located line by line, and every chunk is found again in that text by a passage from its middle and takes the label of the section it falls in. All 40,397 chunks were found.
+- **10-K:** "Item N. Title" heading lines. The table of contents and any cross-reference index are set aside (many item headings close together and in order), references inside a sentence are ignored, and the longest run of items in filing order is taken, so one stray mention cannot displace the real headings. Titles split across text nodes (small capitals) are joined. Financial statements printed after the last item are Item 8.
+- **Intel's 10-Ks** carry no item headings; their sections are read from the page footers ("Our Business 16", "MD&A 21", "Risk Factors 45").
+- **Proxy statements:** short heading lines that start with a section title (election of directors, corporate governance, director compensation, compensation discussion and analysis, compensation tables, pay versus performance, audit matters, security ownership, stockholder proposals, other proposals, meeting information, appendix).
+- **Stored on every chunk** (chunk files and the 35,191 indexed chunks): `section`, `section_group` and `section_v1` (the old label). Ids and embeddings are unchanged; index backup before the change: `../snapshots/v5-before-step2/chroma.tar` (SHA-256 `0caae51332ef32ffbdacbf6f48831e08e55c8da3b5140ed910b9ea94c621e304`). New filings are labelled the same way at ingestion.
+
+| 10-K section group | Indexed chunks | Share |
+|---|---|---|
+| Item 8 Financial Statements | 5,241 | 34% |
+| Item 1A Risk Factors | 4,041 | 26% |
+| Other (cover, Items 1B–6, 7A, 9–16) | 2,320 | 15% |
+| Item 7 MD&A | 1,847 | 12% |
+| Item 1 Business | 1,824 | 11% |
+
+Item 1, 1A, 7 and 8 were found in all 32 annual reports. Proxy chunks: Compensation 41%, Board and governance 19%, Proposals and meeting 19%, Appendix 13%, Audit 3%, Ownership 2%.
+
+### Hand-check of the labels
+
+Forty indexed chunks drawn at random (seed 2026), judged from their text by Claude (the assistant), not by a second reader.
+
+| | n | Exact section right | Section group right |
+|---|---|---|---|
+| 10-K | 20 | 19 | 20 |
+| DEF 14A | 20 | 13 | 18 |
+
+- The one 10-K miss is a chunk that straddles Items 2 and 3.
+- Proxy misses are mostly a neighbouring sub-section (compensation tables labelled as discussion and analysis; director biographies under a governance heading). Two are wrong at group level: executive-compensation text under a governance heading, and plan text under meeting information. **For proxies the group is the dependable label.**
+
+### Retrieval scoped by section
+
+- **Planner** (`app/agents/section_scope.py`, `decomposition.scope_by_section`): each text sub-question gets the 10-K sections that fit its topic — risks → Item 1A; products, technology, innovation, strategy, competition, operations → Item 1 and Item 7; results and what drove them → Item 7 and Item 8; accounting policies, notes and tables → Item 8 and Item 7. A sub-question on none of these is not scoped; proxy searches are not scoped.
+- **Search tool:** a second query limited to those sections adds its candidates to the pool before reranking. The reranker still picks the final passages, so a better passage in another section is not lost. The Phase 3 "risk boost" is now this same mechanism on the corrected labels.
+- The baseline (mode A) is not scoped; it sees the new section name next to each passage.
+
+### Check on the old sets (seed 42, one run each)
+
+Runs `*_evaluation_step2`, `*_heldout_step2`; mode D compared with the run after Step 1, mode A with its last run (`*_corpus78`).
+
+| Set (n) | A before | A after | D before | D after |
+|---|---|---|---|---|
+| eval (50) | 0.70 | 0.78 | 0.94 | 0.95 |
+| held-out v1 (25) | 0.74 | 0.68 | 0.96 | 0.96 |
+| both (75) | 0.71 | 0.75 | 0.95 | 0.95 |
+
+- **GRACE got no worse:** one D verdict changed (EV-31, partial → correct), none fell.
+- **The old sets hardly exercise the scoping:** of 35 text searches in the two D passes, 9 were scoped by the planner. A benefit, if there is one, has to show on held-out v4 (Step 5), whose product and strategy questions are text questions.
+- **Baseline:** 15 of its 75 verdicts changed (9 up, 6 down), although the only thing that changed for it is the section name printed next to each passage. That is the size of mode A's run-to-run variation on these sets.
+
+### Limits
+
+- Proxy sub-sections are approximate (13 of 20 exact in the sample).
+- A chunk that straddles two sections takes the label of its middle.
+- Page ranges on chunks (`page_start`, `page_end`) still come from the first chunker and span whole label groups; they were not corrected.
+- Chart images keep the section recorded when they were extracted.
+
 ## How the temporal graph's dates are reported
 
 Leadership edges carry `valid_from` and `valid_to`. Both are **filing dates**: the date of the first filing that reported the fact and of the first filing that no longer did. Answers, evidence text and the UI word them as "reported in filings from … to …" (or "to the latest filing" while still reported) — never as the dates a person started, served or left. Phase 3 found the earlier wording was graded wrong, correctly (EV-27).

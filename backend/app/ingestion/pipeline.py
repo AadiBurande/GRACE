@@ -25,6 +25,7 @@ from tqdm import tqdm
 from app.ingestion.chart_extractor import extract_visual_assets
 from app.ingestion.chunker import chunk_document
 from app.ingestion.embeddings import embed_chunks, store_embeddings_in_chroma
+from app.ingestion.sections import label_filing, section_group
 from app.ingestion.pdf_loader import load_filing
 from app.models.document import FilingType
 from app.utils.filesystem import chunks_path, metadata_path, processed_path
@@ -147,6 +148,14 @@ async def ingest_document(
         # ── 3. Chunk document ────────────────────────────────────────────
         print(f"   ✂  Chunking ({document.total_pages} pages)...")
         chunks = chunk_document(document, filing_type=filing_type)
+        # Section labels read from the filing's own headings. The chunker grouped pages by the
+        # first labeller's label (kept as section_v1: chunk ids are derived from it)
+        first_labels = {c.chunk_id: c.metadata.section for c in chunks}
+        labels = label_filing(
+            [{"chunk_id": c.chunk_id, "text": c.text, "section": c.metadata.section} for c in chunks],
+            document.pages, filing_type_str)["labels"]
+        for c in chunks:
+            c.metadata.section = labels[c.chunk_id]
         parent_chunks = [c for c in chunks if c.is_parent]
         child_chunks = [c for c in chunks if not c.is_parent]
 
@@ -162,6 +171,8 @@ async def ingest_document(
                 "parent_chunk_id": chunk.parent_chunk_id,
                 "is_parent": chunk.is_parent,
                 "section": chunk.metadata.section,
+                "section_group": section_group(chunk.metadata.section or ""),
+                "section_v1": first_labels[chunk.chunk_id],
                 "filing_type": chunk.metadata.filing_type.value if chunk.metadata.filing_type else "",
                 "page_start": chunk.metadata.page_start,
                 "page_end": chunk.metadata.page_end,

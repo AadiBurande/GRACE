@@ -101,6 +101,7 @@ async def route_and_execute(
             question=sub_question.question,
             context=context,
             expand_query=expand_query,
+            sections=sub_question.sections or None,
         )
 
     elif active_tool == ToolName.VISION_ANALYSIS:

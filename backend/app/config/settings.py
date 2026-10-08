@@ -144,6 +144,8 @@ class Settings(BaseSettings):
     retrieval_section_boost: bool = True
     # Preferred section for risk-factor questions
     retrieval_risk_section: str = "Item 1A Risk Factors"
+    # The planner names the 10-K sections a text sub-question is searched in first (section_scope.py)
+    retrieval_section_scope: bool = True
     # Number of additional results fetched before reranking (overcollect ratio)
     retrieval_overcollect_k: int = 20
     # "Why / how / strategy" questions are phrased unlike filings: also search with a

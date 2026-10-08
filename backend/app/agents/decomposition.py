@@ -371,6 +371,24 @@ def ground_in_schema(sub_questions: List[SubQuestion], schema_text: str) -> List
     return sub_questions
 
 
+def scope_by_section(sub_questions: List[SubQuestion]) -> List[SubQuestion]:
+    """Name the 10-K sections each text sub-question should be searched in first.
+
+    Products, technology and strategy are described in Item 1 and MD&A, risks in Item 1A, what
+    drove the results in MD&A, policies and tables in the notes (app/agents/section_scope.py).
+    Graph and chart sub-questions are left alone; so is a text sub-question on no such topic.
+    """
+    from app.agents.section_scope import sections_for
+
+    for sq in sub_questions:
+        if sq.preferred_tool != ToolName.VECTOR_SEARCH or not settings.retrieval_section_scope:
+            continue
+        sq.sections = sections_for(sq.question)
+        if sq.sections:
+            logger.info("decomposition_section_scope", sq_id=sq.id, question=sq.question[:80], sections=sq.sections)
+    return sub_questions
+
+
 def _fact_lookup(question: str):
     """The structured fact (a figure from the XBRL facts, an auditor of record) a question asks for.
 
@@ -686,7 +704,7 @@ async def decompose_question(
             sub_questions = keep_role_lookup_whole(question, sub_questions, schema_text)
             sub_questions = keep_fact_lookup_whole(question, sub_questions, schema_text)
             sub_questions = keep_narrative_whole(question, sub_questions, schema_text)
-            sub_questions = ground_in_schema(sub_questions, schema_text)
+            sub_questions = scope_by_section(ground_in_schema(sub_questions, schema_text))
             if not settings.vision_enabled:
                 # Ablation (no vision): chart questions fall back to the filing text
                 for sq in sub_questions:
@@ -717,9 +735,9 @@ async def decompose_question(
             logger.warning("decomposition_fallback", question=question[:80])
             whole = [SubQuestion(question=question, preferred_tool=ToolName.VECTOR_SEARCH, dependencies=[],
                                  order=0, status="pending")]
-            return ground_in_schema(
+            return scope_by_section(ground_in_schema(
                 keep_fact_lookup_whole(question, keep_role_lookup_whole(question, whole, schema_text), schema_text),
-                schema_text)
+                schema_text))
 
     # Should not reach here
     return [

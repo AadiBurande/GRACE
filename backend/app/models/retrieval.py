@@ -112,6 +112,10 @@ class SubQuestion(BaseModel):
     order: int = Field(default=0, description="Execution order")
     status: str = Field(default="pending", description="pending | running | completed | failed")
     result: Optional[ToolResult] = Field(default=None)
+    sections: List[str] = Field(
+        default_factory=list,
+        description="10-K sections (section groups) a text search looks in first; empty = not scoped"
+    )
 
 
 class AgentState(BaseModel):

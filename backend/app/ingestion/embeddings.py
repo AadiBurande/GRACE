@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 from typing import Any
 
+from app.ingestion.sections import section_group
 from app.config.settings import settings
 from app.ingestion.chunker import Chunk
 from app.llm.provider import get_embedder
@@ -116,6 +117,7 @@ def store_embeddings_in_chroma(
         {
             "document_id": chunk.metadata.document_id,
             "section": chunk.metadata.section or "",
+            "section_group": section_group(chunk.metadata.section or ""),
             "filing_type": chunk.metadata.filing_type.value if chunk.metadata.filing_type else "",
             "page_start": chunk.metadata.page_start or 0,
             "page_end": chunk.metadata.page_end or 0,

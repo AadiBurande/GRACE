@@ -39,6 +39,7 @@ SENTENCE_EXPAND_CHARS = 300
 CHUNK_PREVIEW_CHARS = 1200
 
 # Keywords that indicate a risk-factor / disclosure question
+RISK_SECTION_GROUP = "Item 1A"       # section_group of settings.retrieval_risk_section
 _RISK_KEYWORDS = (
     "risk factor", "risk", "disclose", "disclosure",
     "dependence", "concentration", "manufacturer", "supplier",
@@ -191,6 +192,7 @@ def _build_where_filter(
     filing_type: Optional[str] = None,
     matched_doc_ids: Optional[List[str]] = None,
     exclude_sections: Optional[List[str]] = None,
+    section_groups: Optional[List[str]] = None,
 ) -> Optional[Dict[str, Any]]:
     """Build a ChromaDB metadata where-filter from optional parameters.
 
@@ -213,6 +215,8 @@ def _build_where_filter(
     if exclude_sections:
         for exc in exclude_sections:
             conditions.append({"section": {"$ne": exc}})
+    if section_groups:
+        conditions.append({"section_group": {"$in": list(section_groups)}})
 
     if not conditions:
         return None
@@ -333,8 +337,13 @@ async def run_vector_search(
     expand_parents: bool = True,
     context: str = "",
     expand_query: Optional[bool] = None,
+    sections: Optional[List[str]] = None,
 ) -> ToolResult:
     """Execute a vector similarity search.
+
+    sections: 10-K section groups ("Item 1", "Item 1A", "Item 7", "Item 8") the planner chose
+    for this sub-question. Candidates from those sections join the pool before reranking; the
+    reranker still picks the final passages, so a better passage elsewhere is not lost.
 
     Pipeline: question → embed → ChromaDB query → parent expansion → ToolResult
 
@@ -453,26 +462,27 @@ async def run_vector_search(
             has_filter=where_filter is not None,
         )
 
-        # --- Phase 3: Section boost ---
-        # If this is a risk-factor question and section_boost is enabled,
-        # run a second query filtered to Item 1A and merge in any new chunks.
+        # --- Section scope ---
+        # The planner's sections for this sub-question (section_scope.py), plus Item 1A for a
+        # risk question (the Phase 3 boost, now on labels read from the filing's headings):
+        # a second query limited to those sections, merged into the candidates.
         question_lower = question.lower()
         is_risk_question = any(kw in question_lower for kw in _RISK_KEYWORDS)
+        scope = list(sections or [])
+        if settings.retrieval_section_boost and is_risk_question and RISK_SECTION_GROUP not in scope:
+            scope.append(RISK_SECTION_GROUP)
 
-        if (
-            settings.retrieval_section_boost
-            and is_risk_question
-            and section is None  # Don't double-filter if caller already specified a section
-        ):
+        if scope and section is None:   # an explicit section filter already narrows the search
             try:
                 section_filter = _build_where_filter(
                     matched_doc_ids=matched_doc_ids,
-                    section=settings.retrieval_risk_section,
+                    section_groups=scope,
                     exclude_sections=None,
                 )
                 section_results = collection.query(
                     query_embeddings=[query_embedding],
-                    n_results=min(top_k, 8),  # Fetch up to 8 section-specific results
+                    # as many scoped candidates as the reranker takes; a handful without it
+                    n_results=settings.rerank_candidates if reranker_enabled() else min(top_k, 8),
                     include=["documents", "metadatas", "distances"],
                     **({"where": section_filter} if section_filter else {}),
                 )
@@ -497,7 +507,7 @@ async def run_vector_search(
                 if added:
                     logger.info(
                         "section_boost_applied",
-                        section=settings.retrieval_risk_section,
+                        sections=scope,
                         added_chunks=added,
                         total_chunks=len(documents),
                     )
