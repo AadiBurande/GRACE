@@ -439,6 +439,64 @@ Runs `*_step4`, `*_step4b`, `*_step4c`.
 - **External organisations are joined by a short alias list**; two spellings not on it stay two organisations.
 - **The other generic edges** (`HAS_RISK`, `PARTNER_OF`, `ACQUIRED`, `MENTIONED_IN`, about 140, from three filings) were left as they were; they are unsourced.
 
+## Phase 6 Step 5 (2026-10-12): held-out v4 — the Phase 6 result
+
+Generated tables: `results/phase6_step5_heldout_v4.md`; judge sample with hand-check notes: `results/phase6_step5_judge_sample.md`. Runs `*_heldout_v4_step5-seed42`, `-seed43`, `-seed44`.
+
+**Protocol (as Phase 4):** the SHA-256 of `heldout_v4.jsonl` was verified by each run before it started (`760e0cb0…5940ab093`); modes A and D, three runs each, answer-model seeds 42, 43, 44; fixed configuration above; judge qwen2.5:7b at temperature 0. The set had never been run or read during Steps 1–4. Nothing was changed after the runs.
+
+### Result
+
+**Full system D 0.79 (0.78–0.82) against baseline A 0.52 (0.50–0.55): +0.27, 95% bootstrap interval +0.17 to +0.38** (10,000 resamples of the 30 questions). D was better on 20 questions, A on 3, equal on 7.
+
+| Category | n | A: mean (range) | D: mean (range) |
+|---|---|---|---|
+| revenue_growth | 5 | 0.80 (0.70–1.00) | 1.00 (1.00–1.00) |
+| segment_revenue | 4 | 0.71 (0.62–0.75) | 0.96 (0.88–1.00) |
+| profitability | 3 | 0.67 (0.50–0.83) | 1.00 (1.00–1.00) |
+| rd_spending | 3 | 0.00 (0.00–0.00) | 0.78 (0.67–1.00) |
+| suppliers | 3 | 0.50 (0.33–0.67) | 0.83 (0.83–0.83) |
+| products | 3 | 0.50 (0.50–0.50) | 0.72 (0.67–0.83) |
+| strategy | 3 | 0.50 (0.33–0.67) | 0.67 (0.50–0.83) |
+| customers | 3 | 0.61 (0.50–0.83) | 0.61 (0.50–0.83) |
+| competitors | 3 | 0.17 (0.17–0.17) | 0.39 (0.17–0.50) |
+| **all** | **30** | **0.52 (0.50–0.55)** | **0.79 (0.78–0.82)** |
+
+Categories have 3 to 5 questions each: one question moves a category of three by 0.33, so only the overall difference is reliable.
+
+### Where the gain comes from
+
+| Evidence the D answer rested on | Answers (of 90) | Mean score |
+|---|---|---|
+| Figures from SEC XBRL (Step 1) | 26 | 1.00 |
+| Relationship rows (Step 4) | 36 | 0.81 |
+| Filing text only | 28 | 0.59 |
+
+- **Figures:** every answer that rested on the XBRL facts was marked correct; the baseline scored 0.00 on R&D spending and 0.67 on profitability from text alone.
+- **Relationships:** segment revenue and suppliers gained most. Customers did not gain, and competitors stayed low.
+- **Text-only answers** are where D is closest to the baseline (0.59 against A's 0.52 overall). 11 of the 90 D answers fell back to the baseline's direct answer because no claim could be verified.
+
+### Failures (read after the runs; nothing was changed)
+
+- **H4-23, wrong in all three runs:** "Who competes with Teradyne in semiconductor test?" The graph holds Teradyne's 25 named competitors and the question went to the graph, but no claim was verified in any run, and the fallback answer from text found no names. Why verification failed was not investigated.
+- **H4-18, customers:** NVIDIA's two direct customers (22% and 14% of revenue) are tagged in the filing together with a segment, which the reader of the tags skips; the one run that used the lookup returned the receivables shares instead, and the two text-search runs scored 0 and 1.
+- **H4-16, customers:** "How dependent is Skyworks on Apple?" is worded as a description, went to text search, and was answered about foundries. The graph holds the 67%.
+- **A better than D on three questions:** H4-14 (segment revenue), H4-16 and H4-30 (strategy).
+
+### Hand-check of 20 judge verdicts
+
+Drawn with seed 2026 from the 180 graded records; read by Claude (the assistant), not by a second reader.
+
+- **Disagreements: 5 of 20 (25%)**, the same rate as in Phase 4.
+- **Direction:** two verdicts too kind to D, two too harsh on A (correct answers marked partial for true extra detail), one too kind to A. Corrected, the 9 sampled D answers lose 1.0 point in total and the 11 sampled A answers gain 0.5.
+- **Reading:** the judge's errors favour D on balance in this sample, so the true difference is probably somewhat smaller than +0.27. A sample of 20 cannot say by how much; the direction of the result is not in doubt (D better on 20 questions, A on 3).
+
+### Limits
+
+- **30 questions, written by the same assistant that built the system** (before Steps 1–4, from the filings, without running GRACE). The categories were chosen to test what Phase 6 set out to add, so the set favours structured facts by design; Phase 4's held-out v3, which did not, showed +0.06.
+- **Held-out v4 is now seen.** Any later change needs a fresh set to be tested on.
+- **One judge model**, with a 25% disagreement rate against the hand-check.
+
 ## How the temporal graph's dates are reported
 
 Leadership edges carry `valid_from` and `valid_to`. Both are **filing dates**: the date of the first filing that reported the fact and of the first filing that no longer did. Answers, evidence text and the UI word them as "reported in filings from … to …" (or "to the latest filing" while still reported) — never as the dates a person started, served or left. Phase 3 found the earlier wording was graded wrong, correctly (EV-27).

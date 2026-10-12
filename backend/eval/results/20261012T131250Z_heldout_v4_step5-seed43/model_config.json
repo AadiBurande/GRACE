@@ -1,0 +1,81 @@
+{
+ "llm": {
+  "provider": "ollama",
+  "model": "qwen3.5:4b",
+  "num_ctx": 8192,
+  "reason": "local Ollama (no API key configured)",
+  "family": "qwen35",
+  "parameter_size": "4.7B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "capabilities": [
+   "completion",
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "think": false,
+  "options": {
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 1.5,
+   "repeat_penalty": 1.0
+  }
+ },
+ "vision": {
+  "provider": "ollama",
+  "model": "qwen3.5:4b",
+  "num_ctx": 8192,
+  "reason": "local Ollama (no API key configured)",
+  "family": "qwen35",
+  "parameter_size": "4.7B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "capabilities": [
+   "completion",
+   "vision",
+   "tools",
+   "thinking"
+  ]
+ },
+ "embed": {
+  "provider": "ollama",
+  "model": "embeddinggemma",
+  "num_ctx": 2048,
+  "reason": "configured",
+  "family": "gemma-embedding",
+  "parameter_size": "307.58M",
+  "quantization": "BF16",
+  "format": "gguf",
+  "capabilities": [
+   "embedding"
+  ],
+  "collection": "graphrag_chunks_embgemma",
+  "query_prefix": "task: search result | query: ",
+  "document_prefix": "title: none | text: "
+ },
+ "sampling": {
+  "answer_model": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 1.5,
+   "repeat_penalty": 1.0,
+   "seed": 43
+  },
+  "judge": {
+   "temperature": 0.0,
+   "seed": 43
+  }
+ },
+ "rerank": {
+  "provider": "llamacpp",
+  "model": "BAAI/bge-reranker-v2-m3",
+  "candidates": 20,
+  "top_n": 8,
+  "base_url": "http://127.0.0.1:8091/v1",
+  "gguf": "gpustack/bge-reranker-v2-m3-GGUF:bge-reranker-v2-m3-Q8_0.gguf"
+ }
+}
