@@ -1,0 +1,160 @@
+{
+ "product_line": {
+  "CH-d7e77b3d": [
+   "SABRE ® family",
+   "ALTUS ® family",
+   "VECTOR ® family",
+   "Kiyo ® family",
+   "Versys ® Metal family",
+   "Akara ® family",
+   "Flex ® family",
+   "Vantex ® family",
+   "Syndion ® family",
+   "Argos ® family",
+   "Prevos ® family",
+   "Selis ® family",
+   "EOS ® , DV-Prime ® , Da Vinci ® , SP Series families",
+   "Coronus ® family"
+  ],
+  "CH-bcca043c": [
+   "Akara ® Product Family",
+   "Argos ® ",
+   "Prevos ® ",
+   "Selis ® Product Families",
+   "Flex ® Product Family",
+   "Kiyo ® Product Family",
+   "Syndion ® Product Family",
+   "Vantex ® Product Family",
+   "Versys ® Metal Product Family",
+   "Coronus ® Product Family",
+   "DV-Prime ® ",
+   "Da Vinci ® ",
+   "EOS ® ",
+   "SP Series Product Families"
+  ],
+  "CH-3ef6d1de": [
+   "SABRE ® family",
+   "ALTUS ® family",
+   "VECTOR ® family",
+   "Striker ® family",
+   "Akara ® family",
+   "Argos ® family",
+   "Prevos ® family",
+   "Selis ® family",
+   "EOS ®",
+   "DV-Prime ®",
+   "Da Vinci ®",
+   "SP Series families",
+   "Coronus ® family",
+   "Flex ® family",
+   "Vantex ® family",
+   "Syndion ® family"
+  ]
+ },
+ "customer": {
+  "CH-7b955f3a": [
+   {
+    "name": "four customers",
+    "percent": 16.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "two customer",
+    "percent": 17.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "one customer",
+    "percent": 17.0,
+    "of": "revenue",
+    "fiscal_year": 2024
+   }
+  ],
+  "CH-3e42fe36": [
+   {
+    "name": "Customer A",
+    "percent": 20.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "Customer B",
+    "percent": 16.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "Customer C",
+    "percent": 15.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "Customer D",
+    "percent": 11.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "Customer E",
+    "percent": 10.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-9fe20a96": [
+   {
+    "name": "three customers",
+    "percent": 19.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-eed58737": [],
+  "CH-c3467d3e": [],
+  "CH-ae09e49a": []
+ },
+ "supplier": {
+  "CH-d7e77b3d": [],
+  "CH-ca8d02ef": [],
+  "CH-a4c06bc4": [],
+  "CH-57e86916": [],
+  "CH-048f0c9f": []
+ },
+ "competitor": {
+  "CH-048f0c9f": [
+   {
+    "name": "Applied Materials, Inc.",
+    "detail": "dielectric and metals deposition market; ALD and PECVD; etch market"
+   },
+   {
+    "name": "ASM International",
+    "detail": "ALD and PECVD"
+   },
+   {
+    "name": "Wonik IPS",
+    "detail": "ALD and PECVD"
+   },
+   {
+    "name": "Hitachi, Ltd.",
+    "detail": "etch market"
+   },
+   {
+    "name": "Tokyo Electron, Ltd.",
+    "detail": "etch market; wet clean market"
+   },
+   {
+    "name": "Screen Holding Co., Ltd.",
+    "detail": "wet clean market"
+   },
+   {
+    "name": "Semes Co., Ltd.",
+    "detail": "wet clean market"
+   }
+  ],
+  "CH-ec4bfe76": [],
+  "CH-77b4cfc6": []
+ }
+}

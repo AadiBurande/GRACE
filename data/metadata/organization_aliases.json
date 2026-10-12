@@ -1,0 +1,16 @@
+{
+  "Taiwan Semiconductor Manufacturing Company": ["TSMC", "Taiwan Semiconductor", "Taiwan Semiconductor Manufacturing"],
+  "GlobalFoundries": ["GLOBALFOUNDRIES", "Global Foundries", "GF"],
+  "United Microelectronics Corporation": ["UMC", "United Microelectronics"],
+  "Samsung Electronics": ["Samsung", "Samsung Electronics Company"],
+  "SK hynix": ["SK Hynix"],
+  "Semiconductor Manufacturing International Corporation": ["SMIC"],
+  "ASE (Advanced Semiconductor Engineering)": ["Advanced Semiconductor Engineering", "ASE", "ASE Technology Holding"],
+  "Hon Hai Precision Industry (Foxconn)": ["Hon Hai Precision Industry", "Foxconn", "Foxconn Technology Group"],
+  "ASML": ["ASML Holding"],
+  "ChangXin Memory Technologies": ["C hangXin Memory Technologies", "CXMT"],
+  "STATS ChipPAC": ["STATSChipPAC"],
+  "Huawei": ["Huawei Technologies"],
+  "Apple": ["Apple Inc"],
+  "Kioxia": ["Kioxia Holdings"]
+}

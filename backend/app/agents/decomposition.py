@@ -200,9 +200,11 @@ _GRAPH_TOPICS: List[tuple[tuple[str, ...], frozenset[str]]] = [
     (("board", "director"), frozenset({"BOARD_MEMBER"})),
     (("executive", "officer", "cfo", "coo", "cto", "president", "leadership"),
      frozenset({"HAS_EXECUTIVE", "HAS_CEO"})),
-    (("supplier", "supplies", "foundry", "foundries", "contract manufactur"), frozenset({"SUPPLIES"})),
-    (("customer",), frozenset({"CUSTOMER_OF"})),
-    (("compet", "rival"), frozenset({"COMPETITOR_OF"})),
+    (("supplier", "supplies", "foundry", "foundries", "contract manufactur"), frozenset({"HAS_SUPPLIER"})),
+    (("customer",), frozenset({"HAS_CUSTOMER"})),
+    (("compet", "rival"), frozenset({"COMPETES_WITH"})),
+    (("segment",), frozenset({"HAS_SEGMENT"})),
+    (("product line", "product categor"), frozenset({"HAS_PRODUCT_LINE"})),
     (("acqui",), frozenset({"ACQUIRED"})),
     (("partner", "alliance"), frozenset({"PARTNER_OF"})),
     (("auditor", r"audits?\b", "audited", "audit firm", "accounting firm"), frozenset({"AUDITED_BY"})),
@@ -359,6 +361,12 @@ def ground_in_schema(sub_questions: List[SubQuestion], schema_text: str) -> List
             continue
         if sq.preferred_tool != ToolName.GRAPH_QUERY:
             continue
+        if needed and needed <= _RELATIONSHIP_RELS and _fact_lookup(sq.question) is None:
+            # about a segment, customer, supplier or competitor, but asking how or why: the filing text
+            logger.info("decomposition_rerouted_by_schema", sq_id=sq.id, question=sq.question[:80],
+                        needed=sorted(needed), reason="a description, not a list")
+            sq.preferred_tool = ToolName.VECTOR_SEARCH
+            continue
         if not usable(sq.question, needed):
             logger.info(
                 "decomposition_rerouted_by_schema",
@@ -404,7 +412,15 @@ def _fact_lookup(question: str):
         return None
     if fact.kind == "financial" and re.search(r"\bwho\b", q):
         return None
+    if fact.kind == "relationship" and _DESCRIBES.search(q):
+        return None
     return fact
+
+
+# "How does Micron's Cloud Memory Business Unit serve data center customers?" names a segment and
+# customers but asks for a description: the list of segments or customers is not its answer
+_DESCRIBES = re.compile(r"\bhow\s+(?!much\b|many\b|large\b|big\b)\w+|\bwhat (?:role|kind|type)s?\b|\bin what way")
+_RELATIONSHIP_RELS = frozenset({"HAS_SEGMENT", "HAS_PRODUCT_LINE", "HAS_CUSTOMER", "HAS_SUPPLIER", "COMPETES_WITH"})
 
 
 # "What does X say about … revenue": a passage is asked for, not a figure
@@ -422,6 +438,10 @@ def _every_clause_asks_for_a_figure(question: str, fact) -> bool:
 
     if fact.kind == "auditor":
         cues = [_AUDITOR.pattern, r"\bfirm\b|\bchang\w+|\bsince\b|\bswitch\w*"]
+    elif fact.kind == "relationship":
+        from app.tools.relationship_lookup import _CUES, _MONEY
+
+        cues = [cue for _, cue in _CUES] + [_GROWTH.pattern, _SHARE_OF_REVENUE.pattern, rf"\b(?:{_MONEY})"]
     else:
         cues = [cue for _, cue in _CONCEPT_CUES] + [_GROWTH.pattern, _SHARE_OF_REVENUE.pattern]
     text = _strip_companies(question).lower()

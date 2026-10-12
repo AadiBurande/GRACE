@@ -1,0 +1,180 @@
+{
+ "product_line": {
+  "CH-6b7ec984": [
+   "Surround the Wafer®",
+   "Optimize the Interconnect®"
+  ],
+  "CH-60c4aa77": [
+   "power solutions",
+   "plasma and reactive gas and sensing products",
+   "pressure and vacuum control solutions products",
+   "materials delivery solutions products",
+   "laser products",
+   "laser and photonics products",
+   "photonics products",
+   "chemistry products",
+   "plating equipment products"
+  ],
+  "CH-e56bfa21": [
+   "semiconductor capital equipment",
+   "semiconductor device manufacturing",
+   "PCB and package substrate manufacturing",
+   "specialty industrial applications",
+   "surface modification",
+   "electroless and electrolytic plating",
+   "surface finishing",
+   "functional coating",
+   "corrosion resistance applications"
+  ]
+ },
+ "customer": {
+  "CH-6b7ec984": [],
+  "CH-6d96a277": [],
+  "CH-e56bfa21": [
+   {
+    "name": "top ten customers",
+    "percent": 35.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-a456ad6d": [],
+  "CH-3818409d": [],
+  "CH-e652926a": []
+ },
+ "supplier": {
+  "CH-c1cb309e": [],
+  "CH-05f32b27": [],
+  "CH-60c4aa77": [],
+  "CH-e56bfa21": []
+ },
+ "competitor": {
+  "CH-60c4aa77": [
+   {
+    "name": "Advanced Energy Industries, Inc.",
+    "detail": "power solutions, plasma and reactive gas and sensing products"
+   },
+   {
+    "name": "Inficon, Inc.",
+    "detail": "pressure and vacuum control solutions products"
+   },
+   {
+    "name": "Hitachi Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "Horiba Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "Brooks Instrument",
+    "detail": ""
+   },
+   {
+    "name": "VAT, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Trumpf Group",
+    "detail": ""
+   },
+   {
+    "name": "Lumentum Holdings Inc.",
+    "detail": ""
+   },
+   {
+    "name": "IPG Photonics Corporation",
+    "detail": ""
+   },
+   {
+    "name": "EdgeWave GmbH",
+    "detail": ""
+   },
+   {
+    "name": "Amplitude Laser Group",
+    "detail": ""
+   },
+   {
+    "name": "Coherent Corp.",
+    "detail": ""
+   },
+   {
+    "name": "Excelitas Technologies Corp.",
+    "detail": ""
+   },
+   {
+    "name": "Jenoptik AG",
+    "detail": ""
+   },
+   {
+    "name": "Thorlabs, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Sigma Koki Co., Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "PI miCos GmbH",
+    "detail": ""
+   },
+   {
+    "name": "Via Mechanics, Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "EO Technics Co., Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "Mitsubishi Electric Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Element Solutions Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Qnity Electronics, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Uyemura",
+    "detail": ""
+   },
+   {
+    "name": "JCU International, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Okuno Chemical Industries Co., Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "Schmid Group",
+    "detail": ""
+   },
+   {
+    "name": "Process Automation International Limited",
+    "detail": ""
+   },
+   {
+    "name": "Top Creation Machines Co., Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "Universal Circuit Board Equipment Co., Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "Almex Technologies Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Manz Asia",
+    "detail": ""
+   }
+  ],
+  "CH-454f04fa": []
+ }
+}

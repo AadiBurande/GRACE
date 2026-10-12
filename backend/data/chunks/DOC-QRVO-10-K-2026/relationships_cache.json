@@ -1,0 +1,195 @@
+{
+ "product_line": {
+  "CH-d13fdaf7": [],
+  "CH-21cd1677": [
+   "high-power RF amplifiers",
+   "low noise amplifiers",
+   "LNAs",
+   "switches",
+   "limiters",
+   "filters",
+   "phase shifters",
+   "mixers",
+   "multiplexers",
+   "attenuators",
+   "beamforming integrated circuits",
+   "PMICs",
+   "control ICs",
+   "FEMs",
+   "compound semiconductor foundry services",
+   "wafer processing",
+   "advanced packaging",
+   "heterogeneous integration solutions",
+   "cellular infrastructure solutions",
+   "high-output power doublers",
+   "drivers",
+   "preamplifiers",
+   "return amplifiers",
+   "voltage-controlled attenuators",
+   "digital step attenuators",
+   "voltage variable equalizers",
+   "configurable power management IP",
+   "motor drive and control solutions",
+   "factory motor drives",
+   "large power tools",
+   "factory transport systems",
+   "robotics",
+   "industrial drones",
+   "pumps",
+   "fans",
+   "PMICs",
+   "wearables",
+   "chargers",
+   "portable video processing devices",
+   "solid-state drives",
+   "motor control",
+   "battery management solutions",
+   "Bulk Acoustic Wave filters",
+   "power amplifiers",
+   "UWB solutions",
+   "Wi-Fi RF front end solutions",
+   "multi-protocol system-on-a-chip solutions",
+   "UWB SoCs",
+   "UWB system-in-package solutions"
+  ],
+  "CH-eb8df987": [],
+  "CH-70875aca": [
+   "Wi-Fi RF front end solutions",
+   "multi-protocol system-on-a-chip solutions",
+   "UWB SoCs",
+   "UWB system-in-package solutions",
+   "highly integrated and functionally dense RF modules",
+   "envelope tracking RF PMICs",
+   "antenna tuners",
+   "filters",
+   "switches"
+  ]
+ },
+ "customer": {
+  "CH-eb8df987": [
+   {
+    "name": "Apple Inc.",
+    "percent": 50.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "Samsung Electronics Co., Ltd.",
+    "percent": 10.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-4e5b4b33": [
+   {
+    "name": "Apple Inc.",
+    "percent": 50.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "Samsung Electronics Co., Ltd.",
+    "percent": 10.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-8545f85f": [
+   {
+    "name": "two largest end customers (collectively)",
+    "percent": 59.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-61354bcc": [],
+  "CH-6568a1a0": [],
+  "CH-f629a067": [],
+  "CH-21cd1677": []
+ },
+ "supplier": {
+  "CH-eb8df987": [],
+  "CH-b915412e": [],
+  "CH-2c4d2569": [],
+  "CH-7c43d06d": []
+ },
+ "competitor": {
+  "CH-88dcec36": [],
+  "CH-d13fdaf7": [
+   {
+    "name": "Analog Devices, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Axiro Semiconductor Private Limited",
+    "detail": ""
+   },
+   {
+    "name": "MACOM Technology Solutions Holdings, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Monolithic Power Systems, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Renesas Electronics Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Scientific Components Corporation (d/b/a Mini-Circuits)",
+    "detail": ""
+   },
+   {
+    "name": "Silergy Corp",
+    "detail": ""
+   },
+   {
+    "name": "Texas Instruments, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Broadcom Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Murata Manufacturing Co., Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "Nordic Semiconductor",
+    "detail": ""
+   },
+   {
+    "name": "NXP Semiconductors N.V.",
+    "detail": ""
+   },
+   {
+    "name": "Qualcomm Technologies, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "RichWave Technology Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Silicon Laboratories Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Skyworks Solutions, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Vanchip (Tianjin) Technology Co., Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "Maxscend Microelectronics Co., Ltd.",
+    "detail": ""
+   }
+  ],
+  "CH-73703fb8": [],
+  "CH-d7c53e7a": []
+ }
+}

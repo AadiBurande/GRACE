@@ -1,0 +1,120 @@
+{
+ "product_line": {
+  "CH-5c0d882d": [
+   "Direct Current to DC",
+   "Alternating Current to DC",
+   "driver metal-oxide-semiconductor field-effect transistor",
+   "power management IC",
+   "current limit switch",
+   "lighting control products"
+  ],
+  "CH-29067722": [],
+  "CH-3632bcbc": []
+ },
+ "customer": {
+  "CH-29067722": [],
+  "CH-4cf6b716": [
+   {
+    "name": "Distributor A",
+    "percent": 26.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Distributor B",
+    "percent": 18.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Distributor C",
+    "percent": 10.0,
+    "of": "revenue",
+    "fiscal_year": 2024
+   }
+  ],
+  "CH-f937f763": [
+   {
+    "name": "top three customers",
+    "percent": 54.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-f8ff37d4": [
+   {
+    "name": "Distributor A",
+    "percent": 35.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Distributor B",
+    "percent": 14.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Distributor C",
+    "percent": 11.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-fda8d2c3": [],
+  "CH-b3600dfd": []
+ },
+ "supplier": {
+  "CH-8c7de612": [],
+  "CH-789fb3ed": [],
+  "CH-3632bcbc": [],
+  "CH-fda8d2c3": []
+ },
+ "competitor": {
+  "CH-0c018bbc": [
+   {
+    "name": "Analog Devices",
+    "detail": ""
+   },
+   {
+    "name": "Infineon Technologies",
+    "detail": ""
+   },
+   {
+    "name": "NXP Semiconductors",
+    "detail": ""
+   },
+   {
+    "name": "ON Semiconductor",
+    "detail": ""
+   },
+   {
+    "name": "Power Integrations",
+    "detail": ""
+   },
+   {
+    "name": "Renesas Electronics",
+    "detail": ""
+   },
+   {
+    "name": "ROHM Semiconductor",
+    "detail": ""
+   },
+   {
+    "name": "Semtech",
+    "detail": ""
+   },
+   {
+    "name": "STMicroelectronics",
+    "detail": ""
+   },
+   {
+    "name": "Texas Instruments",
+    "detail": ""
+   }
+  ],
+  "CH-353465e4": [],
+  "CH-f937f763": [],
+  "CH-789fb3ed": []
+ }
+}

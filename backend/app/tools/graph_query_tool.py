@@ -485,14 +485,18 @@ FACT_NOTES = {
     "financial": ("Note: annual figures from SEC XBRL for the company's own fiscal year; 'period' is the fiscal "
                   "year covered. Every figure, change and percentage was computed in code: copy them as written."),
     "auditor": "Note: the auditor of record of each fiscal year, from the signature of the 10-K's audit report.",
+    "relationship": ("Note: as reported in each company's own annual report (Form 10-K) for the fiscal year shown. "
+                     "Revenue and percentage figures are the company's XBRL-tagged values, formatted in code: copy "
+                     "them as written. A list is what the filing names, not necessarily everyone."),
 }
+_FACT_SUBJECTS = ("metric", "auditor", "segment", "product_line", "customer", "supplier", "competitor")
 
 
 def _fact_source_refs(records: List[Dict[str, Any]], rel_type: str) -> List[SourceReference]:
     """One reference per fact row: the filing it comes from (when it is in the corpus) and what it states."""
     refs = []
     for record in records:
-        subject = record.get("metric") or record.get("auditor")
+        subject = next((record[k] for k in _FACT_SUBJECTS if record.get(k)), None)
         if not subject:
             continue                         # a comparison or summary row made from the rows above
         refs.append(SourceReference(
@@ -534,11 +538,12 @@ async def run_graph_query(
         #     nothing is generated. "Who …" questions about people stay with the leadership path.
         fact = detect_fact_intent(question, context)
         if fact and fact.rel_type in schema_text and (
-                fact.kind == "auditor" or not re.search(r"\bwho\b", question, re.IGNORECASE)):
+                fact.kind != "financial" or not re.search(r"\bwho\b", question, re.IGNORECASE)):
             fact_cypher, params = fact_query(fact)
             records = fact_records(await neo4j_client.execute_read(fact_cypher, params), fact)
             logger.info("fact_lookup", kind=fact.kind, tickers=fact.tickers, concepts=fact.concepts,
-                        years=fact.years, span=fact.span, rows=len(records))
+                        years=fact.years, span=fact.span, relation=fact.relation, reverse=fact.reverse,
+                        rows=len(records))
             if records:
                 head, _, rows = _records_to_text(records).partition("\n")
                 return ToolResult(

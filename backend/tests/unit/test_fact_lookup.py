@@ -37,8 +37,11 @@ def test_growth_share_margin_and_year_span_wording():
 
 
 def test_partial_figures_and_other_topics_are_left_to_the_text():
-    assert detect_fact_intent("What was AMD's Data Center segment revenue in 2025?") is None
-    assert detect_fact_intent("Which customers accounted for more than 10% of Qualcomm's revenue?") is None
+    # a segment's revenue and a customer's share are not consolidated figures: since Phase 6 Step 4
+    # they have their own lookup (relationship_lookup.py); a regional figure still has none
+    assert detect_fact_intent("What was AMD's Data Center segment revenue in 2025?").kind == "relationship"
+    assert detect_fact_intent("Which customers accounted for more than 10% of Qualcomm's revenue?").kind == "relationship"
+    assert detect_fact_intent("What was AMD's revenue by region in 2025?") is None
     assert detect_fact_intent("What does Intel say about export controls?") is None
     assert detect_fact_intent("What was revenue in 2025?") is None                 # no company named
 

@@ -1,0 +1,98 @@
+{
+ "product_line": {
+  "CH-f9ece949": [
+   "VCF software"
+  ],
+  "CH-169116e7": [
+   "Custom Silicon Solutions",
+   "Ethernet Switching & Routing",
+   "Ethernet NIC Controllers",
+   "Physical Layer Devices",
+   "Fiber Optic Components",
+   "RF Semiconductor Devices",
+   "Connectivity Solutions"
+  ],
+  "CH-db2b2962": [
+   "Cybersecurity Portfolio",
+   "Endpoint Security",
+   "Network Security",
+   "Information Security",
+   "Application Security",
+   "Identity & Access Management",
+   "Enterprise Software Portfolio",
+   "FC SAN Management"
+  ]
+ },
+ "customer": {
+  "CH-db2b2962": [
+   {
+    "name": "top five end customers",
+    "percent": 40.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-410d21a9": [
+   {
+    "name": "one customer",
+    "percent": 32.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-191a142a": [
+   {
+    "name": "distributors",
+    "percent": 48.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "top five end customers",
+    "percent": 40.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-f9ece949": [],
+  "CH-cd344a71": [],
+  "CH-a9bc299b": []
+ },
+ "supplier": {
+  "CH-f9ece949": [
+   {
+    "name": "Taiwan Semiconductor Manufacturing Company Limited",
+    "detail": "front-end wafer manufacturing"
+   },
+   {
+    "name": "Advanced Semiconductor Engineering, Inc.",
+    "detail": "assembly and test"
+   },
+   {
+    "name": "Foxconn Technology Group",
+    "detail": "assembly and test"
+   },
+   {
+    "name": "Amkor Technology, Inc.",
+    "detail": "assembly and test"
+   },
+   {
+    "name": "Siliconware Precision Industries Co., Ltd.",
+    "detail": "assembly and test"
+   }
+  ],
+  "CH-be0d42d7": [],
+  "CH-a9bc299b": [],
+  "CH-99f402d0": [
+   {
+    "name": "TSMC",
+    "detail": "wafer manufacturing"
+   }
+  ]
+ },
+ "competitor": {
+  "CH-15971abf": [],
+  "CH-832efeec": [],
+  "CH-f9ece949": []
+ }
+}

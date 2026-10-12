@@ -1,0 +1,184 @@
+{
+ "product_line": {
+  "CH-ff51c417": [
+   "Intel Core"
+  ],
+  "CH-950cfc49": [
+   "Intel Core Ultra",
+   "Intel Core",
+   "Intel Xeon"
+  ],
+  "CH-bf26ee8f": []
+ },
+ "customer": {
+  "CH-5584dac8": [
+   {
+    "name": "Customer A",
+    "percent": 19.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Customer B",
+    "percent": 12.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Customer C",
+    "percent": 12.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-4b09ee3c": [
+   {
+    "name": "three largest customers",
+    "percent": 47.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-950cfc49": [],
+  "CH-f9550a60": [
+   {
+    "name": "three largest customers",
+    "percent": 43.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-1fef09ea": [],
+  "CH-c892f716": [],
+  "CH-208108ea": []
+ },
+ "supplier": {
+  "CH-0e52ee01": [
+   {
+    "name": "ASML Holding N.V.",
+    "detail": "EUV lithography tools"
+   },
+   {
+    "name": "TSMC",
+    "detail": "leading-edge manufacturing processes; compute die"
+   }
+  ],
+  "CH-515da4cc": [],
+  "CH-28694a19": [],
+  "CH-81493b8d": []
+ },
+ "competitor": {
+  "CH-208108ea": [
+   {
+    "name": "AMD",
+    "detail": "designing processors based on the x86 architecture"
+   },
+   {
+    "name": "Apple",
+    "detail": ""
+   },
+   {
+    "name": "Qualcomm",
+    "detail": ""
+   },
+   {
+    "name": "MediaTek",
+    "detail": ""
+   },
+   {
+    "name": "NVIDIA",
+    "detail": "GPU systems"
+   },
+   {
+    "name": "Amazon",
+    "detail": ""
+   },
+   {
+    "name": "Google",
+    "detail": ""
+   },
+   {
+    "name": "Meta",
+    "detail": ""
+   },
+   {
+    "name": "Microsoft",
+    "detail": ""
+   },
+   {
+    "name": "Broadcom",
+    "detail": "custom ASICs development market"
+   }
+  ],
+  "CH-4715518b": [
+   {
+    "name": "AMD",
+    "detail": "platform products; accelerator products (GPUs)"
+   },
+   {
+    "name": "Qualcomm",
+    "detail": "accelerator products"
+   },
+   {
+    "name": "NVIDIA",
+    "detail": "accelerator products (GPUs)"
+   },
+   {
+    "name": "Apple",
+    "detail": "PC products utilizing internally developed ARM-based semiconductor designs"
+   },
+   {
+    "name": "TSMC",
+    "detail": ""
+   },
+   {
+    "name": "Samsung",
+    "detail": ""
+   }
+  ],
+  "CH-28694a19": [
+   {
+    "name": "TSMC",
+    "detail": ""
+   },
+   {
+    "name": "Samsung",
+    "detail": ""
+   },
+   {
+    "name": "Global Foundries",
+    "detail": ""
+   },
+   {
+    "name": "UMC",
+    "detail": ""
+   },
+   {
+    "name": "SMIC",
+    "detail": ""
+   }
+  ],
+  "CH-ff51c417": [
+   {
+    "name": "TSMC",
+    "detail": "leading-edge semiconductor process technology"
+   },
+   {
+    "name": "Samsung",
+    "detail": "leading-edge semiconductor process technology"
+   },
+   {
+    "name": "GlobalFoundries",
+    "detail": ""
+   },
+   {
+    "name": "UMC",
+    "detail": ""
+   },
+   {
+    "name": "SMIC",
+    "detail": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "product_line": {
+  "CH-bc359bd0": [
+   "Power and Signal Chain",
+   "Embedded Processing",
+   "Other"
+  ],
+  "CH-56350574": [],
+  "CH-288952e6": [
+   "Power",
+   "Signal Chain"
+  ]
+ },
+ "customer": {
+  "CH-b092205b": [
+   {
+    "name": "One of our end customers",
+    "percent": 12.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-f71fe5e5": [
+   {
+    "name": "customers with headquarter locations outside the United States",
+    "percent": 60.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "end customers headquartered in China",
+    "percent": 20.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-581f9132": [],
+  "CH-56350574": [],
+  "CH-a34f6af2": []
+ },
+ "supplier": {
+  "CH-56350574": [],
+  "CH-7ff2fbd9": [],
+  "CH-a34f6af2": []
+ },
+ "competitor": {
+  "CH-bc359bd0": [],
+  "CH-a34f6af2": []
+ }
+}

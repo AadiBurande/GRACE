@@ -1,0 +1,115 @@
+{
+ "product_line": {
+  "CH-0d89b29d": [
+   "inspection",
+   "metrology",
+   "chemistry process control",
+   "software products"
+  ],
+  "CH-a184fbc7": [
+   "Defect Inspection and Review",
+   "Metrology systems",
+   "Chemistry Process Control",
+   "In Situ Process Management",
+   "Wafer defect inspection",
+   "Reticle inspection",
+   "Wafer Inspection and Metrology",
+   "Semiconductor Software Solutions",
+   "Certified and Remanufactured Products",
+   "Etch, plasma dicing",
+   "deposition and other wafer processing technologies"
+  ],
+  "CH-165b8051": [
+   "Osprey ® Series",
+   "Primaxx ® Series",
+   "Xactix ® Series",
+   "SPTS Mosaic™ Series",
+   "MVD Series"
+  ]
+ },
+ "customer": {
+  "CH-0d89b29d": [
+   {
+    "name": "Taiwan Semiconductor Manufacturing Company Limited",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-10c096d5": [
+   {
+    "name": "one customer",
+    "percent": 19.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-325279e9": [
+   {
+    "name": "one customer",
+    "percent": 19.0,
+    "of": "total revenues",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-59b9deeb": [],
+  "CH-2672c81b": [],
+  "CH-a184fbc7": []
+ },
+ "supplier": {
+  "CH-165b8051": [],
+  "CH-f3adf47f": [],
+  "CH-660e8d01": [],
+  "CH-e29c3873": [],
+  "CH-0d89b29d": [],
+  "CH-aa046cbb": []
+ },
+ "competitor": {
+  "CH-4e0fbf4b": [],
+  "CH-165b8051": [
+   {
+    "name": "Applied Materials, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "ASML Holding N.V.",
+    "detail": ""
+   },
+   {
+    "name": "Hitachi High-Tech Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Lasertec, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Onto Innovation, Inc.",
+    "detail": ""
+   }
+  ],
+  "CH-aa046cbb": [
+   {
+    "name": "Applied Materials, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "ASML Holding N.V.",
+    "detail": ""
+   },
+   {
+    "name": "Hitachi High-Tech Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Lasertec, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Onto Innovation, Inc.",
+    "detail": ""
+   }
+  ],
+  "CH-59b9deeb": []
+ }
+}

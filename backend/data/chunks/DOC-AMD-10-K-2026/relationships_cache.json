@@ -1,0 +1,199 @@
+{
+ "product_line": {
+  "CH-c7843b3d": [
+   "FPGAs",
+   "adaptive SoCs",
+   "Zynq UltraScale+ RFSoCs",
+   "Versal portfolio",
+   "AMD EPYC processors",
+   "AMD Instinct accelerators",
+   "AMD Radeon PRO V Series",
+   "Pensando Pollara 400 AI NIC",
+   "Pensando Salina DPU",
+   "AMD Solarflare adapters",
+   "AMD Ryzen processors",
+   "AMD Athlon processors",
+   "AMD Geode processors",
+   "AMD EPYC processors",
+   "AMD R Series processors",
+   "AMD G Series processors",
+   "AMD Radeon graphics",
+   "Alveo products",
+   "Kria brand"
+  ],
+  "CH-d2fa1802": [
+   "CPU",
+   "GPU",
+   "APU",
+   "DPU",
+   "AI NIC",
+   "FPGA"
+  ],
+  "CH-5c05780c": [
+   "proprietary accelerator solutions",
+   "Arm-based CPUs",
+   "discrete graphics",
+   "semi-custom game console products",
+   "adaptive SoCs",
+   "accelerators",
+   "SOMs",
+   "AI NICs"
+  ]
+ },
+ "customer": {
+  "CH-5922691e": [
+   {
+    "name": "One Client and Gaming segment customer",
+    "percent": 18.0,
+    "of": "revenue",
+    "fiscal_year": 2023
+   }
+  ],
+  "CH-ad03e0e4": [
+   {
+    "name": "One customer",
+    "percent": 11.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "another customer",
+    "percent": 24.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-d2fa1802": [],
+  "CH-5c05780c": [],
+  "CH-cf23db79": [],
+  "CH-3920a667": [],
+  "CH-79214306": []
+ },
+ "supplier": {
+  "CH-d2abf814": [
+   {
+    "name": "TSMC",
+    "detail": "wafers"
+   },
+   {
+    "name": "GF",
+    "detail": "wafer capacity"
+   }
+  ],
+  "CH-17dba60b": [
+   {
+    "name": "TSMC",
+    "detail": "wafer foundry"
+   },
+   {
+    "name": "UMC",
+    "detail": "wafer foundry"
+   }
+  ],
+  "CH-fc49f1b5": [
+   {
+    "name": "Taiwan Semiconductor Manufacturing Company Limited",
+    "detail": "wafer foundry for microprocessor and GPU products at 7 nanometer or smaller nodes"
+   },
+   {
+    "name": "GLOBALFOUNDRIES Inc.",
+    "detail": "wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm"
+   },
+   {
+    "name": "United Microelectronics Corporation",
+    "detail": "integrated circuits in the form of programmable logic devices"
+   },
+   {
+    "name": "Samsung Electronics Co., Ltd.",
+    "detail": "integrated circuits in the form of programmable logic devices"
+   }
+  ],
+  "CH-2a1f38c0": []
+ },
+ "competitor": {
+  "CH-5c05780c": [
+   {
+    "name": "Intel",
+    "detail": "CPUs and APUs"
+   },
+   {
+    "name": "Nvidia",
+    "detail": "discrete graphics"
+   },
+   {
+    "name": "Altera",
+    "detail": ""
+   },
+   {
+    "name": "Lattice Semiconductor Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Microsemi Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Broadcom Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Marvell Technology Group, Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "Analog Devices",
+    "detail": ""
+   },
+   {
+    "name": "Texas Instruments Incorporated",
+    "detail": ""
+   },
+   {
+    "name": "NXP Semiconductors N.V.",
+    "detail": ""
+   },
+   {
+    "name": "Qualcomm Incorporated",
+    "detail": ""
+   },
+   {
+    "name": "NVIDIA",
+    "detail": ""
+   },
+   {
+    "name": "Intel",
+    "detail": "embedded CPUs"
+   }
+  ],
+  "CH-d2fa1802": [
+   {
+    "name": "Intel Corporation",
+    "detail": "CPU, GPU DPU and AI NIC server products"
+   },
+   {
+    "name": "Nvidia Corporation",
+    "detail": "FPGA and adaptive SoC server products; discrete graphics"
+   },
+   {
+    "name": "Altera",
+    "detail": "FPGA and adaptive SoC server products"
+   }
+  ],
+  "CH-0de625f8": [
+   {
+    "name": "Intel Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Nvidia Corporation",
+    "detail": "data center GPU"
+   }
+  ],
+  "CH-83cfb387": [
+   {
+    "name": "Intel Corporation",
+    "detail": "uses its microprocessor market position to price its products aggressively"
+   }
+  ]
+ }
+}

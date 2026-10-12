@@ -1,0 +1,47 @@
+{
+ "product_line": {
+  "CH-d314d62a": [
+   "Semiconductor Systems",
+   "AGS"
+  ],
+  "CH-cf711316": [],
+  "CH-352378ae": []
+ },
+ "customer": {
+  "CH-27fb073e": [
+   {
+    "name": "two customers",
+    "percent": 19.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "two customers",
+    "percent": 15.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-cf711316": [
+   {
+    "name": "two customers",
+    "percent": 34.0,
+    "of": "net revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-a4c40d60": [],
+  "CH-75d3078f": [],
+  "CH-05feb814": [],
+  "CH-4d8ddca2": []
+ },
+ "supplier": {
+  "CH-75d3078f": [],
+  "CH-a42a11e7": [],
+  "CH-cf711316": [],
+  "CH-2c621230": []
+ },
+ "competitor": {
+  "CH-cf711316": []
+ }
+}

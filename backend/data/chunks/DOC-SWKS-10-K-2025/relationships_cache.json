@@ -1,0 +1,163 @@
+{
+ "product_line": {
+  "CH-51f3b1da": [
+   "Amplifiers",
+   "Antenna Tuners",
+   "Attenuators",
+   "Automotive Tuners and Digital Radios",
+   "Wireless ASoC",
+   "DC/DC Converters",
+   "Demodulators",
+   "Detectors",
+   "Digital Power Isolators",
+   "Diodes",
+   "Directional Couplers"
+  ],
+  "CH-16a3d96a": [
+   "cognitive wireless audio headsets",
+   "headphones",
+   "wireless speaker systems",
+   "DC/DC Converters",
+   "Demodulators",
+   "Detectors",
+   "Digital Power Isolators",
+   "Diodes",
+   "Directional Couplers",
+   "Diversity Receive Modules",
+   "Filters",
+   "Front-end Modules",
+   "LED Drivers",
+   "Low-Noise Amplifiers",
+   "Mixers",
+   "Modulators",
+   "Phase Locked Loops",
+   "Phase Shifters",
+   "Power Dividers/Combiners",
+   "Power over Ethernet",
+   "Power Isolators",
+   "ProSLIC family of subscriber line interface circuits",
+   "Receivers",
+   "System In Package",
+   "Switches",
+   "Synthesizers",
+   "Timing Devices",
+   "Voltage Controlled Oscillators/Synthesizers",
+   "Voltage Regulators"
+  ],
+  "CH-fcce74db": []
+ },
+ "customer": {
+  "CH-5fcb44d1": [
+   {
+    "name": "one customer",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-ee7c8dcf": [],
+  "CH-67840707": [
+   {
+    "name": "Apple",
+    "percent": 67.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-f1a7a5aa": [],
+  "CH-16a3d96a": [
+   {
+    "name": "Apple",
+    "percent": 10.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-fcce74db": [
+   {
+    "name": "Apple",
+    "percent": 10.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ]
+ },
+ "supplier": {
+  "CH-b453cbb5": [],
+  "CH-bb5a4ec1": [],
+  "CH-fcce74db": [],
+  "CH-51380311": []
+ },
+ "competitor": {
+  "CH-752feb39": [
+   {
+    "name": "Analog Devices",
+    "detail": ""
+   },
+   {
+    "name": "Broadcom",
+    "detail": ""
+   },
+   {
+    "name": "Cirrus Logic",
+    "detail": ""
+   },
+   {
+    "name": "Murata Manufacturing",
+    "detail": ""
+   },
+   {
+    "name": "NXP Semiconductors",
+    "detail": ""
+   },
+   {
+    "name": "Qorvo",
+    "detail": ""
+   },
+   {
+    "name": "Qualcomm",
+    "detail": ""
+   },
+   {
+    "name": "Texas Instruments",
+    "detail": ""
+   }
+  ],
+  "CH-9bd55f22": [],
+  "CH-f1a7a5aa": [
+   {
+    "name": "Analog Devices",
+    "detail": ""
+   },
+   {
+    "name": "Broadcom",
+    "detail": ""
+   },
+   {
+    "name": "Cirrus Logic",
+    "detail": ""
+   },
+   {
+    "name": "Murata Manufacturing",
+    "detail": ""
+   },
+   {
+    "name": "NXP Semiconductors",
+    "detail": ""
+   },
+   {
+    "name": "Qorvo",
+    "detail": ""
+   },
+   {
+    "name": "Qualcomm",
+    "detail": ""
+   },
+   {
+    "name": "Texas Instruments",
+    "detail": ""
+   }
+  ],
+  "CH-16a3d96a": []
+ }
+}

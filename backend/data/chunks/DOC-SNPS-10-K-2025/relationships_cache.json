@@ -1,0 +1,38 @@
+{
+ "product_line": {
+  "CH-2a814c5a": [
+   "Design IP solutions",
+   "EDA products"
+  ],
+  "CH-ff2507bc": [
+   "EDA",
+   "Design IP",
+   "Ansys",
+   "Other"
+  ],
+  "CH-eb677cc4": []
+ },
+ "customer": {
+  "CH-dbb94657": [
+   {
+    "name": "One customer (including its subsidiaries)",
+    "percent": 12.6,
+    "of": "revenue",
+    "fiscal_year": 2024
+   }
+  ],
+  "CH-2a814c5a": []
+ },
+ "supplier": {
+  "CH-4241b3ca": [],
+  "CH-333c179d": [],
+  "CH-aaaeb819": [],
+  "CH-9261811e": []
+ },
+ "competitor": {
+  "CH-ff2507bc": [],
+  "CH-4241b3ca": [],
+  "CH-aaaeb819": [],
+  "CH-9261811e": []
+ }
+}

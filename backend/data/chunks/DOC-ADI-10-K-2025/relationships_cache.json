@@ -1,0 +1,89 @@
+{
+ "product_line": {
+  "CH-dc7d6ee1": [
+   "Analog and Mixed Signal",
+   "Power Management & Reference",
+   "Amplifiers/RF and Microwave",
+   "Sensors & Actuators",
+   "Digital Signal Processing and System Products (DSPs)"
+  ],
+  "CH-d11fc132": [
+   "Digital Signal Processing and System Products (DSPs)",
+   "Interface"
+  ],
+  "CH-25501a07": [
+   "analog ICs",
+   "digital ICs",
+   "power ICs",
+   "sensor ICs"
+  ]
+ },
+ "customer": {
+  "CH-bfb9b237": [
+   {
+    "name": "Distributor 1",
+    "percent": 24.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Distributor 2",
+    "percent": 12.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Distributor 3",
+    "percent": 13.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-bc301e73": [
+   {
+    "name": "Distributors",
+    "percent": 56.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Direct customers",
+    "percent": 43.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Other",
+    "percent": 1.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-d5267d3d": [],
+  "CH-b67422c6": [],
+  "CH-4f40be03": [],
+  "CH-dc7d6ee1": []
+ },
+ "supplier": {
+  "CH-4f40be03": [
+   {
+    "name": "Taiwan Semiconductor Manufacturing Company",
+    "detail": "wafer foundry"
+   }
+  ],
+  "CH-5a0fecb0": [
+   {
+    "name": "Taiwan Semiconductor Manufacturing Company",
+    "detail": "wafer foundry"
+   }
+  ],
+  "CH-ca45962a": [],
+  "CH-dc7d6ee1": []
+ },
+ "competitor": {
+  "CH-f9d9083f": [],
+  "CH-25501a07": [],
+  "CH-03b1fada": [],
+  "CH-3439213a": []
+ }
+}

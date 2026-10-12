@@ -1,0 +1,299 @@
+{
+ "product_line": {
+  "CH-888be9c9": [],
+  "CH-32b49c1f": [
+   "A100",
+   "H100",
+   "H20",
+   "H200"
+  ],
+  "CH-8020a345": [
+   "H20",
+   "H200"
+  ],
+  "CH-77d06ecd": [
+   "GeForce GPUs",
+   "Quadro/NVIDIA RTX GPUs",
+   "NVIDIA NVLink Fusion"
+  ]
+ },
+ "customer": {
+  "CH-c0f507b7": [
+   {
+    "name": "AIBs",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": null
+   },
+   {
+    "name": "distributors",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": null
+   },
+   {
+    "name": "ODMs",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": null
+   },
+   {
+    "name": "OEMs",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": null
+   },
+   {
+    "name": "CSPs",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": null
+   },
+   {
+    "name": "AI model makers",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": null
+   },
+   {
+    "name": "system integrators",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": null
+   },
+   {
+    "name": "CSPs",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": null
+   },
+   {
+    "name": "Neocloud builders",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": null
+   },
+   {
+    "name": "enterprises",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": null
+   },
+   {
+    "name": "public sector entities",
+    "percent": null,
+    "of": "revenue",
+    "fiscal_year": null
+   }
+  ],
+  "CH-532c5208": [
+   {
+    "name": "Taiwan-headquartered customers",
+    "percent": 76.0,
+    "of": "Data Center revenue",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "customers headquartered outside of the United States",
+    "percent": 48.0,
+    "of": "total revenue",
+    "fiscal_year": 2024
+   }
+  ],
+  "CH-54dc2a32": [
+   {
+    "name": "one direct customer",
+    "percent": 22.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "another direct customer",
+    "percent": 14.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-88cd6724": [
+   {
+    "name": "AIBs",
+    "percent": null,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "distributors",
+    "percent": null,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "ODMs",
+    "percent": null,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "OEMs",
+    "percent": null,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "CSPs",
+    "percent": null,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "AI model makers",
+    "percent": null,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "system integrators",
+    "percent": null,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-77d06ecd": [],
+  "CH-b0c197a4": []
+ },
+ "supplier": {
+  "CH-110a8774": [],
+  "CH-577f4d97": [],
+  "CH-de9583a4": [],
+  "CH-888be9c9": [
+   {
+    "name": "Taiwan Semiconductor Manufacturing Company Limited",
+    "detail": "semiconductor wafers"
+   },
+   {
+    "name": "Samsung Electronics Co., Ltd.",
+    "detail": "semiconductor wafers"
+   },
+   {
+    "name": "SK Hynix Inc.",
+    "detail": "memory"
+   },
+   {
+    "name": "Micron Technology, Inc.",
+    "detail": "memory"
+   },
+   {
+    "name": "Samsung",
+    "detail": "memory"
+   },
+   {
+    "name": "Hon Hai Precision Industry Co., Ltd.",
+    "detail": "assembly, testing and packaging"
+   },
+   {
+    "name": "Wistron Corporation",
+    "detail": "assembly, testing and packaging"
+   },
+   {
+    "name": "Fabrinet",
+    "detail": "assembly, testing and packaging"
+   }
+  ]
+ },
+ "competitor": {
+  "CH-888be9c9": [
+   {
+    "name": "Advanced Micro Devices, Inc., or AMD",
+    "detail": ""
+   },
+   {
+    "name": "Huawei Technologies Co. Ltd., or Huawei",
+    "detail": ""
+   },
+   {
+    "name": "Intel Corporation, or Intel",
+    "detail": ""
+   }
+  ],
+  "CH-32b49c1f": [
+   {
+    "name": "Advanced Micro Devices, Inc.",
+    "detail": "discrete and integrated GPUs, custom chips, AI"
+   },
+   {
+    "name": "Huawei Technologies Co. Ltd.",
+    "detail": "discrete and integrated GPUs, custom chips, AI"
+   },
+   {
+    "name": "Intel Corporation",
+    "detail": "discrete and integrated GPUs, custom chips, AI"
+   },
+   {
+    "name": "Alibaba Group",
+    "detail": ""
+   },
+   {
+    "name": "Alphabet Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Amazon, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Baidu, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Microsoft Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Ambarella, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Broadcom",
+    "detail": ""
+   },
+   {
+    "name": "Qualcomm Incorporated",
+    "detail": ""
+   },
+   {
+    "name": "Renesas Electronics Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Samsung",
+    "detail": ""
+   },
+   {
+    "name": "Tesla, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Arista Networks",
+    "detail": ""
+   },
+   {
+    "name": "Cisco Systems, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Hewlett Packard Enterprise Company",
+    "detail": ""
+   },
+   {
+    "name": "Lumentum Holdings Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Marvell Technology, Inc.",
+    "detail": ""
+   }
+  ],
+  "CH-fee5a9f5": [],
+  "CH-110a8774": []
+ }
+}

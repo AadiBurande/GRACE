@@ -1,0 +1,124 @@
+{
+ "product_line": {
+  "CH-1808f129": [
+   "intelligent power technologies",
+   "intelligent sensing technologies"
+  ],
+  "CH-070b75d5": [
+   "PSG",
+   "AMG",
+   "ISG"
+  ],
+  "CH-55ac7f0c": [
+   "ON Semiconductor"
+  ]
+ },
+ "customer": {
+  "CH-1808f129": [],
+  "CH-070b75d5": [],
+  "CH-d71f93a2": [
+   {
+    "name": "a distributor",
+    "percent": 11.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-6a69f41e": [],
+  "CH-c8da0b91": [
+   {
+    "name": "a distributor",
+    "percent": 11.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-544c4b05": []
+ },
+ "supplier": {
+  "CH-b4bee6e5": [],
+  "CH-070b75d5": [],
+  "CH-55ac7f0c": [],
+  "CH-6dc0cd3c": []
+ },
+ "competitor": {
+  "CH-1808f129": [
+   {
+    "name": "Infineon Technologies AG",
+    "detail": ""
+   },
+   {
+    "name": "STMicroelectronics N.V.",
+    "detail": ""
+   },
+   {
+    "name": "Wolfspeed Inc.",
+    "detail": ""
+   },
+   {
+    "name": "ROHM Semiconductor",
+    "detail": ""
+   },
+   {
+    "name": "Nexperia BV",
+    "detail": ""
+   }
+  ],
+  "CH-0c5349fb": [
+   {
+    "name": "Infineon Technologies AG",
+    "detail": ""
+   },
+   {
+    "name": "STMicroelectronics N.V.",
+    "detail": ""
+   },
+   {
+    "name": "Wolfspeed Inc.",
+    "detail": ""
+   },
+   {
+    "name": "ROHM Semiconductor",
+    "detail": ""
+   },
+   {
+    "name": "Nexperia BV",
+    "detail": ""
+   },
+   {
+    "name": "Texas Instruments Incorporated",
+    "detail": ""
+   },
+   {
+    "name": "Analog Devices, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Renesas Electronics Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Monolithic Power Systems Inc.",
+    "detail": ""
+   },
+   {
+    "name": "NXP Semiconductors N.V.",
+    "detail": ""
+   },
+   {
+    "name": "Sony Semiconductor Manufacturing Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Samsung Electronics Co., Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "Omnivision Technologies Inc.",
+    "detail": ""
+   }
+  ],
+  "CH-1f7dc387": [],
+  "CH-6dc0cd3c": []
+ }
+}

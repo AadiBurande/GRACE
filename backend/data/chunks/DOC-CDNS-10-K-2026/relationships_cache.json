@@ -1,0 +1,104 @@
+{
+ "product_line": {
+  "CH-39df2bd7": [
+   "emulation hardware",
+   "design IP",
+   "design tools"
+  ],
+  "CH-ddc7fd2d": [
+   "OrCAD products",
+   "Allegro products"
+  ],
+  "CH-88b0f056": []
+ },
+ "customer": {
+  "CH-db753142": [],
+  "CH-2f7f4894": [],
+  "CH-4810d02e": [
+   {
+    "name": "one customer",
+    "percent": 0.11,
+    "of": "accounts receivable",
+    "fiscal_year": 2024
+   }
+  ],
+  "CH-f9aa7aef": [
+   {
+    "name": "one customer",
+    "percent": 11.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2024
+   }
+  ],
+  "CH-e5a66a11": [],
+  "CH-39df2bd7": []
+ },
+ "supplier": {
+  "CH-9be695ed": [],
+  "CH-9ceaac27": [],
+  "CH-7fbc7e90": [],
+  "CH-061a8e58": []
+ },
+ "competitor": {
+  "CH-fbc58f36": [
+   {
+    "name": "Synopsys, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Ansys, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Siemens EDA",
+    "detail": ""
+   },
+   {
+    "name": "Keysight Technologies, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Schrödinger, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "CEVA, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Altium Limited",
+    "detail": ""
+   },
+   {
+    "name": "Zuken, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Huada Empyrean",
+    "detail": ""
+   },
+   {
+    "name": "Xpeedic Technology",
+    "detail": ""
+   },
+   {
+    "name": "X-EPIC",
+    "detail": ""
+   },
+   {
+    "name": "Primarius Technologies",
+    "detail": ""
+   },
+   {
+    "name": "Univista",
+    "detail": ""
+   },
+   {
+    "name": "Giga Design Automation",
+    "detail": ""
+   }
+  ],
+  "CH-38786548": [],
+  "CH-9ceaac27": []
+ }
+}

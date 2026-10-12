@@ -44,6 +44,24 @@ async def fetch_live_schema() -> GraphSchema:
     return schema
 
 
+# Relationships that carry sourced facts have twenty to thirty properties each (XBRL tag, member,
+# fact id, accession number, …). The planner and the Cypher writer need the handful that say what
+# the fact is; listing them all made the planner's prompt 15% longer and its plans worse.
+MAX_LISTED_PROPERTIES = 10
+_PROPERTY_ORDER = (
+    "valid_from", "valid_to", "title", "interim", "fiscal_year", "period_end", "period_start", "concept", "value",
+    "unit", "percent", "of", "detail", "label", "auditor_since", "quote", "source_document_id", "accession_number",
+)
+
+
+def _main_properties(props) -> str:
+    """Up to MAX_LISTED_PROPERTIES property names — the ones that say what the fact is first — and how many more."""
+    ranked = sorted(props, key=lambda p: (_PROPERTY_ORDER.index(p) if p in _PROPERTY_ORDER else len(_PROPERTY_ORDER), p))
+    shown = sorted(ranked[:MAX_LISTED_PROPERTIES])
+    more = len(ranked) - len(shown)
+    return ", ".join(shown) + (f" (+{more} more, for provenance)" if more > 0 else "")
+
+
 def format_schema_for_prompt(schema: GraphSchema) -> str:
     """Format the live graph schema into a concise string for LLM prompts.
 
@@ -91,7 +109,7 @@ def format_schema_for_prompt(schema: GraphSchema) -> str:
         lines.append("Relationship Properties (ONLY these exist — never invent others):")
         for rel, props in sorted(schema.relationship_properties.items()):
             if props:
-                lines.append(f"  {rel}: {', '.join(sorted(props))}")
+                lines.append(f"  {rel}: {_main_properties(props)}")
 
     # Connection patterns — the most important part for Cypher generation
     if schema.connection_patterns:

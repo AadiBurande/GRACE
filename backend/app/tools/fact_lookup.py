@@ -11,11 +11,14 @@ Two kinds of fact live in the graph with their sources:
   auditor     the auditor of record of each fiscal year, from the audit report's
               signature (scripts/build_auditors.py)
 
+  relationship  a company's segments, product-line revenue, major customers,
+              suppliers and named competitors, from its latest annual report
+              (scripts/build_relationships.py; wording and rows in relationship_lookup.py)
+
 A question (or sub-question) that asks for such a fact about named companies is
 recognised from its wording; the rows come back with the fiscal year, period,
-XBRL tag and accession number, and every number already formatted. A question
-about a segment, a customer or a region is not a consolidated figure and is
-left to the filing text.
+source and accession number, and every number already formatted. A figure for a
+region or an end market is in none of these and is left to the filing text.
 """
 
 from __future__ import annotations
@@ -24,6 +27,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
+from app.tools import relationship_lookup as rl
 from app.tools.leadership_query import companies_in
 
 FINANCIAL_REL, AUDITOR_REL = "REPORTED_METRIC", "AUDITED_BY"
@@ -68,15 +72,21 @@ NARRATIVE = re.compile(r"\bwhy\b|\bexplain\w*|\breasons?\b|\bbecause\b|\bdr[io]v
 
 @dataclass
 class FactIntent:
-    kind: str                                   # "financial" | "auditor"
+    kind: str                                   # "financial" | "auditor" | "relationship"
     tickers: List[str]
     concepts: List[str] = field(default_factory=list)
     years: List[int] = field(default_factory=list)      # fiscal years named; empty = the latest
     span: int = 1                               # how many of the latest fiscal years, when none is named
     growth: bool = False
+    relation: str = ""                          # relationship lookups: segment, product_line, customer, …
+    reverse: bool = False                       # … asked from the other end: "which companies name X as …"
+    org_ids: List[str] = field(default_factory=list)    # external organisations named (reverse lookups)
+    both: bool = False                          # "… do both A and B name": what the companies have in common
 
     @property
     def rel_type(self) -> str:
+        if self.kind == "relationship":
+            return rl.REL_TYPES[self.relation]
         return FINANCIAL_REL if self.kind == "financial" else AUDITOR_REL
 
 
@@ -84,6 +94,23 @@ def detect_fact_intent(question: str, context: str = "") -> Optional[FactIntent]
     """The structured fact a question asks for, or None (it is then answered as before)."""
     q = question.lower()
     tickers = companies_in(question) or companies_in(context)[:1]
+    relation = rl.detect_relation(question)
+    if relation in (rl.SEGMENT, rl.PRODUCT) and any(
+            re.search(cue, q) for concept, cue in _CONCEPT_CUES if concept != "revenue"):
+        relation = None                         # a segment's margin or profit: only its revenue is stored
+    if relation and not (_AUDITOR.search(q) and not _AUDIT_OTHER.search(q)):
+        organisations = rl.organisations_in(question)
+        if tickers or organisations:
+            from app.tools.leadership_query import _companies
+
+            refs = {c.ticker: c for c in _companies()}
+            names = [n for _, n in organisations] + [a for t in tickers for a in refs[t].aliases]
+            reverse = rl.is_reverse(question, names)
+            if tickers or reverse:
+                return FactIntent("relationship", tickers, years=sorted({int(y) for y in rl._YEAR.findall(question)}),
+                                  growth=bool(rl._GROWTH.search(q)), relation=relation, reverse=reverse,
+                                  org_ids=[i for i, _ in organisations] if reverse else [],
+                                  both=bool(rl._BOTH.search(q)))
     if not tickers:
         return None
     if _AUDITOR.search(q) and not _AUDIT_OTHER.search(q):
@@ -149,6 +176,8 @@ LIMIT 100
 def fact_query(intent: FactIntent) -> Tuple[str, Dict[str, Any]]:
     if intent.kind == "auditor":
         return _AUDITOR_QUERY, {"tickers": intent.tickers}
+    if intent.kind == "relationship":
+        return rl.relationship_query(intent.relation, intent.tickers, intent.reverse, intent.org_ids)
     return _FINANCIAL_QUERY, {"tickers": intent.tickers, "concepts": intent.concepts}
 
 
@@ -285,4 +314,7 @@ def auditor_records(rows: List[Dict[str, Any]], intent: FactIntent) -> List[Dict
 
 
 def fact_records(rows: List[Dict[str, Any]], intent: FactIntent) -> List[Dict[str, Any]]:
+    if intent.kind == "relationship":
+        return rl.relationship_records(rows, intent.relation, intent.tickers, intent.reverse, intent.years,
+                                       intent.growth, intent.both)
     return auditor_records(rows, intent) if intent.kind == "auditor" else financial_records(rows, intent)

@@ -1,0 +1,98 @@
+{
+ "product_line": {
+  "CH-9492d163": [
+   "LPDDR5X DRAM",
+   "4150 SSD",
+   "LPDDR5",
+   "LPDDR4",
+   "managed NAND",
+   "DDR4",
+   "DDR3",
+   "GDDR6"
+  ],
+  "CH-d3b67d20": [
+   "DRAM",
+   "NAND",
+   "NOR products"
+  ],
+  "CH-d4e4fe6f": [
+   "DRAM and NAND technology",
+   "Micron G9 NAND node",
+   "HBM3E technology",
+   "HBM4 technology"
+  ]
+ },
+ "customer": {
+  "CH-7bf6f0d0": [],
+  "CH-609c0649": [],
+  "CH-b1fb63dd": [],
+  "CH-9492d163": [
+   {
+    "name": "top ten customers",
+    "percent": 50.0,
+    "of": "revenue",
+    "fiscal_year": 2023
+   }
+  ],
+  "CH-61fc1b77": [],
+  "CH-c2306b07": []
+ },
+ "supplier": {
+  "CH-057f3f2b": [],
+  "CH-8dab35f8": [],
+  "CH-d3b67d20": [],
+  "CH-44b93961": []
+ },
+ "competitor": {
+  "CH-9492d163": [
+   {
+    "name": "Samsung Electronics Co., Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "SK hynix Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Kioxia Holdings Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Sandisk Corporation",
+    "detail": ""
+   },
+   {
+    "name": "C hangXin Memory Technologies, Inc. (",
+    "detail": ""
+   }
+  ],
+  "CH-0673a972": [
+   {
+    "name": "Samsung Electronics Co., Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "SK hynix Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Kioxia Holdings Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Sandisk Corporation",
+    "detail": ""
+   },
+   {
+    "name": "ChangXin Memory Technologies, Inc. (\"CXMT\")",
+    "detail": ""
+   },
+   {
+    "name": "Yangtze Memory Technologies Co., Ltd. (\"YMTC\")",
+    "detail": ""
+   }
+  ],
+  "CH-cb87b9b0": [],
+  "CH-d3b67d20": []
+ }
+}

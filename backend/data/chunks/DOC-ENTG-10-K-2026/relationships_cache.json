@@ -1,0 +1,123 @@
+{
+ "product_line": {
+  "CH-4344b742": [
+   "Liquid filtration",
+   "high-purity packaging",
+   "high-precision dispense systems",
+   "Gas microcontamination control solutions",
+   "Selective etch chemistries",
+   "Formulated cleaning solutions",
+   "Filters and purifiers",
+   "Precision-engineered coatings",
+   "Advanced precursor materials",
+   "Filtration and purification products",
+   "Implant process gases",
+   "Electrostatic chucks",
+   "low-temperature plasma coatings",
+   "CMP slurries",
+   "CMP polishing pads",
+   "Formulated cleaning chemistries",
+   "Filtration and purification solutions",
+   "Process monitoring and control equipment",
+   "front-opening unified pods",
+   "wafer transport",
+   "process carriers",
+   "standard mechanical interface pods",
+   "extreme ultraviolet reticle pods",
+   "Ultra-high purity chemical container products",
+   "Ultra-pure valves",
+   "fittings",
+   "tubings",
+   "sensing and control products"
+  ],
+  "CH-13a0ae5c": [],
+  "CH-11ab6497": [
+   "advanced deposition materials",
+   "implant gases",
+   "CMP slurries",
+   "formulated cleaning chemistries",
+   "selective etch chemistries",
+   "high-purity wet chemicals"
+  ]
+ },
+ "customer": {
+  "CH-dfff09b0": [
+   {
+    "name": "Taiwan Semiconductor Manufacturing Company (TSMC)",
+    "percent": 16.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-934d3ef0": [],
+  "CH-05f87cde": [],
+  "CH-dca73ae7": [],
+  "CH-f466ae08": [],
+  "CH-3fc2fb84": []
+ },
+ "supplier": {
+  "CH-dca73ae7": [],
+  "CH-08162081": [],
+  "CH-13a0ae5c": [],
+  "CH-ea8671c7": []
+ },
+ "competitor": {
+  "CH-37c650fd": [],
+  "CH-13a0ae5c": [
+   {
+    "name": "Pall Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Danaher Corporation",
+    "detail": ""
+   },
+   {
+    "name": "EMD Performance Materials",
+    "detail": ""
+   },
+   {
+    "name": "Merck KGaA",
+    "detail": ""
+   },
+   {
+    "name": "Shin-Etsu Polymer Co. Ltd.",
+    "detail": ""
+   },
+   {
+    "name": "Qnity Electronics, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Cobetter Filtration",
+    "detail": ""
+   },
+   {
+    "name": "Electronics Advanced Materials",
+    "detail": ""
+   },
+   {
+    "name": "Air Liquide",
+    "detail": ""
+   },
+   {
+    "name": "Gudeng Precision",
+    "detail": ""
+   },
+   {
+    "name": "Linde plc",
+    "detail": ""
+   },
+   {
+    "name": "Aicello Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Anji Microelectronics (Shanghai) Co. Ltd.",
+    "detail": ""
+   }
+  ],
+  "CH-05f87cde": [],
+  "CH-415aeaba": []
+ }
+}

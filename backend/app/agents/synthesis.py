@@ -177,6 +177,33 @@ def build_evidence_registry(
                         tool=tool_name,
                         text=tool_content[:1000],
                     ))
+        elif ev.metadata and ev.metadata.get("fact_lookup") == "relationship":
+            # Business relationships: the rows of one annual report are one evidence item — a company's
+            # eighteen named competitors are one list from one filing, not eighteen items to choose among
+            import re
+
+            groups: dict = {}
+            current = "Knowledge Graph"
+            for line in ev.content.split("\n"):
+                row = line.strip()
+                if not row[:1].isdigit() or ". " not in row[:5]:
+                    continue
+                found = re.search(r"source_document_id: (\S+)$", row)
+                current = found.group(1) if found else current      # a summary row goes with the filing it is about
+                groups.setdefault(current, []).append(re.sub(r", source_document_id: \S+$", "", row))
+            if "Knowledge Graph" in groups and len(groups) > 1:
+                # summary rows come first, before any filing's rows: they lead the first filing's item
+                leading = groups.pop("Knowledge Graph")
+                first = next(iter(groups))
+                groups[first] = leading + groups[first]
+            for document, rows in groups.items():
+                ref = next((r for r in ev.source_refs if r.document_id == document), None)
+                items.append(EvidenceItem(
+                    evidence_id=f"E{counter}", document_id=document, section="Business relationships",
+                    similarity=0.95, tool="graph", text=whole_rows("\n".join(rows)), source_ref=ref,
+                    cypher=_graph_cypher(ev),
+                ))
+                counter += 1
         elif ev.metadata and ev.metadata.get("fact_lookup"):
             # Sourced facts (SEC XBRL figures, auditors of record): one evidence item per row, each
             # citing its own filing — two companies' figures come from two filings

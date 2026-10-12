@@ -20,10 +20,10 @@ ALL = "AMAT, AMD, AVGO, INTC, KLAC, LRCX, MU, NVDA, QCOM, TXN"
 SCHEMA = (
     "=== LIVE KNOWLEDGE GRAPH SCHEMA ===\n\n"
     "Node Labels: Company, Person\n"
-    "Relationship Types: HAS_CEO, BOARD_MEMBER, HAS_EXECUTIVE, AUDITED_BY, REPORTED_REVENUE, SUPPLIES\n\n"
+    "Relationship Types: HAS_CEO, BOARD_MEMBER, HAS_EXECUTIVE, AUDITED_BY, REPORTED_REVENUE, HAS_SUPPLIER\n\n"
     "Relationship Coverage (companies with data):\n"
     f"  HAS_CEO: {ALL}\n  BOARD_MEMBER: {ALL}\n  HAS_EXECUTIVE: {ALL}\n"
-    "  AUDITED_BY: (none)\n  REPORTED_REVENUE: (none)\n  SUPPLIES: NVDA\n\n"
+    "  AUDITED_BY: (none)\n  REPORTED_REVENUE: (none)\n  HAS_SUPPLIER: NVDA\n\n"
     "=== END SCHEMA ==="
 )
 
@@ -35,7 +35,7 @@ def _route(q: str, tool: ToolName = ToolName.GRAPH_QUERY, schema: str = SCHEMA) 
 class TestCoverageGrounding:
     def test_parses_coverage(self):
         cov = schema_relationship_coverage(SCHEMA)
-        assert cov["AUDITED_BY"] == set() and cov["SUPPLIES"] == {"NVDA"} and "MU" in cov["HAS_CEO"]
+        assert cov["AUDITED_BY"] == set() and cov["HAS_SUPPLIER"] == {"NVDA"} and "MU" in cov["HAS_CEO"]
         assert schema_relationship_coverage("Relationship Types: HAS_CEO") is None
 
     def test_relationship_without_data_for_the_company_goes_to_text(self):

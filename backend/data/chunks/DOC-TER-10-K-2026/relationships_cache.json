@@ -1,0 +1,243 @@
+{
+ "product_line": {
+  "CH-40743382": [
+   "Sensor™ test system",
+   "Magnum platform",
+   "Magnum 7 solution",
+   "Magnum EPIC platform",
+   "ETS platform",
+   "SmartPin ™ technology",
+   "Eagle platform",
+   "ETS-88",
+   "ETS-800",
+   "system level test testers",
+   "H DD and SSD testers",
+   "cobot arms",
+   "Universal Robots",
+   "autonomous mobile robots",
+   "Mobile Industrial Robots",
+   "AMRs",
+   "MiR250",
+   "MiR600",
+   "MiR1350",
+   "MiR1200 Pallet Jack"
+  ],
+  "CH-7912dff8": [
+   "automated test equipment",
+   "robotics products",
+   "product test systems"
+  ],
+  "CH-2f726f67": []
+ },
+ "customer": {
+  "CH-b86582a3": [
+   {
+    "name": "Customer (Semiconductor Test and Wireless Test segments)",
+    "percent": 13.0,
+    "of": "revenue",
+    "fiscal_year": 2024
+   },
+   {
+    "name": "Customer (Semiconductor Test segment)",
+    "percent": 10.0,
+    "of": "revenue",
+    "fiscal_year": 2023
+   }
+  ],
+  "CH-c104c07a": [
+   {
+    "name": "two specifying customers",
+    "percent": 12.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "one additional customer",
+    "percent": 19.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-2a5e7a33": [
+   {
+    "name": "Customer (specifying)",
+    "percent": 12.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Customer (specifying)",
+    "percent": 10.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Customer (direct purchasing)",
+    "percent": 19.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Customer (specifying)",
+    "percent": 13.0,
+    "of": "revenue",
+    "fiscal_year": 2024
+   },
+   {
+    "name": "Customer (specifying)",
+    "percent": 10.0,
+    "of": "revenue",
+    "fiscal_year": 2023
+   }
+  ],
+  "CH-40743382": [
+   {
+    "name": "OEM, IDM, or Fabless company",
+    "percent": 44.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-e9ed8d55": [
+   {
+    "name": "two customers of primarily our Semiconductor Test segment",
+    "percent": 22.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "two customers of primarily our Semiconductor Test segment",
+    "percent": 20.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-7912dff8": []
+ },
+ "supplier": {
+  "CH-a4144745": [],
+  "CH-00bbcca3": [
+   {
+    "name": "Flex Ltd.",
+    "detail": "manufacture and test FLEX and J750 family of products"
+   },
+   {
+    "name": "Plexus Corp.",
+    "detail": "manufacture and test FLEX, Magnum and ETS family of products"
+   },
+   {
+    "name": "SAM Meerkat",
+    "detail": "manufacture and test storage test family of products"
+   }
+  ],
+  "CH-e817b416": [],
+  "CH-b86582a3": []
+ },
+ "competitor": {
+  "CH-b86582a3": [
+   {
+    "name": "Advantest Corporation",
+    "detail": ""
+   },
+   {
+    "name": "SPEA S.p.A.",
+    "detail": ""
+   },
+   {
+    "name": "Cohu, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "KUKA Robotics Corporation",
+    "detail": ""
+   },
+   {
+    "name": "ABB",
+    "detail": ""
+   },
+   {
+    "name": "FANUC",
+    "detail": ""
+   },
+   {
+    "name": "Staubli",
+    "detail": ""
+   },
+   {
+    "name": "Yaskawa Electric Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Techman",
+    "detail": ""
+   },
+   {
+    "name": "Doosan",
+    "detail": ""
+   },
+   {
+    "name": "Jaka",
+    "detail": ""
+   },
+   {
+    "name": "AUBO Robotics",
+    "detail": ""
+   },
+   {
+    "name": "Omron",
+    "detail": ""
+   },
+   {
+    "name": "Rockwell Automation",
+    "detail": ""
+   },
+   {
+    "name": "Junion",
+    "detail": ""
+   },
+   {
+    "name": "HikRobot",
+    "detail": ""
+   },
+   {
+    "name": "Agilox",
+    "detail": ""
+   },
+   {
+    "name": "KION",
+    "detail": ""
+   },
+   {
+    "name": "Keysight Technologies",
+    "detail": ""
+   },
+   {
+    "name": "Test Research, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Rohde & Schwarz GmbH & Co. KG",
+    "detail": ""
+   },
+   {
+    "name": "Anritsu Company",
+    "detail": ""
+   },
+   {
+    "name": "National Instruments Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Welzek",
+    "detail": ""
+   },
+   {
+    "name": "iTest",
+    "detail": ""
+   }
+  ],
+  "CH-c104c07a": [],
+  "CH-7912dff8": [],
+  "CH-e817b416": []
+ }
+}

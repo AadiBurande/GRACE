@@ -371,6 +371,74 @@ Runs `*_evaluation_step3`, `*_heldout_step3` (seed 42) and `*_step3s43` (seed 43
 - **"Who has left Qualcomm's board?" is not answered from the graph.** The ended tenures are there, but no question template asks for them; the question falls back to text search.
 - **The hand-checks** (identity decisions, the proxies that changed) were done by Claude, not by a second reader.
 
+## Phase 6 Step 4 (2026-10-12): business relationships — segments, product lines, customers, suppliers, competitors
+
+Per-company detail: `results/phase6_relationships_coverage.md` (generated). Every record with its source: `data/metadata/business_relationships.json`. Held-out v4 was not run or read; development questions were first passed through a blind check that prints only whether a question is close to a held-out one (`scripts/check_dev_questions.py`).
+
+### Where the facts come from
+
+Each company's **latest annual report**, read two ways (`app/graph/relationships.py`, `scripts/build_relationships.py`):
+
+- **Figures from the filing's inline XBRL** (`app/financials/ixbrl.py`; no model). Every number in a 10-K's HTML is tagged with what it is. Revenue tagged by segment, revenue tagged by product or service, and each major customer's share of revenue or receivables are read exactly, for the three fiscal years the filing reports. The SEC API used in Step 1 carries only consolidated figures, not these breakdowns.
+- **Names from the filing text** (Item 1, Item 1A and the notes; local model). The model is asked one narrow question per passage — who are the competitors, the suppliers, the customers, what are the product lines. Nothing it returns is kept unless the passage itself writes the name, in a sentence about that relationship (or the sentence that sentence follows on from). That sentence is stored as the quote. A customer's percentage is kept only if the passage prints it next to the name.
+- **Every record stores** the filing and accession number, the fiscal year and period, and either the XBRL tag and member or the section, passage and quote.
+- **Counterparties:** a name that is a company in the corpus is linked to that company's node; any other is an external organisation under one name (`data/metadata/organization_aliases.json` joins spellings such as TSMC / Taiwan Semiconductor Manufacturing Company).
+
+Graph: 766 edges — `HAS_SEGMENT` 159, `HAS_PRODUCT_LINE` 237, `HAS_CUSTOMER` 117, `HAS_SUPPLIER` 29, `COMPETES_WITH` 224 — always from the company whose filing reports the fact. The 239 `COMPETITOR_OF` / `CUSTOMER_OF` / `SUPPLIES` edges of the first generic extraction were removed (three filings, no sources, entries such as NVIDIA's "competitor" *Gray Market*). Graph backup before the step: `../snapshots/v7-before-step4/neo4j.dump` (SHA-256 `da4b3d34854808cd799a0a6de0f3c293e04d0c7508ab61115431f2478f010b1b`).
+
+### Coverage (latest fiscal year, 22 companies)
+
+| Kind | Companies with any | Found | Of which |
+|---|---|---|---|
+| Segments | 20 | 53 | all 53 with revenue; in 18 companies the segments add up to total revenue |
+| Product lines | 21 | 149 | 44 with revenue (12 companies) |
+| Customers | 18 | 42 | 38 with a share of revenue or receivables; 12 named (7 companies) |
+| Suppliers | 7 | 29 | each with what it supplies |
+| Competitors | 16 | 224 | — |
+| Linked to a corpus company | — | 47 | 169 external organisations |
+
+- **Segments not adding up:** Applied Materials (a corporate-and-other amount outside its two segments) and Intel (sales between segments are eliminated). Monolithic Power and Skyworks tag no segments; Cadence, Lam and Marvell report a single one.
+- **Customers are mostly unnamed in the filings** ("Customer One 19%"); named ones include Apple (Qorvo 50%, Skyworks 67%), Dell, Lenovo and HP (Intel), Arrow (Microchip), TSMC (Entegris 16%).
+- **Where nothing was found, the text was checked:** Analog Devices, Applied Materials, Broadcom, Microchip, Synopsys and Texas Instruments name no competitor in Item 1 or 1A, and most companies name no supplier. One known miss: Microchip names SMIC as a manufacturer in a risk factor that was not among the passages read.
+
+### Hand-check of 20 random relationships
+
+Drawn with `scripts/sample_relationships.py` (seed 2026) from the latest-year records and read against the filings by Claude (the assistant), not by a second reader.
+
+- **First reading: 19 of 20 right (error rate 5%).** The one error: a Synopsys revenue line with the right figure ($2,010.6 million) under the XBRL taxonomy's name "License" instead of the filing's "Upfront products".
+- **Cause fixed:** a member tagged with a standard name now takes the label the filing prints beside the figure. The same 20 re-read: 20 right, one of them borderline (Micron's "LPDDR5X DRAM" is a single product rather than a line).
+- **Seen outside the sample:** Entegris and MKS tag customer types and end markets on the product-or-service axis, so their "product lines" with revenue are not products; product lines taken from the text are the weakest kind (Qorvo's "filters", Texas Instruments' "power").
+
+### How questions use the relationships
+
+- **One lookup, fixed queries** (`app/tools/relationship_lookup.py`, through the fact lookup of Step 1): the wording says which relationship and which companies; rows come back with fiscal year, period and source, every figure formatted in code.
+- **Three shapes:** what a company reports ("Who are NVIDIA's competitors?"); whose filings report an organisation ("Which companies name TSMC as a supplier?" → Broadcom, NVIDIA, AMD, Analog Devices, Qualcomm, Intel); and what two companies have in common, worked out in code.
+- **Not for descriptions:** a question that asks how or why ("How does Micron's Cloud Memory Business Unit serve data center customers?") stays with the filing text, as does "What are X's main products?".
+- **Only where the graph has the facts:** a relationship question about a company with no such records goes to text search as before.
+
+### Check on the old sets (mode D, seed 42, one run each)
+
+| Set (n) | Step 3, seed 42 / 43 | Step 4, first run | after routing fix | after shorter schema summary (final) |
+|---|---|---|---|---|
+| eval (50) | 0.91 / 0.94 | 0.94 | 0.91 | 0.89 |
+| held-out v1 (25) | 0.94 / 0.96 | 0.90 | 0.86 | 0.92 |
+| both (75) | 0.92 / 0.95 | 0.93 | 0.89 | 0.90 |
+
+Runs `*_step4`, `*_step4b`, `*_step4c`.
+
+- **Two causes were found and fixed.** A "how does … serve data center customers" question was sent to the relationship lookup (HO-09; fixed, correct in both later runs). The planner's prompt had grown 15% because the schema summary listed every property of the new relationship types; it now lists ten per type.
+- **What remains is not tied to the new facts.** In the final run one old-set answer used relationship rows and was correct (EV-38), and one was marked partial for naming a foundry the reference does not (EV-40: Samsung, which AMD's filing does name). The other partial verdicts are the planner splitting a question differently or the judge marking extra detail.
+- **Reading:** the three Step 4 runs average 0.91 on the 75 questions against 0.93 for the two Step 3 runs. Runs of the same system differ by up to 0.05, so this is inside the noise, but a small real cost of the larger schema cannot be ruled out from single runs. Step 5 runs three seeds and will show it.
+- **These sets hardly ask about relationships**, so they cannot show a gain either.
+
+### Limits
+
+- **Latest annual report only** for names; a competitor or supplier named only in an earlier year is not recorded.
+- **A list is what the filing names.** Most filings name customers and suppliers sparingly; the graph does not know more than they say.
+- **Product lines are the weakest kind** (see the hand-check).
+- **External organisations are joined by a short alias list**; two spellings not on it stay two organisations.
+- **The other generic edges** (`HAS_RISK`, `PARTNER_OF`, `ACQUIRED`, `MENTIONED_IN`, about 140, from three filings) were left as they were; they are unsourced.
+
 ## How the temporal graph's dates are reported
 
 Leadership edges carry `valid_from` and `valid_to`. Both are **filing dates**: the date of the first filing that reported the fact and of the first filing that no longer did. Answers, evidence text and the UI word them as "reported in filings from … to …" (or "to the latest filing" while still reported) — never as the dates a person started, served or left. Phase 3 found the earlier wording was graded wrong, correctly (EV-27).

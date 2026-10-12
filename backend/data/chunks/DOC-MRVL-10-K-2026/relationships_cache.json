@@ -1,0 +1,172 @@
+{
+ "product_line": {
+  "CH-2fc595ce": [],
+  "CH-97ee67d7": [
+   "custom Application Specific Integrated Circuits",
+   "Ultra Accelerator Link switches",
+   "Ethernet for Scale-Up Networking switches",
+   "Photonic Fabric solutions",
+   "peripheral component interconnect express switches",
+   "compute express link switches"
+  ],
+  "CH-02bb78ac": [
+   "Bravera SSD controller products"
+  ]
+ },
+ "customer": {
+  "CH-0607e9ec": [],
+  "CH-28a0fed8": [
+   {
+    "name": "Customer A",
+    "percent": 14.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "Distributor A",
+    "percent": 37.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-3ceacd17": [
+   {
+    "name": "Customer A",
+    "percent": 14.0,
+    "of": "net revenue",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "Distributor A",
+    "percent": 37.0,
+    "of": "net revenue",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-94e6d822": [],
+  "CH-02bb78ac": [
+   {
+    "name": "Customer A",
+    "percent": 14.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   },
+   {
+    "name": "Distributor A",
+    "percent": 37.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-10f4ce7a": []
+ },
+ "supplier": {
+  "CH-1ebc6059": [],
+  "CH-6e5c8c8b": [],
+  "CH-b63a9d06": [],
+  "CH-8ce68390": []
+ },
+ "competitor": {
+  "CH-3f6047d9": [],
+  "CH-2fc595ce": [
+   {
+    "name": "Advanced Micro Devices, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Alchip Technologies",
+    "detail": ""
+   },
+   {
+    "name": "Astera Labs, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Ayar Labs, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Broadcom Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Cisco Systems, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Credo Technology Group Holding Ltd",
+    "detail": ""
+   },
+   {
+    "name": "Intel Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Global Unichip Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Lightmatter, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "MACOM Technology Solutions Holdings, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "MediaTek Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Microchip Technology Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Montage Technology",
+    "detail": ""
+   },
+   {
+    "name": "Nvidia Corporation",
+    "detail": ""
+   },
+   {
+    "name": "NXP Semiconductors N.V.",
+    "detail": ""
+   },
+   {
+    "name": "Phison Electronics Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Qualcomm Incorporated",
+    "detail": ""
+   },
+   {
+    "name": "Rambus, Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Ranovus Inc.",
+    "detail": ""
+   },
+   {
+    "name": "Realtek Semiconductor Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Semtech Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Silicon Motion Technology Corporation",
+    "detail": ""
+   },
+   {
+    "name": "Socionext Inc.",
+    "detail": ""
+   }
+  ],
+  "CH-aabc3960": [],
+  "CH-f63c050c": []
+ }
+}

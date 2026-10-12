@@ -1,0 +1,75 @@
+{
+ "product_line": {
+  "CH-6d24040a": [
+   "mixed-signal microcontrollers",
+   "64-bit mixed-signal microprocessor markets",
+   "specialized mixed-signal microcontrollers",
+   "storage controllers",
+   "memory controllers",
+   "switches",
+   "analog product line",
+   "FPGA products",
+   "SuperFlash and other technologies",
+   "Non-Volatile Memory technologies",
+   "EEPROMs",
+   "Serial Flash memories",
+   "Parallel Flash memories",
+   "Serial SRAM memories",
+   "EERAMs",
+   "application development tools"
+  ],
+  "CH-c4319981": [
+   "general purpose mixed-signal microcontrollers",
+   "specialized mixed-signal microcontrollers",
+   "microprocessors",
+   "analog products",
+   "FPGA products",
+   "data center products",
+   "networking products",
+   "memory products"
+  ],
+  "CH-8f162619": []
+ },
+ "customer": {
+  "CH-0add3b65": [
+   {
+    "name": "Arrow Electronics",
+    "percent": 12.0,
+    "of": "revenue",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-97764cd4": [
+   {
+    "name": "Arrow Electronics",
+    "percent": 12.0,
+    "of": "net sales",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-a4293ecd": [],
+  "CH-0fdedb4b": [],
+  "CH-2f0f5cba": [
+   {
+    "name": "Arrow Electronics",
+    "percent": 14.0,
+    "of": "accounts receivable",
+    "fiscal_year": 2026
+   }
+  ],
+  "CH-29a39beb": [],
+  "CH-01df936e": []
+ },
+ "supplier": {
+  "CH-631af50d": [],
+  "CH-a4293ecd": [],
+  "CH-97764cd4": [],
+  "CH-ba276ac7": []
+ },
+ "competitor": {
+  "CH-97764cd4": [],
+  "CH-8f162619": [],
+  "CH-472dcbd7": [],
+  "CH-0eae4bc8": []
+ }
+}

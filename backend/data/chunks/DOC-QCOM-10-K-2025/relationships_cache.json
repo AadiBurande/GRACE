@@ -1,0 +1,198 @@
+{
+ "product_line": {
+  "CH-684f42f7": [
+   "Snapdragon",
+   "Dragonwing"
+  ],
+  "CH-63886a0f": [
+   "Snapdragon branded products"
+  ],
+  "CH-e837f734": [
+   "Snapdragon application processors",
+   "Qualcomm Oryon and Kryo CPUs",
+   "Hexagon NPUs",
+   "Adreno GPUs",
+   "RF products",
+   "RFFE components",
+   "Wireless connectivity products",
+   "Networking products"
+  ]
+ },
+ "customer": {
+  "CH-1fd634f4": [
+   {
+    "name": "Customer/licensee (x)",
+    "percent": 21.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Customer/licensee (y)",
+    "percent": 20.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Customer/licensee (z)",
+    "percent": 13.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-63886a0f": [
+   {
+    "name": "Apple",
+    "percent": 10.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Samsung",
+    "percent": 10.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   },
+   {
+    "name": "Xiaomi",
+    "percent": 10.0,
+    "of": "revenue",
+    "fiscal_year": 2025
+   }
+  ],
+  "CH-8f92fb25": [],
+  "CH-fa05ea10": [],
+  "CH-684f42f7": [],
+  "CH-b51e1092": []
+ },
+ "supplier": {
+  "CH-3b1577eb": [],
+  "CH-e837f734": [
+   {
+    "name": "Taiwan Semiconductor Manufacturing Company",
+    "detail": "wafer foundry"
+   },
+   {
+    "name": "Samsung Electronics",
+    "detail": "wafer foundry"
+   },
+   {
+    "name": "Global Foundries",
+    "detail": "wafer foundry"
+   },
+   {
+    "name": "Advanced Semiconductor Engineering",
+    "detail": "assembly and test"
+   },
+   {
+    "name": "Amkor Technology",
+    "detail": "assembly and test"
+   },
+   {
+    "name": "Siliconware Precision Industries",
+    "detail": "assembly and test"
+   },
+   {
+    "name": "STATSChipPAC",
+    "detail": "assembly and test"
+   }
+  ],
+  "CH-e6b35986": [],
+  "CH-4358a6bb": []
+ },
+ "competitor": {
+  "CH-5e20fade": [
+   {
+    "name": "Broadcom",
+    "detail": ""
+   },
+   {
+    "name": "HiSilicon",
+    "detail": ""
+   },
+   {
+    "name": "MediaTek",
+    "detail": ""
+   },
+   {
+    "name": "Mobileye",
+    "detail": ""
+   },
+   {
+    "name": "Nvidia",
+    "detail": ""
+   },
+   {
+    "name": "NXP Semiconductors",
+    "detail": ""
+   },
+   {
+    "name": "Qorvo",
+    "detail": ""
+   },
+   {
+    "name": "Samsung",
+    "detail": ""
+   },
+   {
+    "name": "Skyworks",
+    "detail": ""
+   },
+   {
+    "name": "Texas Instruments",
+    "detail": ""
+   },
+   {
+    "name": "UNISOC",
+    "detail": ""
+   }
+  ],
+  "CH-684f42f7": [],
+  "CH-e6b35986": [],
+  "CH-b51e1092": [
+   {
+    "name": "Broadcom",
+    "detail": ""
+   },
+   {
+    "name": "HiSilicon",
+    "detail": ""
+   },
+   {
+    "name": "MediaTek",
+    "detail": ""
+   },
+   {
+    "name": "Mobileye",
+    "detail": ""
+   },
+   {
+    "name": "Nvidia",
+    "detail": ""
+   },
+   {
+    "name": "NXP Semiconductors",
+    "detail": ""
+   },
+   {
+    "name": "Qorvo",
+    "detail": ""
+   },
+   {
+    "name": "Samsung",
+    "detail": ""
+   },
+   {
+    "name": "Skyworks",
+    "detail": ""
+   },
+   {
+    "name": "Texas Instruments",
+    "detail": ""
+   },
+   {
+    "name": "UNISOC",
+    "detail": ""
+   }
+  ]
+ }
+}
