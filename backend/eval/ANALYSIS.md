@@ -472,9 +472,20 @@ Categories have 3 to 5 questions each: one question moves a category of three by
 | Relationship rows (Step 4) | 36 | 0.81 |
 | Filing text only | 28 | 0.59 |
 
+*Recount, later on 2026-10-12:* the rule behind this split was not recorded, so it was made again by a stated rule (`scripts/custom_metrics.py`: an answer on GRACE's own path whose saved evidence has a figure row counts as figures; otherwise one with a relationship row counts as relationships; otherwise text; answers that fell back to the baseline are counted apart), with the baseline's score on the same questions in the same runs:
+
+| Answer written from | Answers (of 90) | D | A on the same |
+|---|---|---|---|
+| Figures from SEC XBRL | 27 | 1.00 | 0.54 |
+| Relationship rows, no figure rows | 35 | 0.80 | 0.56 |
+| Filing text only | 17 | 0.79 | 0.59 |
+| No verified claim (baseline fallback) | 11 | 0.27 | 0.27 |
+
+The recount differs from the table above by one answer in each of the first two rows; the 28 "text only" answers above were these 17 together with the 11 fallback answers. The later documents use the recount.
+
 - **Figures:** every answer that rested on the XBRL facts was marked correct; the baseline scored 0.00 on R&D spending and 0.67 on profitability from text alone.
 - **Relationships:** segment revenue and suppliers gained most. Customers did not gain, and competitors stayed low.
-- **Text-only answers** are where D is closest to the baseline (0.59 against A's 0.52 overall). 11 of the 90 D answers fell back to the baseline's direct answer because no claim could be verified.
+- **Text-only answers** on GRACE's own path scored 0.79 against the baseline's 0.59 on the same questions. 11 of the 90 D answers fell back to the baseline's direct answer because no claim could be verified, and scored 0.27.
 
 ### Failures (read after the runs; nothing was changed)
 
@@ -496,6 +507,99 @@ Drawn with seed 2026 from the 180 graded records; read by Claude (the assistant)
 - **30 questions, written by the same assistant that built the system** (before Steps 1–4, from the filings, without running GRACE). The categories were chosen to test what Phase 6 set out to add, so the set favours structured facts by design; Phase 4's held-out v3, which did not, showed +0.06.
 - **Held-out v4 is now seen.** Any later change needs a fresh set to be tested on.
 - **One judge model**, with a 25% disagreement rate against the hand-check.
+
+## After Phase 6 (2026-10-12): ablations on held-out v4, tool-selection and escalation metrics, RAGAS
+
+Done at the user's request to complete the planned evaluation (Week 13 of the implementation plan). No application code that answers questions was changed, and nothing was tuned: held-out v3 and v4 had both been run already. Generated tables: `results/custom_metrics_heldout_v3.md`, `results/custom_metrics_heldout_v4.md`, `results/ragas_heldout_v3.md`, `results/ragas_heldout_v4.md`.
+
+### Ablations on held-out v4 (run `*_heldout_v4_step5-ablations`)
+
+Modes B, C, E and F, one run each, seed 42, hash verified, graded by the same judge. Next to the seed-42 run of A and D:
+
+| Mode | Correctness | Key-term recall | Tool-selection accuracy | Weak first tools | Recovered | Fallbacks | Seconds per question |
+|---|---|---|---|---|---|---|---|
+| A baseline | 0.52 | 0.51 | — | — | — | — | 5.2 |
+| B no escalation | 0.70 | 0.70 | 0.80 | 9 | 0 | 6 | 21.6 |
+| C no chart reading | 0.73 | 0.73 | 0.80 | 9 | 2 | 5 | 22.8 |
+| **D full system** | **0.78** | 0.70 | 0.82 | 8 | 2 | 5 | 20.6 |
+| E timeless graph | 0.78 | 0.74 | 0.78 | 8 | 2 | 4 | 21.7 |
+| F no schema guidance | 0.73 | 0.66 | 0.25 | 19 | 11 | 4 | 30.5 |
+
+- **A single run varies by about 0.05 on this set.** Held-out v4 has no chart question, so mode C should behave exactly as D. It gave the same answer on 3 of 30 questions and the same verdict on 23, and scored 0.73 against 0.78. D's own three seeds range from 0.78 to 0.82.
+- **Same-seed runs are no longer repeatable.** In Phase 4, mode C gave the same 50 answers as D word for word and mode B the same answer on 45. Today mode B matched D on 2 of 30. The recorded model configuration of the two v4 runs is identical. Not traced further; see "Runtime" below.
+- **No ablation differs reliably from D in correctness.** B is 0.08 lower: D escalated on four questions with this seed, and B lost 1.0 point on those four and 1.5 on the other 26, where escalation played no part. E equals D, as expected on a set with no leadership question.
+- **Mode F changes behaviour, not the score.** Without the schema and the routing check the planner sent 39 of 41 sub-questions to text search (tool-selection accuracy 0.25). 19 first tools were rated weak, escalation took 13 of them to the graph and 11 reached the threshold. Time per question rose from 20.6 to 30.5 seconds. On the 11 questions that ask for figures F scored 0.64 against D's 0.91.
+- **Not run:** a mode with both schema guidance and escalation off, which is what would show what the two contribute together.
+
+### What the Phase 4 ablations show on a second reading (held-out v3)
+
+Because those runs were repeatable, B against D is an exact comparison there: escalation changed one verdict in 50 (H3-44, answered from text after the graph lookup was rated weak). Chart reading was never the first tool and changed no answer. E and F changed 28 and 35 answers, with verdicts moving both ways (E better on 2 and worse on 5; F better on 7 and worse on 5).
+
+### Tool selection and escalation (three runs of D per set)
+
+| | Held-out v3 | Held-out v4 |
+|---|---|---|
+| Tool-selection accuracy | 0.66 (0.65–0.67) | 0.80 (0.78–0.82) |
+| Sub-questions | 193 | 108 |
+| First tool rated below 0.70 | 96 | 27 |
+| … of which escalated at all | 59 | 17 |
+| … of which recovered (final rating 0.70 or above) | 15 | 10 |
+| Escalation-catch rate | 0.16 | 0.37 |
+| Text → graph escalations that reached 0.70 | 0 of 10 | 9 of 12 |
+| Graph → text escalations that reached 0.70 | 10 of 42 | 1 of 5 |
+
+- **A weak sub-question often has no second tool:** 37 of the 96 on v3 and 10 of the 27 on v4 were text questions for which the graph held nothing relevant and no chart applied.
+- **The route decides the outcome.** Text → graph recovered nothing when the graph held only leadership facts and most cases once it held figures and relationships.
+- **In D's runs on v4 the routing check overrode the planner often:** 36 questions (12 per run) that asked only for figures were sent whole to a fixed lookup, 30 further sub-questions were moved from text search to the graph and 4 the other way. A model-written Cypher query was used 3 times. The guard dropped 4 planned sub-questions.
+
+### The evidence rating as a signal (three runs of D per set)
+
+| Answers whose … | v3: answers | mean correctness | v4: answers | mean correctness |
+|---|---|---|---|---|
+| first tools were all rated sufficient | 73 | 0.79 | 62 | 0.91 |
+| weak first tool was recovered | 11 | 0.86 | 7 | 0.71 |
+| weak first tool stayed weak | 36 | 0.53 | 10 | 0.70 |
+| no claim was verified (baseline fallback) | 30 | 0.18 | 11 | 0.27 |
+
+The split was looked at after the runs, so it is an observation to confirm on new questions, not a tested claim.
+
+### Answers written from figure rows are not automatically graded correct
+
+All 27 such answers in D's three runs were marked correct. Modes B, C and E use the same lookup and produced 29 more, of which 8 were marked partial (none incorrect). Read by Claude (the assistant):
+
+- **Every figure quoted is the filing's.**
+- **Four are faults of the answer.** H4-09 in B and C: the summary sentence gives the year-over-year change ($230.5 million) as the prior year's income and contains an unfilled placeholder ("reported in filings from <date> to <date>"), above a correct claim line. H4-13 in B and C: the segment's revenue is given, and the drivers are reported as not found.
+- **Four are the judge.** H4-04 in B, C and E states the same figures and comparison as D's accepted answer and was marked partial for not giving a percentage; H4-09 in E states the change correctly and was marked partial.
+- **Left as found:** the placeholder leak in the summary step is a real defect and was not fixed, since any change now would need a fresh held-out set to test.
+
+### RAGAS metrics (reimplemented, judge qwen2.5:7b at temperature 0)
+
+Computed by `scripts/compute_ragas.py` from the saved answers and contexts; nothing was answered again. Held-out v4, modes A and D, three runs each:
+
+| Mode | Runs | Answers | faithfulness | answer relevancy | context precision |
+|---|---|---|---|---|---|
+| A | 3 | 90 | 0.79 (0.78–0.80), n=90 | 0.85 (0.85–0.86), n=90 | 0.50 (0.50–0.50), n=90 |
+| D | 3 | 90 | 0.83 (0.82–0.83), n=90 | 0.83 (0.81–0.84), n=90 | 0.73 (0.71–0.76), n=90 |
+
+Held-out v3, modes A and D, the seed-42 run:
+
+| Mode | Runs | Answers | faithfulness | answer relevancy | context precision |
+|---|---|---|---|---|---|
+| A | 1 | 50 | 0.76, n=50 | 0.76, n=50 | 0.56, n=50 |
+| D | 1 | 50 | 0.72, n=48 | 0.74, n=50 | 0.58, n=48 |
+
+- **Held-out v4:** faithfulness is about the same for A and D (0.79 and 0.83) and so is answer relevancy (0.85 and 0.83). Context precision is 0.50 for A and 0.73 for D.
+- **By kind of evidence for D on v4** (faithfulness / answer relevancy / context precision): figure rows 0.87 / 0.87 / 0.80; relationship rows 0.83 / 0.83 / 0.81; text only 0.78 / 0.77 / 0.53; fallback 0.78 / 0.83 / 0.63.
+- **Reading:** the baseline reports its passages about as faithfully as GRACE reports its evidence. What differs is whether the evidence holds the answer, and that difference comes from the graph rows.
+- **Held-out v3:** no difference on any metric (0.76 / 0.76 / 0.56 for A, 0.72 / 0.74 / 0.58 for D), in line with the correctness result there. Two D answers are clarification requests with no evidence (H3-05, H3-10) and have no faithfulness or context precision.
+- **Faithfulness and correctness:** on v3, answers with faithfulness 1.00 scored 0.77 (A) and 0.81 (D) and the others 0.32 and 0.56. On v4 the link is weak: A's 40 answers with faithfulness 1.00 scored 0.60, and D's figure-row answers, all marked correct, have faithfulness 0.87. Individual RAGAS verdicts were not audited.
+- **Saved contexts:** the judge saw at most eight contexts per answer, 1,500 characters each. On v4, 16 of D's 90 answers had more than eight evidence items and their faithfulness (0.89) is not lower than the others' (0.81). On v3 the 9 such answers have 0.58 against 0.76, so the cut may have cost D some support there.
+- **Not computed:** RAGAS for the ablation runs, for lack of time.
+- **Cost:** about 18 seconds per answer with the 7B judge. `compute_ragas.py` runs the judge for every answer first and the embedding model afterwards, because the two do not fit on the 6 GB GPU together.
+
+### Runtime
+
+Ollama updated itself from 0.40.0 to **0.40.3** on 2026-10-12 at 14:46 IST (`%LOCALAPPDATA%\Ollama\upgrade.log`), before the Step 5 runs and today's ablations. The Phase 4 runs (held-out v3) were on 0.40.0. The check made after the 0.35 → 0.40.0 update (embeddings equal to the stored index, old-set verdicts unchanged) was not repeated for 0.40.3.
 
 ## How the temporal graph's dates are reported
 

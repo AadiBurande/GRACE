@@ -82,9 +82,10 @@ def _cosine(a: List[float], b: List[float]) -> float:
     return dot / (na * nb) if na and nb else 0.0
 
 
-async def answer_relevancy(question: str, answer: str, n: int = 3) -> Optional[float]:
+async def generated_questions(answer: str, n: int = 3) -> List[str]:
+    """The judge's half of answer relevancy: questions this answer would answer."""
     if not answer.strip():
-        return None
+        return []
     llm = get_judge_provider()
     gen = await llm.generate_structured(
         prompt=(
@@ -93,7 +94,11 @@ async def answer_relevancy(question: str, answer: str, n: int = 3) -> Optional[f
         ),
         output_model=_Questions, system_prompt=_SYSTEM, temperature=0.0, max_tokens=300,
     )
-    questions = [q for q in gen.questions if q.strip() and "<" not in q][:n]
+    return [q for q in gen.questions if q.strip() and "<" not in q][:n]
+
+
+async def question_similarity(question: str, questions: List[str]) -> Optional[float]:
+    """The embedder's half: mean cosine similarity between the question and the generated ones."""
     if not questions:
         return None
     # Fixed embedder (nomic-embed-text, no prefix — as in the v1/v2 runs) so the score
@@ -101,6 +106,10 @@ async def answer_relevancy(question: str, answer: str, n: int = 3) -> Optional[f
     from app.llm.ollama_provider import OllamaProvider
     vectors = await OllamaProvider(embed_model=RAGAS_EMBED_MODEL).embed([question, *questions])
     return round(sum(_cosine(vectors[0], v) for v in vectors[1:]) / len(questions), 3)
+
+
+async def answer_relevancy(question: str, answer: str, n: int = 3) -> Optional[float]:
+    return await question_similarity(question, await generated_questions(answer, n))
 
 
 async def context_precision(question: str, reference: str, contexts: List[str]) -> Optional[float]:
