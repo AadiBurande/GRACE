@@ -190,7 +190,7 @@ flowchart LR
     class CHROMA,NEO,IMG store
     class VEC,GR,VIS,SCH,DEC tool
     class RATE,VAL,EXE,ESC gate
-    class ANS,UI,SYN,FB out
+    class ANS,UI,SYN,FB out jdfsjvasgj
 ```
 
 ### Tech stack
